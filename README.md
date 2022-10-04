@@ -1,6 +1,7 @@
 # takuzu-05c
 
-
+voilà ma modification de 4 Octobre :
+tout va bien pour le moment!
 
 ## Getting started
 
