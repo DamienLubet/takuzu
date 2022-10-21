@@ -10,6 +10,6 @@ target_link_libraries(game_text game)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 target_link_libraries(game_test_rmohammadi game)
 
-add_test(test_dummy ./game_test_<rmohammadi>.c dummy)
+add_test(test_dummy ./game_test_rmohammadi.c dummy)
 
 
