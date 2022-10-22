@@ -7,9 +7,12 @@ link_directories(${CMAKE_SOURCE_DIR})
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
+add_executables(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 target_link_libraries(game_test_rmohammadi game)
+target_link_libraries(game_test_dboujnane game)
 
 add_test(test_rmohammadi_dummy ./game_test_rmohammadi dummy)
+add_test(test_dboujnane_dummy ./game_test_dboujnane dummy)
 
 
