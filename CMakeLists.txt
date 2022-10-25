@@ -18,8 +18,6 @@ add_executable(game_test_dlubet game_test_dlubet.c )
 target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
 target_link_libraries(game_test_dlubet game)
-<<<<<<< HEAD
-
 
 add_test(test_dboujnane_test_game_play_move ./game_test_dboujnane test_game_play_move)
 add_test(test_dboujnane_test_game_defaulf ./game_test_dboujnane test_game_defaulf)
