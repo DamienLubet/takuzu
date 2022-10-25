@@ -16,28 +16,31 @@ bool test_dummy (void){
 
 /******************* TEST GAME_NEW******************************/
 bool test_game_new (void){
-  square* s = (square*)malloc(sizeof(square));
-  if( s == NULL) return false ;
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
+  S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
+  S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY};
+
+  
   game g = game_new(s);
+
   if(g == NULL) return false ;
+
   if ( g == game_new_empty()){
     fprintf(stderr,"the squares are all empty !\n");
     return false ;
   }
-  int k = 0 ;
+  
   for (int i = 0 ; i < DEFAULT_SIZE ; i++){
     for (int j = 0; j < DEFAULT_SIZE ; j++){
       square square = game_get_square( g, i,  j);
-      if(!(square == S_IMMUTABLE_ONE) || !(square == S_IMMUTABLE_ZERO) || !(square == S_EMPTY)){
+      
+      if(square == S_ZERO ||square == S_ONE) {
         fprintf(stderr,"Error in the  initial state of square %d %d \n",i,j);
         return false ;
       }
-      k++ ;
+      
     }
-    if ( k != DEFAULT_SIZE * DEFAULT_SIZE ){
-      fprintf(stderr,"Error in size of the game !\n");
-      return false ;
-    }
+    
   }
   game_delete(g);
   return true ;
@@ -48,7 +51,7 @@ bool test_new_empty(void){
   game g = game_new_empty();
   if(g == NULL) return false ; ;
 
-  int k = 0;
+
   for (int i = 0 ; i < DEFAULT_SIZE ; i++){
     for (int j = 0; j < DEFAULT_SIZE ; j++){
       square square = game_get_square( g, i,  j);
@@ -56,12 +59,10 @@ bool test_new_empty(void){
         fprintf(stderr,"All the squares are not empty !\n");
         return false;
       }
-      k++ ;
+      
     }
-    if ( k != DEFAULT_SIZE * DEFAULT_SIZE ){
-      fprintf(stderr,"Error in size of the game !\n");
-      return false ;
-    }
+   
+ 
   }
   game_delete(g);
   return true ;
@@ -70,7 +71,9 @@ bool test_new_empty(void){
 
 bool test_game_copy (void){
   game c ;
+  c = game_default();
   if (c == NULL)return false;
+ 
   game g = game_copy( c );
   if(g == NULL) return false;
   bool k = game_equal( c , g);
@@ -84,8 +87,10 @@ bool test_game_copy (void){
 
 bool test_game_equal (void){
   game g1 ,g2 ;
-  if(g1 ==NULL) return;
-  if(g2 == NULL);
+  g1 = game_default() ;
+  g2 = game_default() ;
+  if(g1 == NULL) return false ;
+  if(g2 == NULL) return false;
   bool k = game_equal(g1, g2);
   if(k){
     for (int i = 0 ; i < DEFAULT_SIZE ; i++){
