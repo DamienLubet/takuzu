@@ -18,6 +18,7 @@ add_executable(game_test_dlubet game_test_dlubet.c )
 target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
 target_link_libraries(game_test_dlubet game)
+<<<<<<< HEAD
 
 
 add_test(test_dboujnane_test_game_play_move ./game_test_dboujnane test_game_play_move)
@@ -28,5 +29,4 @@ add_test(test_dboujnane_test_game_print ./game_test_dboujnane test_game_print)
 add_test(test_dboujnane_test_game_restart ./game_test_dboujnane test_game_restart)
 
 add_test(test_rmohammadi_dummy ./game_test_rmohammadi dummy)
-
 add_test(test_dlubet_dummy ./game_test_dlubet dummy)
