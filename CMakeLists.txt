@@ -38,3 +38,4 @@ add_test(test_rmohammadi_get_square ./game_test_rmohammadi get_square)
 
 
 add_test(test_dlubet_dummy ./game_test_dlubet dummy)
+add_test(test_dlubet_test_game_is_empty ./game_test_dlubet game_is_empty)
