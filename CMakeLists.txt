@@ -19,8 +19,12 @@ target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
 target_link_libraries(game_test_dlubet game)
 
+add_test(test_dboujnane_test_game_play_move ./game_test_dboujnane test_game_play_move)
+add_test(test_dboujnane_test_game_defaulf ./game_test_dboujnane test_game_defaulf)
+add_test(test_dboujnane_test_game_default_solution ./game_test_dboujnane test_game_default_solution)
+add_test(test_dboujnane_test_game_is_over ./game_test_dboujnane test_game_is_over)
+add_test(test_dboujnane_test_game_print ./game_test_dboujnane test_game_print)
+add_test(test_dboujnane_test_game_restart ./game_test_dboujnane test_game_restart)
 
 add_test(test_rmohammadi_dummy ./game_test_rmohammadi dummy)
-add_test(test_dboujnane_dummy ./game_test_dboujnane dummy)
 add_test(test_dlubet_dummy ./game_test_dlubet dummy)
-
