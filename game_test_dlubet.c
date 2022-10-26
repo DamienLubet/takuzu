@@ -108,10 +108,14 @@ int main(int argc, char* argv[]){
   else if(strcmp("game_is_empty", argv[1]) == 0){
     ok = test_game_is_empty();
   }
+  else if(strcmp("game_is_immutable", argv[1]) == 0){
+    ok = test_game_is_immutable();
+  }
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }
+
   if(ok){
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
