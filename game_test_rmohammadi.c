@@ -108,6 +108,109 @@ bool test_game_equal (void){
 }
 
 
+/************************* TSET GAME_DELETE ****************************/
+
+bool test_game_delete (void){
+  game g = game_default();
+  if (!g){
+    fprintf(stderr,"invalid pointer !\n") ;
+    return false ;
+  }
+  game_delete(g);
+  if ( !g ){
+    return true ;
+  }else{
+    return false ;
+  } 
+   
+}
+/*************************** TEST SET_SQUARE *******************************/
+
+bool test_set_square (void){
+  game g = game_default();
+  if (!g){
+    fprintf(stderr,"invalid pointer in the set square !\n") ;
+    return false ;
+  }
+  
+  for(int i = 0 ; i < DEFAULT_SIZE ; i++){
+    for (int j = 0; j < DEFAULT_SIZE; j++){
+      game_set_square( g ,  i, j, S_EMPTY );
+
+    }
+  }
+  game q = game_new_empty();
+  if (!( game_equal( g, q))){
+    fprintf(stderr,"Error in  the function game_set_square!\n");
+    return false ;
+  }
+
+  uint k = DEFAULT_SIZE /2 ;
+  uint f = DEFAULT_SIZE /2 ;
+  game_set_square( g , k ,f, S_ONE);
+  if (game_get_square( g, k,f)!= S_ONE)return false ;
+   
+
+  uint i = DEFAULT_SIZE -1 ;
+  uint j = DEFAULT_SIZE -1 ;
+  game_set_square( g , i , j , S_IMMUTABLE_ONE );
+  if (game_get_square( g, i ,j) != S_IMMUTABLE_ONE) return false ;
+
+
+  uint h = DEFAULT_SIZE -1;
+  game_set_square( g , 0 ,h ,S_IMMUTABLE_ZERO);
+  if (game_get_square( g, 0 ,h) != S_IMMUTABLE_ZERO)return false ;
+    
+ 
+  game_set_square( g ,h ,0,S_ZERO);
+  if ( game_get_square( g , h,0) != S_ZERO)return false ;
+  
+  game_delete(g);
+  return true ;
+}
+
+
+/**************************** TEST GET_SQUARE ******************************/
+
+bool test_get_square (void){
+  game g = game_new_empty();
+  if (!g){
+    fprintf(stderr,"invalid pointer in the get square !\n") ;
+    return false ;
+  }
+  for(uint i = 0 ; i < DEFAULT_SIZE ; i++){
+    for (uint j = 0; j < DEFAULT_SIZE ; j++){
+      square square = game_get_square( g, i, j);
+      if(square != S_EMPTY) return false ;
+    }
+  }
+  
+  
+  
+  uint k = DEFAULT_SIZE /2 ;
+  uint f = DEFAULT_SIZE /2 ;
+  game_set_square( g , k ,f, S_ONE);
+  if (game_get_square( g, k,f)!= S_ONE)return false ;
+   
+
+  uint i = DEFAULT_SIZE -1 ;
+  uint j = DEFAULT_SIZE -1 ;
+  game_set_square( g , i , j , S_IMMUTABLE_ONE );
+  if (game_get_square( g, i ,j) != S_IMMUTABLE_ONE) return false ;
+
+
+  uint h = DEFAULT_SIZE -1;
+  game_set_square( g , 0 ,h ,S_IMMUTABLE_ZERO);
+  if (game_get_square( g, 0 ,h) != S_IMMUTABLE_ZERO)return false ;
+    
+ 
+  game_set_square( g ,h ,0,S_ZERO);
+  if ( game_get_square( g , h,0) != S_ZERO)return false ;
+  
+  game_delete(g);
+  return true ;
+}
+
 /************** USAGE****************/
 void usage(int argc, char *argv[])
 {
@@ -140,6 +243,14 @@ int main(int argc, char *argv[]){
     ok = test_game_equal();
 
 
+  }else if (strcmp("game_delete", argv[1]) == 0){
+    ok = test_game_delete();
+
+  }else if (strcmp("set_square", argv[1]) == 0){
+    ok = test_set_square();
+
+  }else if (strcmp("get_square", argv[1]) == 0){
+    ok = test_get_square();
   }else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
@@ -157,7 +268,6 @@ if (ok)
 
 
  
-
 
 
 
