@@ -16,17 +16,18 @@ bool test_dummy (void){
 
 /******************* TEST GAME_NEW******************************/
 bool test_game_new (void){
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
-  S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
-  S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY};
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,S_EMPTY,S_EMPTY,S_ONE,S_EMPTY,S_IMMUTABLE_ZERO,S_EMPTY,
+ S_ONE,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_IMMUTABLE_ONE,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
+  S_EMPTY,S_IMMUTABLE_ONE,S_EMPTY,S_EMPTY,S_IMMUTABLE_ZERO,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_ONE,S_EMPTY,S_EMPTY};
 
-  /**chek non squar null*/
+  
 
   game g = game_new(s);  
+
   if(g == NULL) return false ;
   game g2 = game_new_empty();
   bool k = game_equal(g,g2);
-  if (!k ){
+  if (k ){
     fprintf(stderr,"the squares are all empty !\n");
     return false ;
   }
@@ -136,7 +137,7 @@ bool test_set_square (void){
   game_set_square( g , k ,f, S_ONE);
   if (game_get_square( g, k,f)!= S_ONE)return false ;
    
-
+ 
   uint i = DEFAULT_SIZE -2 ;
   uint j = DEFAULT_SIZE -1 ;
   game_set_square( g , i , j , S_ZERO);
