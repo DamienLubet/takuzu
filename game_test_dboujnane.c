@@ -94,6 +94,33 @@ bool test_game_default(void){
 	    }
 	}
     }
+    if(game_get_square(g, 0, 1) != S_IMMUTABLE_ONE){
+    	return false;
+    }
+    if(game_get_square(g, 0, 2) != S_IMMUTABLE_ZERO){
+    	return false;
+    }
+    if(game_get_square(g, 2, 1) != S_IMMUTABLE_ZERO){
+	return false;
+    }
+    if(game_get_square(g, 2, 4) != S_IMMUTABLE_ZERO){
+    	return false;
+    }
+    if(game_get_square(g, 3, 1) != S_IMMUTABLE_ZERO){
+	return false;
+    }
+    if(game_get_square(g, 3, 2) != S_IMMUTABLE_ONE){
+    	return false;
+    }
+    if(game_get_square(g, 4, 2) != S_IMMUTABLE_ONE){
+    	return false;
+    }
+    if(game_get_square(g, 4, 5) != S_IMMUTABLE_ZERO){
+    	return false;
+    }
+    if(game_get_square(g, 5, 5) != S_IMMUTABLE_ZERO){
+	return false;
+    }
     game_delete(g);
     return true;
 }
