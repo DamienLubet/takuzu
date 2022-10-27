@@ -86,10 +86,9 @@ bool test_game_default(void){
         game_delete(g);
         return false;
     }
-    game g1 = game_default();
     for(int i=0;i<DEFAULT_SIZE;i++){
     	for(int j=0; j<DEFAULT_SIZE;j++){
-	    if(game_get_square(g, i, j) != game_get_square(g1, i, j)){
+	    if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO){
 	    	return false;
 	    }
 	}
