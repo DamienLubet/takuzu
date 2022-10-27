@@ -1,33 +1,13 @@
-#include <stdio.h>
 #include <stdbool.h>
 #include <assert.h>
 #include <string.h>
-#include <stdlib.h>
-
-bool test_dummy(char *c){
-    if(c[0] == 'd'){
-	if(c[1] == 'u'){
-		if(c[2] == 'm'){
-			if(c[3] == 'm'){
-				if(c[4] == 'y'){
-					if(c[5] == '\0'){
-						return true;
-						}
-					}
-				}
-			}
-		}
-	}
-	return false;
-}
-
 #include <stdlib.h>
 #include <stdio.h>
 #include "game.h"
 #include "game_aux.h"
 
 void game_play(game g){
-    game_set_square(g, 0, 0, S_ZERO);
+    game_play_move(g, 0, 0, S_ZERO);
 }
 
 bool test_game_play_move(void){
@@ -55,12 +35,14 @@ bool test_game_is_over(void){
     bool win = game_is_over(g);
     bool win2 = game_is_over(g2);
     if(win == false && win2 == false){
+        game_delete(g);
+        game_delete(g2);
         return true;
     }else{
+        game_delete(g);
+        game_delete(g2);
         return false;
     }
-    game_delete(g);
-    game_delete(g2);
 }
 
 bool test_game_restart(void){
@@ -68,15 +50,24 @@ bool test_game_restart(void){
     if(g == NULL){
         return false;
     }
+    game_play(g);
     game_restart(g);
     if(g == NULL){
         game_delete(g);
         return false;
-    }else{
-        game_delete(g);
-        return true;
+    }
+    square s;
+    for(int i=0; i<DEFAULT_SIZE; i++){
+        for(int j=0; j<DEFAULT_SIZE; j++){
+            s = game_get_square(g, i, j);
+            if(s == S_ONE || s == S_ZERO){
+                game_delete(g);
+                return false;
+            }
+        }
     }
     game_delete(g);
+    return true;
 }
 
 bool test_game_print(void){
@@ -94,26 +85,39 @@ bool test_game_default(void){
     if(g == NULL){
         game_delete(g);
         return false;
-    }else{
-        game_delete(g);
-        return true;
     }
+    square s;
+    for(int i = 0; i<DEFAULT_SIZE; i++){
+        for(int j=0; j<DEFAULT_SIZE; j++){
+            s = game_get_square(g, i, j);
+            if(s == S_ZERO || s == S_ONE){
+                game_delete(g);
+                return false;
+            }
+        }
+    }
+    game_delete(g);
+    return true;
 }
 
 bool test_game_default_solution(void){
-    game g = game_default();
-    if(g == NULL){
-        return false;
-    }
-    game_delete(g);
     game solve = game_default_solution();
-    if(solve == NULL){
-        game_delete(solve);
-        return false;
-    }else{
-        game_delete(solve);
-        return true;
-    }
+	if(solve == NULL){
+		game_delete(solve);
+		return false;
+	}
+	square s;
+	for(uint i=0; i<DEFAULT_SIZE; i++){
+		for(uint j=0; j<DEFAULT_SIZE; j++){
+			s = game_get_square(solve, i, j);
+			if(s == S_EMPTY){
+				game_delete(solve);
+				return false;
+			}
+		}
+	}
+    game_delete(solve);
+    return true;
 }
 
 int main(int argc, char* argv[]){
