@@ -20,28 +20,17 @@ bool test_game_new (void){
   S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
   S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY};
 
-  
-  game g = game_new(s);
+  /**chek non squar null*/
 
+  game g = game_new(s);  
   if(g == NULL) return false ;
-
-  if ( g == game_new_empty()){
+  game g2 = game_new_empty();
+  bool k = game_equal(g,g2);
+  if (!k ){
     fprintf(stderr,"the squares are all empty !\n");
     return false ;
   }
   
-  for (int i = 0 ; i < DEFAULT_SIZE ; i++){
-    for (int j = 0; j < DEFAULT_SIZE ; j++){
-      square square = game_get_square( g, i,  j);
-      
-      if(square == S_ZERO ||square == S_ONE) {
-        fprintf(stderr,"Error in the  initial state of square %d %d \n",i,j);
-        return false ;
-      }
-      
-    }
-    
-  }
   game_delete(g);
   return true ;
 }
@@ -117,11 +106,7 @@ bool test_game_delete (void){
     return false ;
   }
   game_delete(g);
-  if ( !g ){
-    return true ;
-  }else{
-    return false ;
-  } 
+  return true; 
    
 }
 /*************************** TEST SET_SQUARE *******************************/
@@ -145,21 +130,22 @@ bool test_set_square (void){
     return false ;
   }
 
-  uint k = DEFAULT_SIZE /2 ;
-  uint f = DEFAULT_SIZE /2 ;
+
+  uint k = DEFAULT_SIZE /2 +1;
+  uint f = DEFAULT_SIZE /2 - 1;
   game_set_square( g , k ,f, S_ONE);
   if (game_get_square( g, k,f)!= S_ONE)return false ;
    
 
-  uint i = DEFAULT_SIZE -1 ;
+  uint i = DEFAULT_SIZE -2 ;
   uint j = DEFAULT_SIZE -1 ;
-  game_set_square( g , i , j , S_IMMUTABLE_ONE );
-  if (game_get_square( g, i ,j) != S_IMMUTABLE_ONE) return false ;
+  game_set_square( g , i , j , S_ZERO);
+  if (game_get_square( g, i ,j) != S_ZERO) return false ;
 
 
   uint h = DEFAULT_SIZE -1;
-  game_set_square( g , 0 ,h ,S_IMMUTABLE_ZERO);
-  if (game_get_square( g, 0 ,h) != S_IMMUTABLE_ZERO)return false ;
+  game_set_square( g , 0 ,h ,S_ONE);
+  if (game_get_square( g, 0 ,h) != S_ONE)return false ;
     
  
   game_set_square( g ,h ,0,S_ZERO);
