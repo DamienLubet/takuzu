@@ -86,15 +86,13 @@ bool test_game_default(void){
         game_delete(g);
         return false;
     }
-    square s;
-    for(int i = 0; i<DEFAULT_SIZE; i++){
-        for(int j=0; j<DEFAULT_SIZE; j++){
-            s = game_get_square(g, i, j);
-            if(s == S_ZERO || s == S_ONE){
-                game_delete(g);
-                return false;
-            }
-        }
+    game g1 = game_default();
+    for(int i=0;i<DEFAULT_SIZE;i++){
+    	for(int j=0; j<DEFAULT_SIZE;j++){
+	    if(game_get_square(g, i, j) != game_get_square(g1, i, j)){
+	    	return false;
+	    }
+	}
     }
     game_delete(g);
     return true;
