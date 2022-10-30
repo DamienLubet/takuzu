@@ -16,6 +16,9 @@ bool test_game_play_move(void){
         return false;
     }
     game_play(g);
+    if(game_get_square(g, 0, 0) != S_ZERO){
+        return false;
+    }
     if(game_is_over(g) == false){
         return true;
     }else{
@@ -34,7 +37,7 @@ bool test_game_is_over(void){
     game_play(g2);
     bool win = game_is_over(g);
     bool win2 = game_is_over(g2);
-    if(win == false && win2 == false){
+    if(win == false || win2 == false){
         game_delete(g);
         game_delete(g2);
         return true;
@@ -140,6 +143,150 @@ bool test_game_default_solution(void){
 			}
 		}
 	}
+    if(game_get_square(solve, 0, 0) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 0, 1) != S_IMMUTABLE_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 0, 2) != S_IMMUTABLE_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 0, 3) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 0, 4) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 0, 5) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 1, 0) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 1, 1) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 1, 2) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 1, 3) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 1, 4) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 1, 5) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 2, 0) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 2, 1) != S_IMMUTABLE_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 2, 2) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 2, 3) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 2, 4) != S_IMMUTABLE_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 2, 5) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 3, 0) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 3, 1) != S_IMMUTABLE_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 3, 2) != S_IMMUTABLE_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 3, 3) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 3, 4) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 3, 5) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 4, 0) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 4, 1) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 4, 2) != S_IMMUTABLE_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 4, 3) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 4, 4) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 4, 5) != S_IMMUTABLE_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 5, 0) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 5, 1) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 5, 2) != S_ZERO){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 5, 3) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 5, 4) != S_ONE){
+        game_delete(solve);
+        return false;
+    }
+    if(game_get_square(solve, 5, 5) != S_IMMUTABLE_ZERO){
+        game_delete(solve);
+        return false;
+    }
     game_delete(solve);
     return true;
 }
