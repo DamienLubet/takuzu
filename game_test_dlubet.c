@@ -18,13 +18,35 @@ bool test_game_play_check_move(){}
 
 /**************** HAS_ERROR ***************************/
 
-bool test_game_has_error(){}
+bool test_game_has_error(){
+  game g = mygame();
+  for (int i = 0; i < DEFAULT_SIZE; i++){
+    for (int j = 0; j < DEFAULT_SIZE; j++){
+      if(game_has_error(g, i, j) !=0 ){
+        return false;
+      }
+    }
+  }
+ 
+  game_set_square(g, 0, 3, S_ZERO);
+  game_set_square(g, 0, 4, S_ZERO);
+  if(game_has_error(g, 0, 0) == 0 || game_has_error(g, 0, 3) == 0 || game_has_error(g, 0, 4) == 0){
+    return false;
+  }
+  game_set_square(g, 0, 3, S_EMPTY);
+  game_set_square(g, 0, 5, S_ZERO);
+  if(game_has_error(g, 0, 0) == 0 || game_has_error(g, 0, 3) != 0 || game_has_error(g, 0, 4) == 0 || game_has_error(g, 0, 5) == 0){
+    return false;
+  }
+  game_delete(g);
+  return true;
+}
 
 
 /**************** IS_IMMUTABLE ***************************/
 
 bool test_game_is_immutable(){
-  game g = mygame();
+  game g = game_default();
   for (int i = 0; i < DEFAULT_SIZE; i++){
     for (int j = 0; j < DEFAULT_SIZE; j++){
       if((i == 0 && j == 1) || (i == 0 && j == 2) || (i == 2 && j == 1) || (i == 2 && j == 4) || 
@@ -122,6 +144,9 @@ int main(int argc, char* argv[]){
   else if(strcmp("game_is_immutable", argv[1]) == 0){
     ok = test_game_is_immutable();
   }
+  else if(strcmp("game_has_error", argv[1]) == 0){
+    ok = test_game_has_error();
+  } 
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
