@@ -25,12 +25,23 @@ bool test_game_has_error(){}
 
 bool test_game_is_immutable(){
   game g = mygame();
-  bool test1 = !game_is_immutable(g, 0, 0);
-  bool test2 = game_is_immutable(g, 0, 1);
-  if(test1 && test2){
-    return true;
+  for (int i = 0; i < DEFAULT_SIZE; i++){
+    for (int j = 0; j < DEFAULT_SIZE; j++){
+      if((i == 0 && j == 1) || (i == 0 && j == 2) || (i == 2 && j == 1) || (i == 2 && j == 4) || 
+      (i == 3 && j == 1) || (i == 3 && j == 2) || (i == 4 && j == 2) || (i == 4 && j == 5) || (i == 5 && j == 5)){
+        if(game_is_immutable(g,i,j) != true){
+          return false;
+        }
+      } 
+      if(i == 0 && j == 0){
+        if(game_is_immutable(g, i, j) != false){
+          return false;
+        }
+      }
+    }
   }
-  return false;
+  game_delete(g);
+  return true;
 }
 
 
