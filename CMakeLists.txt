@@ -41,5 +41,6 @@ add_test(test_dlubet_dummy ./game_test_dlubet dummy)
 add_test(test_dlubet_test_game_is_empty ./game_test_dlubet game_is_empty)
 add_test(test_dlubet_test_game_is_immutable ./game_test_dlubet game_is_immutable)
 add_test(test_dlubet_test_game_has_error ./game_test_dlubet game_has_error)
+add_test(test_dlubet_test_game_check_move ./game_test_dlubet game_check_move)
 
 

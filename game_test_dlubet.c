@@ -14,7 +14,34 @@ game mygame(){
 
 /**************** PLAY_CHECK_MOVE ***************************/
 
-bool test_game_play_check_move(){}
+bool test_game_check_move(){
+  game g = mygame();
+  bool test;
+  bool test2;
+  bool test3;
+  bool test4;
+  bool test5;
+  if (game_check_move(g, 0, 0,S_EMPTY) != false && game_check_move(g, 0, 0,S_ONE) != false && game_check_move(g, 0, 0, S_ZERO) != false){
+    test = true;
+  }
+  if (game_check_move(g, 0, 1,S_EMPTY) == false && game_check_move(g, 0, 1,S_ONE) == false && game_check_move(g, 0, 1, S_ZERO) == false){
+    test2 = true;
+  }
+  if (game_check_move(g, 0, 0,S_EMPTY) != false && game_check_move(g, 0, 0,S_IMMUTABLE_ONE) == false && game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) == false){
+    test3 = true;
+  }
+  if(game_check_move(g, 6, 0,S_EMPTY) == false && game_check_move(g, 6, 0,S_ONE) == false && game_check_move(g, 6, 0, S_ZERO) == false){
+    test4 = true;
+  }
+  if(game_check_move(g, 0, 6,S_EMPTY) == false && game_check_move(g, 0, 6,S_ONE) == false && game_check_move(g, 0, 6, S_ZERO) == false){
+    test4 = true;
+  }
+  game_delete(g);
+  if(test && test2 && test3 && test4){
+    return true;
+  }
+  return false;
+}
 
 /**************** HAS_ERROR ***************************/
 
@@ -151,6 +178,9 @@ int main(int argc, char* argv[]){
   }
   else if(strcmp("game_has_error", argv[1]) == 0){
     ok = test_game_has_error();
+  }
+  else if(strcmp("game_check_move", argv[1]) == 0){
+    ok = test_game_check_move();
   } 
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
