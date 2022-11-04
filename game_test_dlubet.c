@@ -34,10 +34,10 @@ bool test_game_check_move(){
     test4 = true;
   }
   if(game_check_move(g, 0, 6,S_EMPTY) == false && game_check_move(g, 0, 6,S_ONE) == false && game_check_move(g, 0, 6, S_ZERO) == false){
-    test4 = true;
+    test5 = true;
   }
   game_delete(g);
-  if(test && test2 && test3 && test4){
+  if(test && test2 && test3 && test4 && test5){
     return true;
   }
   return false;
