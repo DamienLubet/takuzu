@@ -123,6 +123,48 @@ bool test_game_get_next_number(){
 
 }
 
+/**************** GET_NUMBER ***************************/
+
+bool test_game_get_number(){
+  game g = game_new_empty();
+  if (!g){
+    fprintf(stderr,"invalid pointer in the get square !\n") ;
+    return false;
+  }
+  for(uint i = 0; i < DEFAULT_SIZE; i++){
+    for (uint j = 0;j < DEFAULT_SIZE; j++){
+      square square = game_get_number(g, i, j);
+      if(square != -1){
+        return false;
+      }
+    }
+  }
+  uint k = DEFAULT_SIZE /2;
+  uint f = DEFAULT_SIZE /2;
+  game_set_square(g, k, f, S_ONE);
+  if (game_get_number(g, k, f) != 1){
+    return false;
+  }
+  uint i = DEFAULT_SIZE -1;
+  uint j = DEFAULT_SIZE -1;
+  game_set_square(g, i, j, S_IMMUTABLE_ONE);
+  if (game_get_number( g, i, j) != 1){
+    return false;
+  } 
+  uint h = DEFAULT_SIZE -1;
+  game_set_square( g , 0, h, S_IMMUTABLE_ZERO);
+  if (game_get_number( g, 0, h) != 0){ 
+    return false;
+  }
+  game_set_square( g ,h ,0,S_ZERO);
+  if ( game_get_number( g, h, 0) != 0){
+    return false;
+  }
+  game_delete(g);
+  return true ;
+
+}
+
 /**************** GET_NEXT_SQUARE ***************************/
 
 bool test_game_get_next_square(){
@@ -181,7 +223,10 @@ int main(int argc, char* argv[]){
   }
   else if(strcmp("game_check_move", argv[1]) == 0){
     ok = test_game_check_move();
-  } 
+  }
+  else if(strcmp("game_get_number", argv[1]) == 0){
+    ok = test_game_get_number();
+  }
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
