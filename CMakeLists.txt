@@ -43,4 +43,5 @@ add_test(test_dlubet_test_game_is_immutable ./game_test_dlubet game_is_immutable
 add_test(test_dlubet_test_game_has_error ./game_test_dlubet game_has_error)
 add_test(test_dlubet_test_game_check_move ./game_test_dlubet game_check_move)
 add_test(test_dlubet_test_game_get_number ./game_test_dlubet game_get_number)
-
+add_test(test_dlubet_test_game_get_next_number ./game_test_dlubet game_get_next_number)
+add_test(test_dlubet_test_game_get_next_square ./game_test_dlubet game_get_next_square)

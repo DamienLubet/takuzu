@@ -116,11 +116,56 @@ bool test_game_is_empty(){
 /**************** GET_NEXT_NUMBER ***************************/
 
 bool test_game_get_next_number(){
-  game g = mygame();
-  bool test1;
-  bool test2;
-  bool test3;
-
+  game g = game_new_empty();
+  if (!g){
+    fprintf(stderr,"invalid pointer in the get square !\n") ;
+    return false;
+  }
+  for(uint i = 0; i < DEFAULT_SIZE - 1; i++){
+    for (uint j = 0; j < DEFAULT_SIZE - 1; j++){
+      int number1 = game_get_next_number(g, i, j, RIGHT, 1);
+      int number2 = game_get_next_number(g, i, j, DOWN, 1);
+      if(number1 != -1 || number2 != -1){
+        return false;
+      }
+      if( i == 1){ 
+        int number3 = game_get_next_number(g, i, j, UP, 1);
+        if(number3 != -1){
+            return false;
+        }
+      }
+      if( j == 1){ 
+        int number4 = game_get_next_number(g, i, j, LEFT, 1);
+        if(number4 != -1){
+            return false;
+        }
+      }
+      
+    }
+  }
+  uint k = DEFAULT_SIZE /2;
+  uint f = DEFAULT_SIZE /2;
+  game_set_square(g, k, f, S_ONE);
+  if (game_get_next_number(g, k+1, f, UP, 1) != 1 || game_get_next_number(g, k, f+1, LEFT, 1) != 1){
+    return false;
+  }
+  uint i = DEFAULT_SIZE -1;
+  uint j = DEFAULT_SIZE -1;
+  game_set_square(g, i, j, S_IMMUTABLE_ONE);
+  if (game_get_next_number( g, i-1, j, DOWN, 1) != 1 || game_get_next_number( g, i, j-1, RIGHT, 1) != 1){
+    return false;
+  } 
+  uint h = DEFAULT_SIZE -1;
+  game_set_square( g , 0, h, S_IMMUTABLE_ZERO);
+  if (game_get_next_number( g, 0, h-2, RIGHT, 2) != 0){ 
+    return false;
+  }
+  game_set_square( g ,h ,0,S_ZERO);
+  if (game_get_next_number(g, h-2, 0, DOWN, 2) != 0){
+    return false;
+  }
+  game_delete(g);
+  return true ;
 }
 
 /**************** GET_NUMBER ***************************/
@@ -133,8 +178,8 @@ bool test_game_get_number(){
   }
   for(uint i = 0; i < DEFAULT_SIZE; i++){
     for (uint j = 0;j < DEFAULT_SIZE; j++){
-      square square = game_get_number(g, i, j);
-      if(square != -1){
+      int number = game_get_number(g, i, j);
+      if(number != -1){
         return false;
       }
     }
@@ -168,9 +213,58 @@ bool test_game_get_number(){
 /**************** GET_NEXT_SQUARE ***************************/
 
 bool test_game_get_next_square(){
-  game g = mygame();
-
+  game g = game_new_empty();
+  if (!g){
+    fprintf(stderr,"invalid pointer in the get square !\n") ;
+    return false;
+  }
+  for(uint i = 0; i < DEFAULT_SIZE - 1; i++){
+    for (uint j = 0; j < DEFAULT_SIZE - 1; j++){
+      square square1 = game_get_next_square(g, i, j, RIGHT, 1);
+      square square2 = game_get_next_square(g, i, j, DOWN, 1);
+      if(square1 != S_EMPTY || square2 != S_EMPTY){
+        return false;
+      }
+      if( i == 1){ 
+        square square3 = game_get_next_square(g, i, j, UP, 1);
+        if(square3 != S_EMPTY){
+            return false;
+        }
+      }
+      if( j == 1){ 
+        square square4 = game_get_next_square(g, i, j, LEFT, 1);
+        if(square4 != S_EMPTY){
+            return false;
+        }
+      }
+      
+    }
+  }
+  uint k = DEFAULT_SIZE /2;
+  uint f = DEFAULT_SIZE /2;
+  game_set_square(g, k, f, S_ONE);
+  if (game_get_next_square(g, k+1, f, UP, 1) != S_ONE || game_get_next_square(g, k, f+1, LEFT, 1) != S_ONE){
+    return false;
+  }
+  uint i = DEFAULT_SIZE -1;
+  uint j = DEFAULT_SIZE -1;
+  game_set_square(g, i, j, S_IMMUTABLE_ONE);
+  if (game_get_next_square( g, i-1, j, DOWN, 1) != S_IMMUTABLE_ONE || game_get_next_square( g, i, j-1, RIGHT, 1) != S_IMMUTABLE_ONE){
+    return false;
+  } 
+  uint h = DEFAULT_SIZE -1;
+  game_set_square( g , 0, h, S_IMMUTABLE_ZERO);
+  if (game_get_next_square( g, 0, h-2, RIGHT, 2) != S_IMMUTABLE_ZERO){ 
+    return false;
+  }
+  game_set_square( g ,h , 0, S_ZERO);
+  if (game_get_next_square(g, h-2, 0, DOWN, 2) != S_ZERO){
+    return false;
+  }
+  game_delete(g);
+  return true ;
 }
+
 
 
 
@@ -226,6 +320,12 @@ int main(int argc, char* argv[]){
   }
   else if(strcmp("game_get_number", argv[1]) == 0){
     ok = test_game_get_number();
+  }
+  else if(strcmp("game_get_next_number", argv[1]) == 0){
+    ok = test_game_get_next_number();
+  }
+  else if(strcmp("game_get_next_square", argv[1]) == 0){
+    ok = test_game_get_next_square();
   }
   else{
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
