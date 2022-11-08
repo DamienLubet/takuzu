@@ -15,16 +15,18 @@ bool test_game_play_move(void){
     if(g == NULL){
         return false;
     }
-    game_play(g);
-    if(game_get_square(g, 0, 0) != S_ZERO){
-        return false;
-    }
-    if(game_is_over(g) == false){
-        return true;
-    }else{
-        return false;
+    for(int i = 0; i < DEFAULT_SIZE; i++){
+        for (int j = 0; j < DEFAULT_SIZE; j++){
+            if(game_check_move(g, i, j, S_ZERO) == true){
+                game_play_move(g, i, j, S_ZERO);
+                if(game_get_square(g, i, j) != S_ZERO){
+                    return false;
+                }
+            }
+        }
     }
     game_delete(g);
+    return true;
 }
 
 bool test_game_is_over(void){
