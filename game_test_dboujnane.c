@@ -31,22 +31,50 @@ bool test_game_play_move(void){
 
 bool test_game_is_over(void){
     game g = game_default();
-    game g2 = game_default_solution();
-    if(g == NULL || g2 == NULL){
+    if(g == NULL){
         return false;
     }
+    game_play(g);
     bool win = game_is_over(g);
-    bool win2 = game_is_over(g2);
-    if(win == true && win2 != true){
-        return false;
-    }
-    game_play_move(g2, 0, 4, S_ONE);
-    bool win3 = game_is_over(g2);
-    if(win3 == true){
+    if(win == true){
         return false;
     }
     game_delete(g);
-    game_delete(g2); 
+    game g2 = game_default_solution();
+    bool win2 = game_is_over(g2);
+    if(win2 == false){
+        return false;
+    }
+
+    for(int i = 0; i < DEFAULT_SIZE-2; i++){
+        for (int j = 0; j < DEFAULT_SIZE-2; j++){
+            if(game_get_square(g, i, j) == S_ZERO || game_get_square(g, i, j) == S_IMMUTABLE_ZERO){
+                if(game_get_next_number(g, i, j, RIGHT, 1) == 0 && game_get_next_number(g, i, j, RIGHT, 2) == 0){
+                    if(game_is_over(g2) == true){
+                        return false;
+                    }
+                }
+                if(game_get_next_number(g, i, j, DOWN, 1) == 0 && game_get_next_number(g, i, j, DOWN, 2) == 0){
+                    if(game_is_over(g2) == true){
+                        return false;
+                    }
+                }
+            } 
+            if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_IMMUTABLE_ONE){
+                if(game_get_next_number(g, i, j, RIGHT, 1) == 1 && game_get_next_number(g, i, j, RIGHT, 2) == 1){
+                    if(game_is_over(g2) == true){
+                        return false;
+                    } 
+                }
+                if(game_get_next_number(g, i, j, DOWN, 1) == 1 && game_get_next_number(g, i, j, DOWN, 2) == 1){
+                    if(game_is_over(g2) == true){
+                        return false;
+                    }
+                } 
+            }
+        }
+    }
+    game_delete(g2);
     return true;
 }
 
