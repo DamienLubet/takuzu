@@ -45,35 +45,13 @@ bool test_game_is_over(void){
     if(win2 == false){
         return false;
     }
-    game_play_move(g2, 0, 4, S_ONE);
-    for(int i = 0; i < DEFAULT_SIZE-2; i++){
-        for (int j = 0; j < DEFAULT_SIZE-2; j++){
-            if(game_get_square(g, i, j) == S_ZERO || game_get_square(g, i, j) == S_IMMUTABLE_ZERO){
-                if(game_get_next_number(g, i, j, RIGHT, 1) == 0 && game_get_next_number(g, i, j, RIGHT, 2) == 0){
-                    if(game_is_over(g2) == true){
-                        return false;
-                    }
-                }
-                if(game_get_next_number(g, i, j, DOWN, 1) == 0 && game_get_next_number(g, i, j, DOWN, 2) == 0){
-                    if(game_is_over(g2) == true){
-                        return false;
-                    }
-                }
-            } 
-            if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_IMMUTABLE_ONE){
-                if(game_get_next_number(g, i, j, RIGHT, 1) == 1 && game_get_next_number(g, i, j, RIGHT, 2) == 1){
-                    if(game_is_over(g2) == true){
-                        return false;
-                    } 
-                }
-                if(game_get_next_number(g, i, j, DOWN, 1) == 1 && game_get_next_number(g, i, j, DOWN, 2) == 1){
-                    if(game_is_over(g2) == true){
-                        return false;
-                    }
-                } 
-            }
-        }
-    }
+    game_delete(g2);
+    game g3 = game_default_solution();
+    game_play_move(g3, 0, 4, S_ONE);
+    bool win3 = game_is_over(g3);
+    if(win3 == true){
+        return false;
+    } 
     game_delete(g2);
     return true;
 }
