@@ -49,51 +49,61 @@ bool test_game_is_over(void){
         game_delete(g);
         game_delete(g2);
         game_delete(g3);
+        game_delete(g4);
         return false;
     }
-    /*
-    game_play_move(g3, 0, 0, S_ONE);
-    game_play_move(g3, 0, 3, S_ZERO);
-    game_play_move(g3, 0, 4, S_ZERO);
-    game_play_move(g3, 0, 3, S_ONE);
-    game_play_move(g3, 1, 0, S_ZERO);
-    game_play_move(g3, 1, 1, S_ONE);
-    game_play_move(g3, 1, 2, S_ONE);
-    game_play_move(g3, 1, 3, S_ZERO);
-    game_play_move(g3, 1, 4, S_ONE);
-    game_play_move(g3, 1, 5, S_ZERO);
-    game_play_move(g3, 2, 0, S_ONE);
-    game_play_move(g3, 2, 2, S_ZERO);
-    game_play_move(g3, 2, 3, S_ONE);
-    game_play_move(g3, 2, 5, S_ONE);
-    game_play_move(g3, 3, 0, S_ONE);
-    game_play_move(g3, 3, 3, S_ZERO);
-    game_play_move(g3, 3, 4, S_ZERO);
-    game_play_move(g3, 3, 5, S_ONE);
-    game_play_move(g3, 4, 0, S_ZERO);
-    game_play_move(g3, 4, 1, S_ONE);
-    game_play_move(g3, 4, 3, S_ZERO);
-    game_play_move(g3, 4, 4, S_ONE);
-    game_play_move(g3, 5, 0, S_ONE);
-    game_play_move(g3, 5, 1, S_ZERO);
-    game_play_move(g3, 5, 2, S_ZERO);
-    game_play_move(g3, 5, 3, S_ONE);
-    game_play_move(g3, 5, 4, S_ONE);*/
-    if(game_is_over(g3) != false){
+    game_play_move(g4, 0, 0, S_ONE);
+    game_play_move(g4, 0, 3, S_ZERO);
+    game_play_move(g4, 0, 4, S_ZERO);
+    game_play_move(g4, 0, 3, S_ONE);
+    game_play_move(g4, 1, 0, S_ZERO);
+    game_play_move(g4, 1, 1, S_ONE);
+    game_play_move(g4, 1, 2, S_ONE);
+    game_play_move(g4, 1, 3, S_ZERO);
+    game_play_move(g4, 1, 4, S_ONE);
+    game_play_move(g4, 1, 5, S_ZERO);
+    game_play_move(g4, 2, 0, S_ONE);
+    game_play_move(g4, 2, 2, S_ZERO);
+    game_play_move(g4, 2, 3, S_ONE);
+    game_play_move(g4, 2, 5, S_ONE);
+    game_play_move(g4, 3, 0, S_ONE);
+    game_play_move(g4, 3, 3, S_ZERO);
+    game_play_move(g4, 3, 4, S_ZERO);
+    game_play_move(g4, 3, 5, S_ONE);
+    game_play_move(g4, 4, 0, S_ZERO);
+    game_play_move(g4, 4, 1, S_ONE);
+    game_play_move(g4, 4, 3, S_ZERO);
+    game_play_move(g4, 4, 4, S_ONE);
+    game_play_move(g4, 5, 0, S_ONE);
+    game_play_move(g4, 5, 1, S_ZERO);
+    game_play_move(g4, 5, 2, S_ZERO);
+    game_play_move(g4, 5, 3, S_ONE);
+    game_play_move(g4, 5, 4, S_ONE);
+    if(game_is_over(g4) != false){
         game_delete(g);
         game_delete(g2);
         game_delete(g3);
+        game_delete(g4);
         return false;
     }
     if(win == false || win2 == false){
         game_delete(g);
         game_delete(g2);
+        game_delete(g3);
+        game_delete(g4);
         return true;
     }else{
         game_delete(g);
         game_delete(g2);
+        game_delete(g3);
+        game_delete(g4);
         return false;
     }
+    game_delete(g);
+    game_delete(g2);
+    game_delete(g3);
+    game_delete(g4);
+    return true;
 }
 
 bool test_game_restart(void){
