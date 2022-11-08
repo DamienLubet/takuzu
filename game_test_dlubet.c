@@ -47,26 +47,31 @@ bool test_game_check_move(){
 
 bool test_game_has_error(){
   game g = mygame();
+  bool test = true;
+  bool test2 = true;
+  bool test3 = true;
   for (int i = 0; i < DEFAULT_SIZE; i++){
     for (int j = 0; j < DEFAULT_SIZE; j++){
       if(game_has_error(g, i, j) !=0 ){
-        return false;
+        test = false;
       }
     }
   }
- 
   game_set_square(g, 0, 3, S_ZERO);
   game_set_square(g, 0, 4, S_ZERO);
   if(game_has_error(g, 0, 0) == 0 || game_has_error(g, 0, 3) == 0 || game_has_error(g, 0, 4) == 0){
-    return false;
+    test2 = false;
   }
   game_set_square(g, 0, 3, S_EMPTY);
   game_set_square(g, 0, 5, S_ZERO);
   if(game_has_error(g, 0, 0) == 0 || game_has_error(g, 0, 3) != 0 || game_has_error(g, 0, 4) == 0 || game_has_error(g, 0, 5) == 0){
-    return false;
+    test3 = false;
   }
   game_delete(g);
-  return true;
+  if(test && test2 && test3){
+    return true;
+  }
+  return false;
 }
 
 
