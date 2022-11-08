@@ -45,7 +45,7 @@ bool test_game_is_over(void){
     if(win2 == false){
         return false;
     }
-
+    game_play_move(g2, 0, 4, S_ONE);
     for(int i = 0; i < DEFAULT_SIZE-2; i++){
         for (int j = 0; j < DEFAULT_SIZE-2; j++){
             if(game_get_square(g, i, j) == S_ZERO || game_get_square(g, i, j) == S_IMMUTABLE_ZERO){
