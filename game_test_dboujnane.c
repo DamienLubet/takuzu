@@ -15,7 +15,6 @@ bool test_game_play_move(void){
     if(g == NULL){
         return false;
     }
-<<<<<<< HEAD
     game_play(g);
     if(game_get_square(g, 0, 0) != S_ZERO){
         return false;
@@ -24,7 +23,7 @@ bool test_game_play_move(void){
         return true;
     }else{
         return false;
-=======
+    }
     for(int i = 0; i < DEFAULT_SIZE; i++){
         for (int j = 0; j < DEFAULT_SIZE; j++){
             if(game_check_move(g, i, j, S_ZERO) == true){
@@ -34,7 +33,6 @@ bool test_game_play_move(void){
                 }
             }
         }
->>>>>>> bf0e1f5777d6905c3fe00f9b2176ba169e686a1a
     }
     game_delete(g);
     return true;
