@@ -31,80 +31,26 @@ bool test_game_play_move(void){
 
 bool test_game_is_over(void){
     game g = game_default();
-    game g2 = game_default();
+    game g2 = game_default_solution();
     if(g == NULL || g2 == NULL){
         return false;
     }
-    game_play(g);
-    game_play(g2);
     bool win = game_is_over(g);
     bool win2 = game_is_over(g2);
-    game g4 = game_default();
-    game g3 = game_default_solution();
-    game_play_move(g3, 1, 1, S_ZERO);
-    game_play_move(g3, 1, 2, S_ZERO);
-    game_play_move(g3, 1, 3, S_ONE);
-    game_play_move(g3, 1, 5, S_ONE);
-    if(game_is_over(g3) != false){
-        game_delete(g);
-        game_delete(g2);
-        game_delete(g3);
-        game_delete(g4);
+    if(win == true && win2 != true){
         return false;
     }
-    game_play_move(g4, 0, 0, S_ONE);
-    game_play_move(g4, 0, 3, S_ZERO);
-    game_play_move(g4, 0, 4, S_ZERO);
-    game_play_move(g4, 0, 3, S_ONE);
-    game_play_move(g4, 1, 0, S_ZERO);
-    game_play_move(g4, 1, 1, S_ONE);
-    game_play_move(g4, 1, 2, S_ONE);
-    game_play_move(g4, 1, 3, S_ZERO);
-    game_play_move(g4, 1, 4, S_ONE);
-    game_play_move(g4, 1, 5, S_ZERO);
-    game_play_move(g4, 2, 0, S_ONE);
-    game_play_move(g4, 2, 2, S_ZERO);
-    game_play_move(g4, 2, 3, S_ONE);
-    game_play_move(g4, 2, 5, S_ONE);
-    game_play_move(g4, 3, 0, S_ONE);
-    game_play_move(g4, 3, 3, S_ZERO);
-    game_play_move(g4, 3, 4, S_ZERO);
-    game_play_move(g4, 3, 5, S_ONE);
-    game_play_move(g4, 4, 0, S_ZERO);
-    game_play_move(g4, 4, 1, S_ONE);
-    game_play_move(g4, 4, 3, S_ZERO);
-    game_play_move(g4, 4, 4, S_ONE);
-    game_play_move(g4, 5, 0, S_ONE);
-    game_play_move(g4, 5, 1, S_ZERO);
-    game_play_move(g4, 5, 2, S_ZERO);
-    game_play_move(g4, 5, 3, S_ONE);
-    game_play_move(g4, 5, 4, S_ONE);
-    if(game_is_over(g4) != false){
-        game_delete(g);
-        game_delete(g2);
-        game_delete(g3);
-        game_delete(g4);
-        return false;
-    }
-    if(win == false || win2 == false){
-        game_delete(g);
-        game_delete(g2);
-        game_delete(g3);
-        game_delete(g4);
-        return true;
-    }else{
-        game_delete(g);
-        game_delete(g2);
-        game_delete(g3);
-        game_delete(g4);
+    game_play_move(g2, 0, 4, S_ONE);
+    bool win3 = game_is_over(g2);
+    if(win3 == true){
         return false;
     }
     game_delete(g);
-    game_delete(g2);
-    game_delete(g3);
-    game_delete(g4);
+    game_delete(g2); 
     return true;
 }
+
+    
 
 bool test_game_restart(void){
     game g = game_default();
