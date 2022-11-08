@@ -40,16 +40,6 @@ bool test_game_check_move(){
   if(test && test2 && test3 && test4 && test5){
     return true;
   }
-  
-game g1 = game_default();
-
-
-
-
-
-
-
-
 
 return false;
 }
@@ -142,7 +132,7 @@ bool test_game_is_empty(){
   }
   return false;
 }
-
+ 
 
 /**************** GET_NEXT_NUMBER ***************************/
 
