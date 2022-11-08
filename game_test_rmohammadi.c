@@ -76,7 +76,7 @@ bool test_game_copy (void){
 /*************************** TEST GAME_EQUAL***************************/
 
 bool test_game_equal (void){
-  game g1 ,g2 ;
+  game g1 ,g2 ,g3;
   g1 = game_default() ;
   g2 = game_default() ;
   if(g1 == NULL) return false ;
@@ -92,8 +92,13 @@ bool test_game_equal (void){
       }
     }
   }
+  g3 = game_new_empty();
+  if(g3 == NULL) return false ;
+  bool t = game_equal(g1, g3);
+  if (t) return false;
   game_delete(g1);
   game_delete(g2);
+   game_delete(g3);
   return true ;
 }
 
@@ -143,6 +148,7 @@ bool test_set_square (void){
  
   uint i = DEFAULT_SIZE -2 ;
   uint j = DEFAULT_SIZE -1 ;
+  
   game_set_square( g , i , j , S_ZERO);
   if (game_get_square( g, i ,j) != S_ZERO) return false ;
 
@@ -178,17 +184,14 @@ bool test_get_square (void){
       if(square != S_EMPTY) return false ;
     }
   }
-  
-  
-  
-  uint k = DEFAULT_SIZE /2 ;
-  uint f = DEFAULT_SIZE /2 ;
+  uint k = DEFAULT_SIZE /2 -2;
+  uint f = DEFAULT_SIZE /2 -1 ;
   game_set_square( g , k ,f, S_ONE);
   if (game_get_square( g, k,f)!= S_ONE)return false ;
    
 
   uint i = DEFAULT_SIZE -1 ;
-  uint j = DEFAULT_SIZE -1 ;
+  uint j = DEFAULT_SIZE -2 ;
   game_set_square( g , i , j , S_IMMUTABLE_ONE );
   if (game_get_square( g, i ,j) != S_IMMUTABLE_ONE) return false ;
 
