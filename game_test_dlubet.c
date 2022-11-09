@@ -59,12 +59,12 @@ bool test_game_has_error(){
   }
   game_set_square(g, 0, 3, S_ZERO);
   game_set_square(g, 0, 4, S_ZERO);
-  if(game_has_error(g, 0, 0) == 0 || game_has_error(g, 0, 3) == 0 || game_has_error(g, 0, 4) == 0){
+  if(game_has_error(g, 0, 0) == 0 && game_has_error(g, 0, 3) == 0 && game_has_error(g, 0, 4) == 0){
     test2 = false;
   }
   game_set_square(g, 0, 3, S_EMPTY);
   game_set_square(g, 0, 5, S_ZERO);
-  if(game_has_error(g, 0, 0) == 0 || game_has_error(g, 0, 3) != 0 || game_has_error(g, 0, 4) == 0 || game_has_error(g, 0, 5) == 0){
+  if(game_has_error(g, 0, 0) == 0 && game_has_error(g, 0, 3) != 0 && game_has_error(g, 0, 4) == 0 && game_has_error(g, 0, 5) == 0){
     test3 = false;
   }
   game_delete(g);
