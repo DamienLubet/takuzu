@@ -49,7 +49,7 @@ bool test_game_has_error(){
   game g = mygame();
   for (int i = 0; i < DEFAULT_SIZE; i++){
     for (int j = 0; j < DEFAULT_SIZE; j++){
-      if(game_has_error(g, i, j) !=0 ){
+      if(game_has_error(g, i, j) != false ){
         return false;
       }
     }
@@ -58,12 +58,12 @@ bool test_game_has_error(){
   game g2 = game_default_solution();
   game_set_square(g2, 0, 3, S_ZERO);
   game_set_square(g2, 0, 4, S_ZERO);
-  if(game_has_error(g2, 0, 0) == 0 && game_has_error(g2, 0, 3) == 0 && game_has_error(g2, 0, 4) == 0){
+  if(game_has_error(g2, 0, 0) == false && game_has_error(g2, 0, 3) == false && game_has_error(g2, 0, 4) == false){
     return false;
   }
   game_set_square(g2, 0, 3, S_EMPTY);
   game_set_square(g2, 0, 5, S_ZERO);
-  if(game_has_error(g2, 0, 0) == 0 && game_has_error(g2, 0, 3) != 0 && game_has_error(g2, 0, 4) == 0 && game_has_error(g2, 0, 5) == 0){
+  if(game_has_error(g2, 0, 0) == false && game_has_error(g2, 0, 4) == false && game_has_error(g2, 0, 5) == false){
     return false;
   }
   game_delete(g2);
