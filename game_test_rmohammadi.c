@@ -76,33 +76,20 @@ bool test_game_copy (void){
 /*************************** TEST GAME_EQUAL***************************/
 
 bool test_game_equal (void){
-  game g1 ,g2 ,g3;
-  g1 = game_default() ;
-  g2 = game_default() ;
-  if(g1 == NULL) return false ;
-  if(g2 == NULL) return false;
-  bool k = game_equal(g1, g2);
-  if(k){
-    for (int i = 0 ; i < DEFAULT_SIZE ; i++){
-      for (int j = 0; j < DEFAULT_SIZE ; j++){
-        square square1 = game_get_square( g1, i,  j);
-        square square2 = game_get_square( g2, i,  j);
-        if (square1 != square2) return false ;
-
+  game g1 = game_default();
+  game g2 = game_default();
+  game_set_square(g1, 0, 1, S_ONE);
+  for (int i = 0 ; i < DEFAULT_SIZE ; i++){
+    for (int j = 0; j < DEFAULT_SIZE ; j++){
+      if (game_get_square( g1, i,  j) != game_get_square( g2, i,  j)){
+        if (game_equal(g1, g2) == true){
+          return false;
+        }
       }
     }
   }
-  g3 = game_new_empty();
-  if(g3 == NULL) return false ;
-  bool t = game_equal(g1, g3);
-  if (t) return false;
-  game_play_move(g1, 0, 0, S_ZERO);
-  if(game_get_square(g1, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g2, 0, 2) != S_IMMUTABLE_ZERO /*|| game_get_square(g1, 0, 1) != game_get_square(g2, 0, 2) */|| game_get_square(g1, 0, 0) == game_get_square(g2, 0, 2)){
-    return false;
-  }
   game_delete(g1);
   game_delete(g2);
-  game_delete(g3);
   return true ;
 }
 
