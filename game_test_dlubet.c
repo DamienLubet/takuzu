@@ -47,31 +47,27 @@ bool test_game_check_move(){
 
 bool test_game_has_error(){
   game g = mygame();
-  bool test = true;
-  bool test2 = true;
-  bool test3 = true;
   for (int i = 0; i < DEFAULT_SIZE; i++){
     for (int j = 0; j < DEFAULT_SIZE; j++){
       if(game_has_error(g, i, j) !=0 ){
-        test = false;
+        return false;
       }
     }
   }
-  game_set_square(g, 0, 3, S_ZERO);
-  game_set_square(g, 0, 4, S_ZERO);
-  if(game_has_error(g, 0, 0) == 0 && game_has_error(g, 0, 3) == 0 && game_has_error(g, 0, 4) == 0){
-    test2 = false;
-  }
-  game_set_square(g, 0, 3, S_EMPTY);
-  game_set_square(g, 0, 5, S_ZERO);
-  if(game_has_error(g, 0, 0) == 0 && game_has_error(g, 0, 3) != 0 && game_has_error(g, 0, 4) == 0 && game_has_error(g, 0, 5) == 0){
-    test3 = false;
-  }
   game_delete(g);
-  if(test && test2 && test3){
-    return true;
+  game g2 = game_default_solution();
+  game_set_square(g2, 0, 3, S_ZERO);
+  game_set_square(g2, 0, 4, S_ZERO);
+  if(game_has_error(g2, 0, 0) == 0 && game_has_error(g2, 0, 3) == 0 && game_has_error(g2, 0, 4) == 0){
+    return false;
   }
-  return false;
+  game_set_square(g2, 0, 3, S_EMPTY);
+  game_set_square(g2, 0, 5, S_ZERO);
+  if(game_has_error(g2, 0, 0) == 0 && game_has_error(g2, 0, 3) != 0 && game_has_error(g2, 0, 4) == 0 && game_has_error(g2, 0, 5) == 0){
+    return false;
+  }
+  game_delete(g2);
+  return true;
 }
 
 
