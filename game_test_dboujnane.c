@@ -46,7 +46,10 @@ bool test_game_is_over(void){
         return false;
     }
     game g4 = game_default();
-    game_play_move(g4, 0, 0, S_ONE);
+    game_play_move(g4, 1, 0, S_ZERO);
+    game_play_move(g4, 1, 1, S_ZERO);
+    game_play_move(g4, 1, 2, S_ZERO);
+    /*game_play_move(g4, 0, 0, S_ONE);
     game_play_move(g4, 0, 3, S_ZERO);
     game_play_move(g4, 0, 4, S_ZERO);
     game_play_move(g4, 0, 3, S_ONE);
@@ -72,7 +75,7 @@ bool test_game_is_over(void){
     game_play_move(g4, 5, 1, S_ONE);
     game_play_move(g4, 5, 2, S_ZERO);
     game_play_move(g4, 5, 3, S_ONE);
-    game_play_move(g4, 5, 4, S_ONE);
+    game_play_move(g4, 5, 4, S_ONE);*/
     if(game_is_over(g4) != false){
         game_delete(g);
         game_delete(g2);
