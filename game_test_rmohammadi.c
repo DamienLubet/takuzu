@@ -96,9 +96,12 @@ bool test_game_equal (void){
   if(g3 == NULL) return false ;
   bool t = game_equal(g1, g3);
   if (t) return false;
+  if(game_get_square(g1, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g2, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g1, 0, 1) != game_get_square(g2, 0, 1) || k != true){
+    return false;
+  }
   game_delete(g1);
   game_delete(g2);
-   game_delete(g3);
+  game_delete(g3);
   return true ;
 }
 
