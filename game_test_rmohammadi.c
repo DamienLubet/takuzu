@@ -96,7 +96,8 @@ bool test_game_equal (void){
   if(g3 == NULL) return false ;
   bool t = game_equal(g1, g3);
   if (t) return false;
-  if(game_get_square(g1, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g2, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g1, 0, 1) != game_get_square(g2, 0, 1) || k != true){
+  game_play_move(g1, 0, 0, S_ZERO);
+  if(game_get_square(g1, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g2, 0, 2) != S_IMMUTABLE_ZERO /*|| game_get_square(g1, 0, 1) != game_get_square(g2, 0, 2) */|| game_get_square(g1, 0, 0) == game_get_square(g2, 0, 2)){
     return false;
   }
   game_delete(g1);
