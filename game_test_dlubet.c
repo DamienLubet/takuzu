@@ -72,7 +72,7 @@ bool test_game_has_error(){
       if(game_get_number(g, i, j) == 0 ){
         ci++;
       } 
-      if(cj > 3){
+      if(ci > 3){
         if(game_has_error(g,i,j) == false){
           return false;
         } 
@@ -82,32 +82,6 @@ bool test_game_has_error(){
     }
   } 
   game_delete(g2);
-  game g3 = game_default_solution();
-  game_set_square(g, 0, 4, S_ONE);
-  for (int i = 0; i < DEFAULT_SIZE -2; i++){
-    for (int j = 0; j < DEFAULT_SIZE -2; j++){
-      if(game_get_number(g3,i,j) == 0 && game_get_next_number(g3, i, j, RIGHT, 1) == 0 && game_get_next_number(g3, i, j, RIGHT, 2) == 0){
-        if(game_has_error(g, i, j) == false && game_has_error(g, i, j+1) == false && game_has_error(g, i, j+2) == false){
-          return false;
-        }
-      }
-      if(game_get_number(g3,i,j) == 0 && game_get_next_number(g3, i, j, DOWN, 1) == 0 && game_get_next_number(g3, i, j, DOWN, 2) == 0){
-        if(game_has_error(g, i, j) == false && game_has_error(g, i+1, j) == false && game_has_error(g, i+2, j) == false){
-          return false;
-        }
-      }
-      if(game_get_number(g3,i,j) == 1 && game_get_next_number(g3, i, j, RIGHT, 1) == 1 && game_get_next_number(g3, i, j, RIGHT, 2) == 1){
-        if(game_has_error(g, i, j) == false && game_has_error(g, i, j+1) == false && game_has_error(g, i, j+2) == false){
-          return false;
-        }
-      }
-      if(game_get_number(g3,i,j) == 1 && game_get_next_number(g3, i, j, DOWN, 1) == 1 && game_get_next_number(g3, i, j, DOWN, 2) == 1){
-        if(game_has_error(g, i, j) == false && game_has_error(g, i+1, j) == false && game_has_error(g, i+2, j) == false){
-          return false;
-        }
-      } 
-    }
-  }
   return true;
 }
 
