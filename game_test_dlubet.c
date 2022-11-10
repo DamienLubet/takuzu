@@ -55,8 +55,11 @@ bool test_game_has_error(){
     }
   }
   game_delete(g);
-  game g2 = game_default_solution();
+  game g2 = game_new_empty();
   game_set_square(g2, 0, 0, S_ONE);
+  game_set_square(g2, 0, 1, S_ONE);
+  game_set_square(g2, 0, 3, S_ONE);
+  game_set_square(g2, 0, 5, S_ONE);
   int cj = 0;
   int ci = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++){
@@ -82,8 +85,10 @@ bool test_game_has_error(){
     }
   } 
   game_delete(g2);
-  game g3 = game_default_solution();
-  game_set_square(g, 0, 4, S_ONE);
+  game g3 = game_new_empty();
+  game_set_square(g, 0, 0, S_ONE);
+  game_set_square(g2, 0, 1, S_ONE);
+  game_set_square(g2, 0, 2, S_ONE);
   for (int i = 0; i < DEFAULT_SIZE -2; i++){
     for (int j = 0; j < DEFAULT_SIZE -2; j++){
       if(game_get_number(g3,i,j) == 0 && game_get_next_number(g3, i, j, RIGHT, 1) == 0 && game_get_next_number(g3, i, j, RIGHT, 2) == 0){
