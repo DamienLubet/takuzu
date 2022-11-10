@@ -56,16 +56,10 @@ bool test_game_has_error(){
   }
   game_delete(g);
   game g2 = game_default_solution();
-  game_set_square(g2, 0, 3, S_ZERO);
-  game_set_square(g2, 0, 4, S_ZERO);
-  if(game_has_error(g2, 0, 0) == false && game_has_error(g2, 0, 3) == false && game_has_error(g2, 0, 4) == false){
-    return false;
-  }
-  game_set_square(g2, 0, 3, S_EMPTY);
-  game_set_square(g2, 0, 5, S_ZERO);
-  if(game_has_error(g2, 0, 0) == false && game_has_error(g2, 0, 4) == false && game_has_error(g2, 0, 5) == false){
-    return false;
-  }
+  game_set_square(g2, 0, 0, S_ONE);
+  if(game_has_error(g, 0, 0) == false){   
+    return false; 
+  } 
   game_delete(g2);
   return true;
 }
