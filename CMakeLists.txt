@@ -3,8 +3,6 @@ project(game_text C)
 include(CTest)
 enable_testing()
 
-link_directories(${CMAKE_SOURCE_DIR})
-
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
@@ -14,6 +12,7 @@ add_executable(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 add_executable(game_test_dlubet game_test_dlubet.c )
 
+add_library(game game.c game_aux.c)
 
 target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
