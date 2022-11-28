@@ -1,5 +1,6 @@
 #include "game_aux.h"
 #include <stdbool.h>
+#include <assert.h>
 
 /**  
    012345                       
@@ -13,10 +14,7 @@
    ------
   
    012345
-   ------
-0 | BW   |
-1 |      |                    
-2 | W  W |
+   ------#include <stdbool.h>
 3 | WB   |
 4 |  B  W|
 5 |     W|
@@ -51,7 +49,7 @@ void game_print(cgame g){
                     printf("W");
                     break;  
                 case S_IMMUTABLE_ONE:
-                    printf("B");
+                    printf("B");#include <stdbool.h>
                     break;
             }
         }
