@@ -1,32 +1,9 @@
 #include "game_aux.h"
-#include <stdbool.h>
 #include <assert.h>
+#include "game.c"
+#include "game.h"
 
-/**  
-   012345                       
-   ------
-0 |wBWbwb|
-1 |wbbwbw|
-2 |bWwbWb|
-3 |bWBwwb|
-4 |wbBwbW|
-5 |bwwbbW|
-   ------
-  
-   012345
-   ------#include <stdbool.h>
-3 | WB   |
-4 |  B  W|
-5 |     W|
-   ------
-*/
-/**
- * @brief Prints a game as text on the standard output stream.
- * @details The different squares are respectively displayed as text, as
- * described in @ref index.
- * @param g the game
- * @pre @p g must be a valid pointer toward a game structure.
- **/
+
 
 void game_print(cgame g){
     assert(g != NULL);
@@ -49,7 +26,7 @@ void game_print(cgame g){
                     printf("W");
                     break;  
                 case S_IMMUTABLE_ONE:
-                    printf("B");#include <stdbool.h>
+                    printf("B");
                     break;
             }
         }
@@ -59,11 +36,6 @@ void game_print(cgame g){
     
 }
 
-/**
- * @brief Creates the default game.
- * @details See the description of the default game in @ref index.
- * @return the created game
- **/
 game game_default(void){
     assert(g != NULL);
     square s[36] = {S_EMPTY,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_EMPTY,S_EMPTY,S_EMPTY,
@@ -86,12 +58,6 @@ game game_default(void){
     return g ;
 }
 
-
-/**
- * @brief Creates the default game solution.
- * @details See the description of the default game in @ref index.
- * @return the created game
- **/
 game game_default_solution(void){
     assert(g != NULL);
     square s[36] = {S_ZERO,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_ONE,S_ZERO,S_ONE,
