@@ -45,7 +45,7 @@ void game_print(cgame g){
                     printf("w");
                     break;
                 case S_ONE:
-                    printf("b");#include <stdbool.h>
+                    printf("b");
                     break;
                 case S_IMMUTABLE_ZERO:
                     printf("W");
