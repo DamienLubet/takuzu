@@ -44,9 +44,20 @@ square game_get_square(cgame g, uint i, uint j){
     return S_ONE;
 }
 
+
 int game_get_number(cgame g, uint i, uint j){
-     /*TO DO*/
-    return 0;
+    assert(g != NULL);
+    assert (i>= 0 && i < DEFAULT_SIZE);
+    assert (j >= 0 && j < DEFAULT_SIZE);
+    square my_square = game_get_square( g, i, j) ;
+    if(my_square == S_IMMUTABLE_ZERO ||my_square == S_ZERO){
+        return 0 ;
+    }
+    else if(my_square == S_IMMUTABLE_ONE ||my_square == S_ONE){
+        return 1 ;
+    }else{
+        return -1;
+    }
 }
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
@@ -59,16 +70,23 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
     return 0;
 }
 
+
 bool game_is_empty(cgame g, uint i, uint j){
-     /*TO DO*/
-    return false;
+    assert(g != NULL);
+    assert (i>= 0 && i < DEFAULT_SIZE);
+    assert (j >= 0 && j < DEFAULT_SIZE);
+    return game_get_square( g, i, j) == S_EMPTY ;
 }
 
 bool game_is_immutable(cgame g, uint i, uint j){
-     /*TO DO*/
-    return false;
+    assert(g != NULL);
+    assert (i>= 0 && i < DEFAULT_SIZE);
+    assert (j >= 0 && j < DEFAULT_SIZE);
+    square my_square = game_get_square( g, i, j) ;
+    if (my_square == S_IMMUTABLE_ZERO ||my_square == S_IMMUTABLE_ONE)
+        return true ;
+    return false ;
 }
-
 int game_has_error(cgame g, uint i, uint j){
      /*TO DO*/
     return 0;
