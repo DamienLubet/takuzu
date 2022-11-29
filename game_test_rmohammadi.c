@@ -1,88 +1,95 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <string.h>
 #include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include "game.h"
 #include "game_aux.h"
 
-
-
-
 /***************** TEST DUMMY *********************/
-bool test_dummy (void){
-    return true;
-}
+bool test_dummy(void) { return true; }
 
 /******************* TEST GAME_NEW******************************/
-bool test_game_new (void){
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,S_EMPTY,S_EMPTY,S_ONE,S_EMPTY,S_IMMUTABLE_ZERO,S_EMPTY,
- S_ONE,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_IMMUTABLE_ONE,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,
-  S_EMPTY,S_IMMUTABLE_ONE,S_EMPTY,S_EMPTY,S_IMMUTABLE_ZERO,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_EMPTY,S_ONE,S_EMPTY,S_EMPTY};
+bool test_game_new(void) {
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_ONE,
+                                           S_EMPTY,         S_IMMUTABLE_ZERO,
+                                           S_EMPTY,         S_ONE,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_IMMUTABLE_ONE,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_IMMUTABLE_ONE, S_EMPTY,
+                                           S_EMPTY,         S_IMMUTABLE_ZERO,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_EMPTY,
+                                           S_EMPTY,         S_ONE,
+                                           S_EMPTY,         S_EMPTY};
 
   square game_get_square(cgame g, uint i, uint j);
 
-  game g = game_new(s);  
-  if(g == NULL) return false ;
+  game g = game_new(s);
+  if (g == NULL) return false;
 
   game g2 = game_new_empty();
-  bool k = game_equal(g,g2);
-  if (k ){
-    fprintf(stderr,"the squares are all empty !\n");
-    return false ;
+  bool k = game_equal(g, g2);
+  if (k) {
+    fprintf(stderr, "the squares are all empty !\n");
+    return false;
   }
-  
+
   game_delete(g);
-  return true ;
+  return true;
 }
 /******************** TEST NEW_EMPTY *************************/
 
-bool test_new_empty(void){
+bool test_new_empty(void) {
   game g = game_new_empty();
-  if(g == NULL) return false ; ;
+  if (g == NULL) return false;
+  ;
 
-
-  for (int i = 0 ; i < DEFAULT_SIZE ; i++){
-    for (int j = 0; j < DEFAULT_SIZE ; j++){
-      square square = game_get_square( g, i,  j);
-      if (! (square == S_EMPTY)){
-        fprintf(stderr,"All the squares are not empty !\n");
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      square square = game_get_square(g, i, j);
+      if (!(square == S_EMPTY)) {
+        fprintf(stderr, "All the squares are not empty !\n");
         return false;
       }
-      
     }
-   
- 
   }
   game_delete(g);
-  return true ;
+  return true;
 }
 /************************** TEST game_copy *****************************/
 
-bool test_game_copy (void){
-  game c ;
+bool test_game_copy(void) {
+  game c;
   c = game_default();
-  if (c == NULL)return false;
- 
-  game g = game_copy( c );
-  if(g == NULL) return false;
-  bool k = game_equal( c , g);
-  if (!k) return false ;
+  if (c == NULL) return false;
+
+  game g = game_copy(c);
+  if (g == NULL) return false;
+  bool k = game_equal(c, g);
+  if (!k) return false;
   game_delete(g);
   game_delete(c);
-  return true ;
+  return true;
 }
 
 /*************************** TEST GAME_EQUAL***************************/
 
-bool test_game_equal (void){
+bool test_game_equal(void) {
   game g1 = game_default();
   game g2 = game_default();
   game_set_square(g1, 0, 1, S_ONE);
-  for (int i = 0 ; i < DEFAULT_SIZE ; i++){
-    for (int j = 0; j < DEFAULT_SIZE ; j++){
-      if (game_get_square( g1, i,  j) != game_get_square( g2, i,  j)){
-        if (game_equal(g1, g2) == true){
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      if (game_get_square(g1, i, j) != game_get_square(g2, i, j)) {
+        if (game_equal(g1, g2) == true) {
           return false;
         }
       }
@@ -90,178 +97,149 @@ bool test_game_equal (void){
   }
   game_delete(g1);
   game_delete(g2);
-  return true ;
+  return true;
 }
-
 
 /************************* TSET GAME_DELETE ****************************/
 
-bool test_game_delete (void){
+bool test_game_delete(void) {
   game g = game_default();
-  if (!g){
-    fprintf(stderr,"invalid pointer !\n") ;
-    return false ;
+  if (!g) {
+    fprintf(stderr, "invalid pointer !\n");
+    return false;
   }
   game_delete(g);
-  return true; 
-   
+  return true;
 }
 /*************************** TEST SET_SQUARE *******************************/
 
-bool test_set_square (void){
+bool test_set_square(void) {
   game g = game_default();
-  if (!g){
-    fprintf(stderr,"invalid pointer in the set square !\n") ;
-    return false ;
+  if (!g) {
+    fprintf(stderr, "invalid pointer in the set square !\n");
+    return false;
   }
-  
-  for(int i = 0 ; i < DEFAULT_SIZE ; i++){
-    for (int j = 0; j < DEFAULT_SIZE; j++){
-      game_set_square( g ,  i, j, S_EMPTY );
 
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int j = 0; j < DEFAULT_SIZE; j++) {
+      game_set_square(g, i, j, S_EMPTY);
     }
   }
   game q = game_new_empty();
-  if (!( game_equal( g, q))){
-    fprintf(stderr,"Error in  the function game_set_square!\n");
-    return false ;
+  if (!(game_equal(g, q))) {
+    fprintf(stderr, "Error in  the function game_set_square!\n");
+    return false;
   }
 
+  uint k = DEFAULT_SIZE / 2 + 1;
+  uint f = DEFAULT_SIZE / 2 - 1;
+  game_set_square(g, k, f, S_ONE);
+  if (game_get_square(g, k, f) != S_ONE) return false;
 
-  uint k = DEFAULT_SIZE /2 +1;
-  uint f = DEFAULT_SIZE /2 - 1;
-  game_set_square( g , k ,f, S_ONE);
-  if (game_get_square( g, k,f)!= S_ONE)return false ;
+  game_set_square(g, f, k, S_IMMUTABLE_ONE);
+  if (game_get_square(g, f, k) != S_IMMUTABLE_ONE) return false;
 
-  game_set_square( g , f,k, S_IMMUTABLE_ONE);
-  if (game_get_square( g, f,k)!=  S_IMMUTABLE_ONE )return false ;
-   
- 
-  uint i = DEFAULT_SIZE -2 ;
-  uint j = DEFAULT_SIZE -1 ;
-  
-  game_set_square( g , i , j , S_ZERO);
-  if (game_get_square( g, i ,j) != S_ZERO) return false ;
+  uint i = DEFAULT_SIZE - 2;
+  uint j = DEFAULT_SIZE - 1;
 
-  game_set_square( g , j , i , S_ONE);
-  if (game_get_square( g, j ,i) != S_ONE) return false ;
-  
+  game_set_square(g, i, j, S_ZERO);
+  if (game_get_square(g, i, j) != S_ZERO) return false;
 
+  game_set_square(g, j, i, S_ONE);
+  if (game_get_square(g, j, i) != S_ONE) return false;
 
-  uint h = DEFAULT_SIZE -1;
-  game_set_square( g , 0 ,h ,S_ONE);
-  if (game_get_square( g, 0 ,h) != S_ONE)return false ;
-    
- 
-  game_set_square( g ,h ,0,S_ZERO);
-  if ( game_get_square( g , h,0) != S_ZERO)return false ;
-  
+  uint h = DEFAULT_SIZE - 1;
+  game_set_square(g, 0, h, S_ONE);
+  if (game_get_square(g, 0, h) != S_ONE) return false;
+
+  game_set_square(g, h, 0, S_ZERO);
+  if (game_get_square(g, h, 0) != S_ZERO) return false;
+
   game_delete(g);
-  return true ;
+  return true;
 }
-
 
 /**************************** TEST GET_SQUARE ******************************/
 
-bool test_get_square (void){
+bool test_get_square(void) {
   game g = game_new_empty();
-  if (!g){
-    fprintf(stderr,"invalid pointer in the get square !\n") ;
-    return false ;
+  if (!g) {
+    fprintf(stderr, "invalid pointer in the get square !\n");
+    return false;
   }
-  for(uint i = 0 ; i < DEFAULT_SIZE ; i++){
-    for (uint j = 0; j < DEFAULT_SIZE ; j++){
-      square square = game_get_square( g, i, j);
-      if(square != S_EMPTY) return false ;
+  for (uint i = 0; i < DEFAULT_SIZE; i++) {
+    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+      square square = game_get_square(g, i, j);
+      if (square != S_EMPTY) return false;
     }
   }
-  uint k = DEFAULT_SIZE /2 -2;
-  uint f = DEFAULT_SIZE /2 -1 ;
-  game_set_square( g , k ,f, S_ONE);
-  if (game_get_square( g, k,f)!= S_ONE)return false ;
-   
+  uint k = DEFAULT_SIZE / 2 - 2;
+  uint f = DEFAULT_SIZE / 2 - 1;
+  game_set_square(g, k, f, S_ONE);
+  if (game_get_square(g, k, f) != S_ONE) return false;
 
-  uint i = DEFAULT_SIZE -1 ;
-  uint j = DEFAULT_SIZE -2 ;
-  game_set_square( g , i , j , S_IMMUTABLE_ONE );
-  if (game_get_square( g, i ,j) != S_IMMUTABLE_ONE) return false ;
+  uint i = DEFAULT_SIZE - 1;
+  uint j = DEFAULT_SIZE - 2;
+  game_set_square(g, i, j, S_IMMUTABLE_ONE);
+  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE) return false;
 
+  uint h = DEFAULT_SIZE - 1;
+  game_set_square(g, 0, h, S_IMMUTABLE_ZERO);
+  if (game_get_square(g, 0, h) != S_IMMUTABLE_ZERO) return false;
 
-  uint h = DEFAULT_SIZE -1;
-  game_set_square( g , 0 ,h ,S_IMMUTABLE_ZERO);
-  if (game_get_square( g, 0 ,h) != S_IMMUTABLE_ZERO)return false ;
-    
- 
-  game_set_square( g ,h ,0,S_ZERO);
-  if ( game_get_square( g , h,0) != S_ZERO)return false ;
-  
+  game_set_square(g, h, 0, S_ZERO);
+  if (game_get_square(g, h, 0) != S_ZERO) return false;
+
   game_delete(g);
-  return true ;
+  return true;
 }
 
 /************** USAGE****************/
-void usage(int argc, char *argv[])
-{
+void usage(int argc, char *argv[]) {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
 /**********************************************/
 
-int main(int argc, char *argv[]){
-  if (argc != 2)
-    usage(argc, argv);
+int main(int argc, char *argv[]) {
+  if (argc != 2) usage(argc, argv);
 
-  fprintf(stderr, "=> Start test \"%s\"\n", argv[1]); 
+  fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
 
   bool ok = false;
-   if (strcmp("dummy", argv[1]) == 0){
+  if (strcmp("dummy", argv[1]) == 0) {
     ok = test_dummy();
 
-  }else if (strcmp("game_new", argv[1]) == 0){
+  } else if (strcmp("game_new", argv[1]) == 0) {
     ok = test_game_new();
 
-  }else if (strcmp("game_new_empty", argv[1]) == 0){
+  } else if (strcmp("game_new_empty", argv[1]) == 0) {
     ok = test_new_empty();
 
-  }else if (strcmp("game_copy", argv[1]) == 0){
+  } else if (strcmp("game_copy", argv[1]) == 0) {
     ok = test_game_copy();
 
-  }else if (strcmp("game_equal", argv[1]) == 0){
+  } else if (strcmp("game_equal", argv[1]) == 0) {
     ok = test_game_equal();
 
-
-  }else if (strcmp("game_delete", argv[1]) == 0){
+  } else if (strcmp("game_delete", argv[1]) == 0) {
     ok = test_game_delete();
 
-  }else if (strcmp("set_square", argv[1]) == 0){
+  } else if (strcmp("set_square", argv[1]) == 0) {
     ok = test_set_square();
 
-  }else if (strcmp("get_square", argv[1]) == 0){
+  } else if (strcmp("get_square", argv[1]) == 0) {
     ok = test_get_square();
-  }else{
+  } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }
-if (ok)
-  {
+  if (ok) {
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
-  }else{
+  } else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }
 }
-
-
-
- 
-
-
-
-
-
-
-
-
-
