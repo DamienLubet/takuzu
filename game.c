@@ -7,6 +7,7 @@ struct game_s{
      unsigned int size;
 };
 
+
 game game_new(square* squares){
      if(squares == NULL){
           exit(EXIT_FAILURE);
@@ -31,7 +32,6 @@ game game_new_empty(void){
 }
 
 game game_copy(cgame g){
-<<<<<<< HEAD
      if(g == NULL){
           exit(EXIT_FAILURE);
      }
@@ -115,6 +115,7 @@ square game_get_square(cgame g, uint i, uint j){
           return g->s[29+i];
      }*/
 }
+
 
 
 int game_get_number(cgame g, uint i, uint j){
