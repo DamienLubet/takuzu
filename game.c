@@ -1,14 +1,12 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <assert.h>
 #include "game.h"
 
 struct game_s{
      square* array;
      unsigned int size;
 };
-
-<<<<<<< HEAD
-=======
 
 game game_new(square* squares){
      if(squares == NULL){
