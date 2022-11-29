@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <assert.h>
 #include "game.h"
 
 struct game_s{
@@ -7,8 +8,7 @@ struct game_s{
      unsigned int size;
 };
 
-<<<<<<< HEAD
-=======
+
 
 game game_new(square* squares){
      if(squares == NULL){
@@ -124,7 +124,7 @@ square game_get_square(cgame g, uint i, uint j){
 
 int game_get_number(cgame g, uint i, uint j){
     if(g== NULL){
-        fprintf(stderr,"invalid pointer!\n");
+        fprintf(stderr,"invalid pointer!\n"); make: failure
         exit(EXIT_FAILURE);
     }
     assert (i>= 0 && i < g->size);
