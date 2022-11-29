@@ -9,11 +9,6 @@ struct game_s{
      unsigned int size;
 };
 
-
-
-
-
-
 int game_get_number(cgame g, uint i, uint j){
     assert(g != NULL);
     assert (i>= 0 && i < g->size);
