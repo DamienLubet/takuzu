@@ -10,39 +10,8 @@ struct game_s{
 };
 
 
-game game_new(square* squares){
-     /*TO DO*/
-    return 0;
-}
 
 
-game game_new_empty(void){
-     /*TO DO*/
-    return 0;
-}
-
-game game_copy(cgame g){
-     /*TO DO*/
-    return 0;
-}
-
-bool game_equal(cgame g1, cgame g2){
-    /*TO DO*/
-    return false;
-}
-
-void game_delete(game g){
-     /*TO DO*/
-}
-
-void game_set_square(game g, uint i, uint j, square s){
-     /*TO DO*/
-}
-
-square game_get_square(cgame g, uint i, uint j){
-     /*TO DO*/
-    return S_ONE;
-}
 
 
 int game_get_number(cgame g, uint i, uint j){
