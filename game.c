@@ -121,8 +121,8 @@ square game_get_square(cgame g, uint i, uint j){
 
 int game_get_number(cgame g, uint i, uint j){
     if(g== NULL){
-        fprintf(stderr,"invalid pointer!\n"); make: failure
-        exit(EXIT_FAILURE);
+        fprintf(stderr,"invalid pointer!\n");
+        exit(1);
     }
     assert (i>= 0 && i < g->size);
     assert (j >= 0 && j < g->size);
