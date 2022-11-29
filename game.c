@@ -7,6 +7,8 @@ struct game_s{
      unsigned int size;
 };
 
+<<<<<<< HEAD
+=======
 
 game game_new(square* squares){
      if(squares == NULL){
@@ -119,8 +121,6 @@ square game_get_square(cgame g, uint i, uint j){
           return g->s[29+i];
      }*/
 }
-
-
 
 int game_get_number(cgame g, uint i, uint j){
     assert(g != NULL);
