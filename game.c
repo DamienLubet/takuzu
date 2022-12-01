@@ -4,7 +4,7 @@
 #include "game.h"
 
 struct game_s{
-     square* array;
+     square** array;
      unsigned int size;
 };
 game game_new(square* squares){
@@ -15,9 +15,15 @@ game game_new(square* squares){
      if(g == NULL){
           exit(EXIT_FAILURE);
      }
-     g->array = malloc((DEFAULT_SIZE*DEFAULT_SIZE)*sizeof(square));
+     g->size = DEFAULT_SIZE*DEFAULT_SIZE;
+     g->array = malloc(g->size*sizeof(square));
+     uint k=0;
      for(uint i=0; i<DEFAULT_SIZE; i++){
-          g->array[i] = squares[i];
+        g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
+        for(uint j=0; j<DEFAULT_SIZE; j++){
+            g->array[i][j] = squares[k];
+            k++;
+        }
      }
     return g;
 }
@@ -34,13 +40,18 @@ game game_copy(cgame g){
      if(g == NULL){
           exit(EXIT_FAILURE);
      }
-     game g_copy = game_new(g->array);
-     /*
      game g_copy = malloc(sizeof(game));
-     g_copy->s = malloc((DEFAULT_SIZE*DEFAULT_SIZE)*sizeof(square));
-     for(uint i=0; i<DEFAULT_SIZE*DEFAULT_SIZE; i++){
-          g_copy->s[i] = g->s[i];
-     }*/
+     if(g_copy == NULL){
+        exit(EXIT_FAILURE);
+     }
+     g_copy->size = g->size;
+     g_copy->array = malloc(g_copy->size*sizeof(square));
+     for(uint i=0; i<DEFAULT_SIZE; i++){
+        g_copy->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
+        for(uint j=0; j<DEFAULT_SIZE; j++){
+            g_copy->array[i][j] = g->array[i][j];
+        }
+     }
     return g_copy;
 }
 
@@ -48,29 +59,35 @@ bool game_equal(cgame g1, cgame g2){
      if(g1 == NULL || g2 == NULL){
           exit(EXIT_FAILURE);
      }
-     for(uint i=0; i<DEFAULT_SIZE*DEFAULT_SIZE; i++){
-          if(g1->array[i] != g2->array[i]){
+     for(uint i=0; i<DEFAULT_SIZE; i++){
+        for(uint j=0; j<DEFAULT_SIZE; j++){
+            if(g1->array[i][j] != g2->array[i][j]){
                return false;
-          }
+            }
+        }
      }
      return true;
 }
 
 void game_delete(game g){
-     if(g == NULL){
-          exit(EXIT_FAILURE);
-     }
+    for(uint i=0; i<DEFAULT_SIZE; i++){
+        free(g->array[i]);
+    }
      free(g->array);
      free(g);
 }
 
 void game_set_square(game g, uint i, uint j, square s){
-     if(g == NULL){
-          exit(EXIT_FAILURE);
-     }
+    if(g == NULL || i*j > g->size || i < 0 || j < 0){
+        exit(EXIT_FAILURE);
+    }
+    g->array[i][j] = s;
+    /*
      if(j == 0){
-          g->array[i+j] = s;
-     }
+        g->array[i+j] = s;
+     }else{
+        g->array[(6*j-1)+i] = s;
+    }
      if(j == 1){
           g->array[5+i] = s;
      }
@@ -85,19 +102,21 @@ void game_set_square(game g, uint i, uint j, square s){
      }
      if(j == 5){
           g->array[29+i] = s;
-     }
+     }*/
 }
 
 square game_get_square(cgame g, uint i, uint j){
-     if(g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE || i < 0 || j < 0){
+     if(g == NULL || i*j > g->size || i < 0 || j < 0){
           exit(EXIT_FAILURE);
      }
+     return g->array[i][j];
+     /*
      if(j == 0){
           return g->array[i+j];
      }else{
           return g->array[(6*j-1)+i];
      }
-     /*
+     
      if(j == 1){
           return g->s[5+i];
      }=======
@@ -122,7 +141,7 @@ square game_get_square(cgame g, uint i, uint j){
 int game_get_number(cgame g, uint i, uint j){
     if(g== NULL){
         fprintf(stderr,"invalid pointer!\n");
-        exit(1);
+        exit(EXIT_FAILURE);
     }
     assert (i>= 0 && i < g->size);
     assert (j >= 0 && j < g->size);
@@ -272,7 +291,7 @@ void game_play_move(game g, uint i, uint j, square s){
     if(game_check_move(g, i, j, s) == false){
         exit(EXIT_FAILURE);
     }
-    g->array[i+j] = s;
+    g->array[i][j] = s;
 }
 
 bool game_is_over(cgame g){
@@ -297,7 +316,7 @@ void game_restart(game g){
     for(int i = 0; i < g->size; i++){
         for(int j = 0; j < g->size; j++){
             if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO){
-                g->array[i+j] = S_EMPTY;
+                g->array[i][j] = S_EMPTY;
             }
         }
     }
