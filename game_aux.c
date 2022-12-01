@@ -1,10 +1,9 @@
-#include "game_aux.h"
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include "game.h"
 
-
+typedef struct game_s* game;
 
 void game_print(cgame g){
     assert(g != NULL);
@@ -37,18 +36,35 @@ void game_print(cgame g){
 }
 
 game game_default(void){
-    game g;
-    square s[36] = {S_EMPTY,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_EMPTY,S_EMPTY,S_EMPTY,
+    square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_EMPTY,S_EMPTY,S_EMPTY,
                     S_EMPTY,S_EMPTY ,S_EMPTY ,S_EMPTY ,S_EMPTY,S_EMPTY,
                     S_EMPTY,S_IMMUTABLE_ZERO,S_EMPTY ,S_EMPTY,S_IMMUTABLE_ZERO ,S_EMPTY,
                     S_EMPTY,S_IMMUTABLE_ZERO , S_IMMUTABLE_ONE ,S_EMPTY ,S_EMPTY,S_EMPTY,
                     S_EMPTY,S_EMPTY  ,S_IMMUTABLE_ONE ,S_EMPTY  ,S_EMPTY ,S_IMMUTABLE_ZERO,
                     S_EMPTY,S_EMPTY ,S_EMPTY  ,S_EMPTY ,S_EMPTY,S_IMMUTABLE_ZERO };
-    int k  = 0;
+
+    game g = malloc(sizeof(game));
+    if (g == NULL){
+        fprintf(stderr,"invalid ponter!\n");
+        exit(EXIT_FAILURE);
+    }
+    g->array = (square**)malloc (DEFAULT_SIZE*sizeof(square*));
+    if (g->array == NULL){
+        fprintf(stderr,"invalid ponter!\n");
+        exit(EXIT_FAILURE);
+    }
+    for(int i = 0 ; i < DEFAULT_SIZE ;i++){
+        g-> array[i] = calloc (DEFAULT_SIZE,sizeof(square));
+        if (g->array[i] == NULL){
+            fprintf(stderr,"invalid pointer!\n");
+            exit(EXIT_FAILURE);
+        }
+    }
+    g->size = DEFAULT_SIZE*DEFAULT_SIZE;
+    uint k  = 0;
     for (int i = 0; i < DEFAULT_SIZE ;i++){
         for (int j = 0; j < DEFAULT_SIZE ; j++){
-            square my_square = s [k];
-            game_set_square( g, i, j,my_square );
+            g->array [i][j] = s [k];
             k++ ;
         }
     }
@@ -56,18 +72,36 @@ game game_default(void){
 }
 
 game game_default_solution(void){
-    game g ;
-    square s[36] = {S_ZERO,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_ONE,S_ZERO,S_ONE,
+    
+    square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ZERO,S_IMMUTABLE_ONE,S_IMMUTABLE_ZERO,S_ONE,S_ZERO,S_ONE,
                     S_ZERO,S_ONE,S_ONE ,S_ZERO ,S_ONE,S_ZERO,
                     S_ONE,S_IMMUTABLE_ZERO,S_ZERO ,S_ONE,S_IMMUTABLE_ZERO ,S_ONE,
                     S_ONE,S_IMMUTABLE_ZERO , S_IMMUTABLE_ONE ,S_ZERO ,S_ZERO,S_ONE,
                     S_ZERO,S_ONE ,S_IMMUTABLE_ONE ,S_ZERO  ,S_ONE ,S_IMMUTABLE_ZERO,
                     S_ONE,S_ZERO ,S_ZERO ,S_ONE ,S_ONE,S_IMMUTABLE_ZERO };
+    game g = malloc(sizeof(game));
+    if (g == NULL){
+        fprintf(stderr,"invalid ponter!\n");
+        exit(EXIT_FAILURE);
+    }
+    g->array = (square**)malloc (DEFAULT_SIZE*sizeof(square*));
+    if (g->array == NULL){
+        fprintf(stderr,"invalid ponter!\n");
+        exit(EXIT_FAILURE);
+    }
+    for(int i = 0 ; i < DEFAULT_SIZE ;i++){
+        g-> array[i] = calloc (DEFAULT_SIZE,sizeof(square));
+        if (g->array[i] == NULL){
+            fprintf(stderr,"invalid pointer!\n");
+            exit(EXIT_FAILURE);
+        }
+    }
+    
+
     int k  = 0;
     for (int i = 0; i < DEFAULT_SIZE ;i++){
         for (int j = 0; j < DEFAULT_SIZE ; j++){
-            square my_square = s [k];
-            game_set_square( g, i, j,my_square );
+            g->array [i][j] = s [k];
             k++ ;
         }
     }
