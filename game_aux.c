@@ -82,12 +82,12 @@ game game_default_solution(void){
                     S_ONE,S_ZERO ,S_ZERO ,S_ONE ,S_ONE,S_IMMUTABLE_ZERO };
     game g = malloc(sizeof(game));
     if (g == NULL){
-        fprintf(stderr,"invalid ponter!\n");
+        fprintf(stderr,"invalid pointer!\n");
         exit(EXIT_FAILURE);
     }
     g->array = malloc (DEFAULT_SIZE*sizeof(square*));
     if (g->array == NULL){
-        fprintf(stderr,"invalid ponter!\n");
+        fprintf(stderr,"invalid pointer!\n");
         exit(EXIT_FAILURE);
     }
     for(int i = 0 ; i < DEFAULT_SIZE ;i++){
@@ -97,6 +97,7 @@ game game_default_solution(void){
             exit(EXIT_FAILURE);
         }
     }
+	g->size = DEFAULT_SIZE*DEFAULT_SIZE;
     int k  = 0;
     for (int i = 0; i < DEFAULT_SIZE ;i++){
         for (int j = 0; j < DEFAULT_SIZE ; j++){
