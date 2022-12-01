@@ -2,9 +2,10 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "game.h"
-
-typedef struct game_s* game;
-
+struct game_s{
+     square** array;
+     unsigned int size;
+};
 void game_print(cgame g){
     assert(g != NULL);
     printf("   012345\n");
@@ -48,7 +49,7 @@ game game_default(void){
         fprintf(stderr,"invalid ponter!\n");
         exit(EXIT_FAILURE);
     }
-    g->array = (square**)malloc (DEFAULT_SIZE*sizeof(square*));
+    g->array = malloc (DEFAULT_SIZE*sizeof(square*));
     if (g->array == NULL){
         fprintf(stderr,"invalid ponter!\n");
         exit(EXIT_FAILURE);
@@ -64,7 +65,7 @@ game game_default(void){
     uint k  = 0;
     for (int i = 0; i < DEFAULT_SIZE ;i++){
         for (int j = 0; j < DEFAULT_SIZE ; j++){
-            g->array [i][j] = s [k];
+            g->array [i][j] = s[k];
             k++ ;
         }
     }
@@ -84,7 +85,7 @@ game game_default_solution(void){
         fprintf(stderr,"invalid ponter!\n");
         exit(EXIT_FAILURE);
     }
-    g->array = (square**)malloc (DEFAULT_SIZE*sizeof(square*));
+    g->array = malloc (DEFAULT_SIZE*sizeof(square*));
     if (g->array == NULL){
         fprintf(stderr,"invalid ponter!\n");
         exit(EXIT_FAILURE);
@@ -96,12 +97,10 @@ game game_default_solution(void){
             exit(EXIT_FAILURE);
         }
     }
-    
-
     int k  = 0;
     for (int i = 0; i < DEFAULT_SIZE ;i++){
         for (int j = 0; j < DEFAULT_SIZE ; j++){
-            g->array [i][j] = s [k];
+            g->array [i][j] = s[k];
             k++ ;
         }
     }
