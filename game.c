@@ -16,7 +16,7 @@ game game_new(square* squares){
           exit(EXIT_FAILURE);
      }
      g->size = DEFAULT_SIZE*DEFAULT_SIZE;
-     g->array = malloc(g->size*sizeof(square));
+     g->array = malloc(DEFAULT_SIZE*sizeof(square*));
      uint k=0;
      for(uint i=0; i<DEFAULT_SIZE; i++){
         g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
@@ -297,8 +297,8 @@ void game_play_move(game g, uint i, uint j, square s){
 bool game_is_over(cgame g){
     /*TO DO*/
     assert(g != NULL);
-    for (int i = 0; i < g->size; i++){
-        for(int j = 0; j < g->size; j++){
+    for (int i = 0; i < DEFAULT_SIZE; i++){
+        for(int j = 0; j < DEFAULT_SIZE; j++){
             if(game_get_square(g, i, j) == S_EMPTY){
                 return false;
             }
@@ -313,8 +313,8 @@ bool game_is_over(cgame g){
 void game_restart(game g){
     /*TO DO*/
     assert(g != NULL);
-    for(int i = 0; i < g->size; i++){
-        for(int j = 0; j < g->size; j++){
+    for(int i = 0; i < DEFAULT_SIZE; i++){
+        for(int j = 0; j < DEFAULT_SIZE; j++){
             if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO){
                 g->array[i][j] = S_EMPTY;
             }
