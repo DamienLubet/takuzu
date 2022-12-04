@@ -15,7 +15,7 @@ game game_new(square* squares){
      if(g == NULL){
           exit(EXIT_FAILURE);
      }
-     g->size = DEFAULT_SIZE*DEFAULT_SIZE;
+     g->size = DEFAULT_SIZE;
      g->array = malloc(DEFAULT_SIZE*sizeof(square*));
      uint k=0;
      for(uint i=0; i<DEFAULT_SIZE; i++){
@@ -175,14 +175,14 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     }
     if( dir == LEFT){
         ns = game_get_square(g, i, j-dist);
-        if(-dist < 0){
+        if(j-dist < 0){
             return -1;
         }
 
     }
     if( dir == RIGHT){
         ns = game_get_square(g, i, j+dist);
-        if(-dist < g->size){
+        if(j-dist < g->size){
             return -1;
         }
     }
@@ -207,14 +207,14 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
      }
     if( dir == LEFT){
         n = game_get_square(g, i, j-dist);
-        if(-dist < 0){
+        if(j-dist < 0){
             return -1;
         }
 
     }
     if( dir == RIGHT){
         n = game_get_square(g, i, j+dist);
-        if(-dist < g->size){
+        if(j-dist < g->size){
             return -1;
         }
     }
