@@ -15,7 +15,7 @@ game game_new(square* squares){
      if(g == NULL){
           exit(EXIT_FAILURE);
      }
-     g->size = DEFAULT_SIZE;
+     g->size = DEFAULT_SIZE*DEFAULT_SIZE;
      g->array = malloc(DEFAULT_SIZE*sizeof(square*));
      uint k=0;
      for(uint i=0; i<DEFAULT_SIZE; i++){
@@ -168,7 +168,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     }
     if( dir == DOWN){
         ns = game_get_square(g, i+dist, j);
-        if(i+dist >= g->size){
+        if(i+dist >= DEFAULT_SIZE){
             return -1;
         }
         return ns;
@@ -182,7 +182,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     }
     if( dir == RIGHT){
         ns = game_get_square(g, i, j+dist);
-        if(j+dist >= g->size){
+        if(j+dist >= DEFAULT_SIZE){
             return -1;
         }
     }
@@ -201,7 +201,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
     }
     if( dir == DOWN){
         n = game_get_square(g, i+dist, j);
-        if(i+dist > g->size){
+        if(i+dist > DEFAULT_SIZE){
             return -1;
         }
      }
@@ -214,7 +214,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
     }
     if( dir == RIGHT){
         n = game_get_square(g, i, j+dist);
-        if(j+dist >= g->size){
+        if(j+dist >= DEFAULT_SIZE){
             return -1;
         }
     }
@@ -225,8 +225,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
 
 bool game_is_empty(cgame g, uint i, uint j){
     assert(g != NULL);
-    assert (i>= 0 && i < g->size);
-    assert (j >= 0 && j < g->size);
+    assert (i>= 0 && i < DEFAULT_SIZE);
+    assert (j >= 0 && j < DEFAULT_SIZE);
     return game_get_square( g, i, j) == S_EMPTY ;
 }
 
@@ -256,7 +256,7 @@ int game_has_error(cgame g, uint i, uint j){
         return 1;
     }
     int cptj = 0, cpti = 0;
-    for(int x = 0; x < g->size; x++){
+    for(int x = 0; x < DEFAULT_SIZE; x++){
         if(game_get_number(g, x, j) == game_get_number(g, i, j)){
             cptj++;
         }
@@ -273,7 +273,7 @@ int game_has_error(cgame g, uint i, uint j){
 bool game_check_move(cgame g, uint i, uint j, square s){
     /*TO DO*/
     assert(g != NULL);
-    if(i < 0 || i > g->size || j < 0 || j > g->size){
+    if(i < 0 || i > DEFAULT_SIZE || j < 0 || j > DEFAULT_SIZE){
         return false;
     }
     if(s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO){
