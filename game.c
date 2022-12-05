@@ -167,11 +167,13 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
         ns = game_get_square(g, i-dist, j);
     }
     if( dir == DOWN){
-        if(i+dist > DEFAULT_SIZE -1){
+        if(i+dist >= DEFAULT_SIZE){
             return -1;
         }
         ns = game_get_square(g, i+dist, j);
     }
+        
+        
     if( dir == LEFT){
         if(j-dist < 0){
             return -1;
@@ -179,13 +181,14 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
         ns = game_get_square(g, i, j-dist);
     }
     if( dir == RIGHT){
-        if(j+dist > DEFAULT_SIZE){
+        if(j+dist >= DEFAULT_SIZE){
             return -1;
         }
         ns = game_get_square(g, i, j+dist);
     }
     return ns;
 }
+
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
      /*TO DO*/
@@ -229,7 +232,7 @@ int game_has_error(cgame g, uint i, uint j){
     } 
     int cptj = 0, cpti = 0;
     for(int x = 0; x < DEFAULT_SIZE; x++){
-        if(game_get_number(g, x, j) != -1){ 
+        if(game_get_number(g, x, j) != -1){
             if(game_get_number(g, x, j) == game_get_number(g, i, j)){
                 cptj++;
             }
