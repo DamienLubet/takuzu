@@ -161,30 +161,30 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     assert(g != NULL);
     square ns;
     if( dir == UP){
-        ns = game_get_square(g, i-dist, j);
         if(i-dist < 0){
            return -1;
         }
+        ns = game_get_square(g, i-dist, j);
     }
     if( dir == DOWN){
-        ns = game_get_square(g, i+dist, j);
         if(i+dist >= DEFAULT_SIZE){
             return -1;
         }
-        return ns;
+        ns = game_get_square(g, i+dist, j);
     }
+        
+        
     if( dir == LEFT){
-        ns = game_get_square(g, i, j-dist);
         if(j-dist < 0){
             return -1;
         }
-
+        ns = game_get_square(g, i, j-dist);
     }
     if( dir == RIGHT){
-        ns = game_get_square(g, i, j+dist);
         if(j+dist >= DEFAULT_SIZE){
             return -1;
         }
+        ns = game_get_square(g, i, j+dist);
     }
     return ns;
 }
@@ -192,33 +192,15 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
      /*TO DO*/
     assert(g != NULL);
-    int n;
-    if( dir == UP){
-        if(i-dist < 0){
-            return -1;
-        }
-        n = game_get_number(g, i-dist, j);
-        
+    square n = game_get_next_square(g, i, j, dir, dist);
+    if(n == S_IMMUTABLE_ZERO || n == S_ZERO){
+        return 0 ;
     }
-    if( dir == DOWN){
-        if(i+dist > DEFAULT_SIZE){
-            return -1;
-        }
-        n = game_get_number(g, i+dist, j);
-     }
-    if( dir == LEFT){
-        if(j-dist < 0){
-            return -1;
-        }
-        n = game_get_number(g, i, j-dist);
+    else if(n == S_IMMUTABLE_ONE ||n == S_ONE){
+        return 1 ;
+    }else{
+        return -1;
     }
-    if( dir == RIGHT){
-        if(j+dist >= DEFAULT_SIZE){
-            return -1;
-        }
-        n = game_get_number(g, i, j+dist);
-    }
-    return n;
 }
 
 
@@ -279,7 +261,9 @@ int game_has_error(cgame g, uint i, uint j){
 bool game_check_move(cgame g, uint i, uint j, square s){
     /*TO DO*/
     assert(g != NULL);
-
+    if(i < 0 || i > DEFAULT_SIZE || j < 0 || j > DEFAULT_SIZE){
+        return false;
+    }
     if(s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO){
         return false;
     }
