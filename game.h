@@ -39,6 +39,7 @@ typedef enum { UP, DOWN, LEFT, RIGHT } direction;
 /**
  * @brief The structure pointer that stores the game state.
  **/
+
 typedef struct game_s* game;
 
 /**
@@ -50,8 +51,7 @@ typedef const struct game_s* cgame;
 
 /**
  * @brief Creates a new game with default size and initializes it.
- * @param squares an array describing the initial state of each square using
- *row-major storage
+ * @param squares an array describing the initial state of each square using row-major storage
  * @pre @p squares must be an initialized array of default size squared.
  * @return the created game
  **/
