@@ -9,7 +9,8 @@
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
-bool test_game_play_move(void) {
+bool test_game_play_move(void)
+{
   game g = game_default();
   if (g == NULL) {
     return false;
@@ -28,7 +29,8 @@ bool test_game_play_move(void) {
   return true;
 }
 
-bool test_game_is_over(void) {
+bool test_game_is_over(void)
+{
   game g = game_default();
   if (g == NULL) {
     return false;
@@ -94,7 +96,8 @@ bool test_game_is_over(void) {
   return true;
 }
 
-bool test_game_restart(void) {
+bool test_game_restart(void)
+{
   game g = game_default();
   if (g == NULL) {
     return false;
@@ -119,7 +122,8 @@ bool test_game_restart(void) {
   return true;
 }
 
-bool test_game_print(void) {
+bool test_game_print(void)
+{
   game g = game_default();
   if (g == NULL) {
     game_delete(g);
@@ -129,7 +133,8 @@ bool test_game_print(void) {
   return true;
 }
 
-bool test_game_default(void) {
+bool test_game_default(void)
+{
   game g = game_default();
   if (g == NULL) {
     game_delete(g);
@@ -137,8 +142,7 @@ bool test_game_default(void) {
   }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_get_square(g, i, j) == S_ONE ||
-          game_get_square(g, i, j) == S_ZERO) {
+      if (game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO) {
         return false;
       }
     }
@@ -174,7 +178,8 @@ bool test_game_default(void) {
   return true;
 }
 
-bool test_game_default_solution(void) {
+bool test_game_default_solution(void)
+{
   game solve = game_default_solution();
   if (solve == NULL) {
     game_delete(solve);
@@ -338,7 +343,8 @@ bool test_game_default_solution(void) {
   return true;
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
   if (argc < 2) {
     fprintf(stderr, "Invalid parameters\n");
     return EXIT_FAILURE;
