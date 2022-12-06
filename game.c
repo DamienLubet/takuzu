@@ -8,6 +8,7 @@ struct game_s {
   square** array;
   unsigned int size;
 };
+
 game game_new(square* squares)
 {
   if (squares == NULL) {
