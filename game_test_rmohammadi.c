@@ -10,25 +10,13 @@
 bool test_dummy(void) { return true; }
 
 /******************* TEST GAME_NEW******************************/
-bool test_game_new(void) {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_ONE,
-                                           S_EMPTY,         S_IMMUTABLE_ZERO,
-                                           S_EMPTY,         S_ONE,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_IMMUTABLE_ONE,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_IMMUTABLE_ONE, S_EMPTY,
-                                           S_EMPTY,         S_IMMUTABLE_ZERO,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_ONE,
-                                           S_EMPTY,         S_EMPTY};
+bool test_game_new(void)
+{
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
+      S_EMPTY,          S_EMPTY, S_EMPTY, S_ONE,   S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,         S_ONE,   S_EMPTY,
+      S_EMPTY,          S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE, S_EMPTY, S_EMPTY,
+      S_EMPTY,          S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE, S_EMPTY, S_EMPTY,
+      S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,          S_ONE,           S_EMPTY, S_EMPTY};
 
   square game_get_square(cgame g, uint i, uint j);
 
@@ -47,7 +35,8 @@ bool test_game_new(void) {
 }
 /******************** TEST NEW_EMPTY *************************/
 
-bool test_new_empty(void) {
+bool test_new_empty(void)
+{
   game g = game_new_empty();
   if (g == NULL) return false;
   ;
@@ -66,7 +55,8 @@ bool test_new_empty(void) {
 }
 /************************** TEST game_copy *****************************/
 
-bool test_game_copy(void) {
+bool test_game_copy(void)
+{
   game c;
   c = game_default();
   if (c == NULL) return false;
@@ -82,7 +72,8 @@ bool test_game_copy(void) {
 
 /*************************** TEST GAME_EQUAL***************************/
 
-bool test_game_equal(void) {
+bool test_game_equal(void)
+{
   game g1 = game_default();
   game g2 = game_default();
   game_set_square(g1, 0, 1, S_ONE);
@@ -102,7 +93,8 @@ bool test_game_equal(void) {
 
 /************************* TSET GAME_DELETE ****************************/
 
-bool test_game_delete(void) {
+bool test_game_delete(void)
+{
   game g = game_default();
   if (!g) {
     fprintf(stderr, "invalid pointer !\n");
@@ -113,7 +105,8 @@ bool test_game_delete(void) {
 }
 /*************************** TEST SET_SQUARE *******************************/
 
-bool test_set_square(void) {
+bool test_set_square(void)
+{
   game g = game_default();
   if (!g) {
     fprintf(stderr, "invalid pointer in the set square !\n");
@@ -161,7 +154,8 @@ bool test_set_square(void) {
 
 /**************************** TEST GET_SQUARE ******************************/
 
-bool test_get_square(void) {
+bool test_get_square(void)
+{
   game g = game_new_empty();
   if (!g) {
     fprintf(stderr, "invalid pointer in the get square !\n");
@@ -195,14 +189,16 @@ bool test_get_square(void) {
 }
 
 /************** USAGE****************/
-void usage(int argc, char *argv[]) {
+void usage(int argc, char* argv[])
+{
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
 /**********************************************/
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[])
+{
   if (argc != 2) usage(argc, argv);
 
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);

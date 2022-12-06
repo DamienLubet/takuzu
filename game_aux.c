@@ -7,7 +7,8 @@ struct game_s {
   square** array;
   unsigned int size;
 };
-void game_print(cgame g) {
+void game_print(cgame g)
+{
   assert(g != NULL);
   printf("   012345\n");
   printf("   ------\n");
@@ -37,17 +38,15 @@ void game_print(cgame g) {
   printf("   ------\n");
 }
 
-game game_default(void) {
+game game_default(void)
+{
   square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
-      S_EMPTY,          S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
-      S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO,
-      S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY,
-      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO};
+      S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,          S_EMPTY,
+      S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_EMPTY,
+      S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,
+      S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_EMPTY,
+      S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO,
+      S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO};
 
   game g = malloc(sizeof(game));
   if (g == NULL) {
@@ -77,7 +76,8 @@ game game_default(void) {
   return g;
 }
 
-game game_default_solution(void) {
+game game_default_solution(void)
+{
   square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ZERO,
                                            S_IMMUTABLE_ONE,
                                            S_IMMUTABLE_ZERO,

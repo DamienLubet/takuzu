@@ -4,7 +4,8 @@
 #include "game.h"
 #include "game_aux.h"
 
-int main(void) {
+int main(void)
+{
   game game_g = game_default();
   bool res = game_is_over(game_g);
   char c;
