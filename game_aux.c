@@ -47,32 +47,7 @@ game game_default(void)
       S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_EMPTY,
       S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO,
       S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO};
-
-  game g = malloc(sizeof(game));
-  if (g == NULL) {
-    fprintf(stderr, "invalid ponter!\n");
-    exit(EXIT_FAILURE);
-  }
-  g->array = malloc(DEFAULT_SIZE * sizeof(square*));
-  if (g->array == NULL) {
-    fprintf(stderr, "invalid ponter!\n");
-    exit(EXIT_FAILURE);
-  }
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    if (g->array[i] == NULL) {
-      fprintf(stderr, "invalid pointer!\n");
-      exit(EXIT_FAILURE);
-    }
-  }
-  g->size = DEFAULT_SIZE * DEFAULT_SIZE;
-  uint k = 0;
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
-      g->array[i][j] = s[k];
-      k++;
-    }
-  }
+  game g = game_new(s);
   return g;
 }
 
@@ -114,30 +89,6 @@ game game_default_solution(void)
                                            S_ONE,
                                            S_ONE,
                                            S_IMMUTABLE_ZERO};
-  game g = malloc(sizeof(game));
-  if (g == NULL) {
-    fprintf(stderr, "invalid pointer!\n");
-    exit(EXIT_FAILURE);
-  }
-  g->array = malloc(DEFAULT_SIZE * sizeof(square*));
-  if (g->array == NULL) {
-    fprintf(stderr, "invalid pointer!\n");
-    exit(EXIT_FAILURE);
-  }
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    if (g->array[i] == NULL) {
-      fprintf(stderr, "invalid pointer!\n");
-      exit(EXIT_FAILURE);
-    }
-  }
-  g->size = DEFAULT_SIZE * DEFAULT_SIZE;
-  int k = 0;
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
-      g->array[i][j] = s[k];
-      k++;
-    }
-  }
+  game g = game_new(s);
   return g;
 }
