@@ -23,9 +23,6 @@ game game_new(square* squares)
   uint k = 0;
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    if(g->array[i] == NULL){
-        exit(EXIT_FAILURE);
-    }
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       g->array[i][j] = squares[k];
       k++;
