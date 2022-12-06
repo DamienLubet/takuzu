@@ -14,7 +14,8 @@ game game_new(square* squares)
   if (squares == NULL) {
     exit(EXIT_FAILURE);
   }
-  game g = malloc(sizeof(game));
+  game g;
+  g = malloc(sizeof(struct game_s));  // CE CODE EST faux
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
@@ -46,7 +47,7 @@ game game_copy(cgame g)
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
-  game g_copy = malloc(sizeof(game));
+  game g_copy = malloc(sizeof(struct game_s));
   if (g_copy == NULL) {
     exit(EXIT_FAILURE);
   }
