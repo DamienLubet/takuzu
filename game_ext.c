@@ -3,14 +3,16 @@
 #include <stdlib.h>
 #include "game_struct.h"
 
-game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) { 
+
+game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
+
     if(nb_rows % 2 != 0 || nb_cols % 2 != 0){
         fprintf(stderr,"you must enter un even number for ligne and column!\n");
         exit(EXIT_FAILURE);
     }
     if(squares == NULL){
         fprintf(stderr,"invalid squares pointer !\n");
-    }  
+    }
     struct game_s* g = malloc (sizeof(struct game_s));
     if (g == NULL){
         fprintf(stderr,"Not enough memory!\n");
@@ -33,7 +35,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     g->cols = nb_cols;
     g-> wrapping = wrapping ;
     g-> unique = unique ;
-    return g; 
+    return g;
 }
 
 
@@ -44,18 +46,17 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique) 
     }
     square s [nb_cols * nb_rows];
     for(uint i = 0 ; i< nb_rows *nb_cols ; i++){
-
          s[i] = S_EMPTY;
     }
     game g = game_new_ext(nb_rows, nb_cols, s , wrapping, unique);
     return g ;
 }
 
-uint game_nb_rows(cgame g) { 
+uint game_nb_rows(cgame g) {
     if(g == NULL){
         exit(EXIT_FAILURE);
     }
-    return g->rows ;  
+    return g->rows ;
 }
 
 uint game_nb_cols(cgame g){
@@ -63,7 +64,7 @@ uint game_nb_cols(cgame g){
         exit(EXIT_FAILURE);
     }
     return g->cols;
-    }
+}
 
 bool game_is_wrapping(cgame g){
     if(g == NULL){

@@ -1,6 +1,7 @@
 #include "game.h"
 #include "game_ext.h"
 #include "game_struct.h"
+
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,31 +11,13 @@ game game_new(square* squares)
   if (squares == NULL) {
     exit(EXIT_FAILURE);
   }
-  game g;
-  g = malloc(sizeof(struct game_s));  // CE CODE EST faux
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  g->size = DEFAULT_SIZE * DEFAULT_SIZE;
-  g->array = malloc(DEFAULT_SIZE * sizeof(square*));
-  uint k = 0;
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
-      g->array[i][j] = squares[k];
-      k++;
-    }
-  }
+  game g = game_new_ext(6, 6, squares, false, false);
   return g;
 }
 
 game game_new_empty(void)
 {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
-      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY};
-  game g = game_new(s);
+  game g = game_new_empty_ext(6, 6, false, false);
   return g;
 }
 
@@ -88,7 +71,6 @@ void game_set_square(game g, uint i, uint j, square s)
     exit(EXIT_FAILURE);
   }
   g->array[i][j] = s;
-
 }
 
 square game_get_square(cgame g, uint i, uint j)
