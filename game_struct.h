@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "game.h"
+#include "queue.h"
 
 struct game_s{
     square ** array;
@@ -10,6 +11,8 @@ struct game_s{
     uint cols;
     bool wrapping;
     bool unique;
+    queue* p_redo;
+    queue* p_undo;
 };
 
 
