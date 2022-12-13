@@ -1,4 +1,5 @@
 #include "game.h"
+#include "game_ext.h"
 
 #include <assert.h>
 #include <stdio.h>
@@ -14,31 +15,13 @@ game game_new(square* squares)
   if (squares == NULL) {
     exit(EXIT_FAILURE);
   }
-  game g;
-  g = malloc(sizeof(struct game_s));  // CE CODE EST faux
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  g->size = DEFAULT_SIZE * DEFAULT_SIZE;
-  g->array = malloc(DEFAULT_SIZE * sizeof(square*));
-  uint k = 0;
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    g->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
-      g->array[i][j] = squares[k];
-      k++;
-    }
-  }
+  game g = game_new_ext(6, 6, squares, false, false);
   return g;
 }
 
 game game_new_empty(void)
 {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
-      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY,
-      S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY, S_EMPTY};
-  game g = game_new(s);
+  game g = game_new_empty_ext(6, 6, false, false);
   return g;
 }
 
@@ -92,27 +75,6 @@ void game_set_square(game g, uint i, uint j, square s)
     exit(EXIT_FAILURE);
   }
   g->array[i][j] = s;
-  /*
-   if(j == 0){
-      g->array[i+j] = s;
-   }else{
-      g->array[(6*j-1)+i] = s;
-  }
-   if(j == 1){
-        g->array[5+i] = s;
-   }
-   if(j == 2){
-        g->array[11+i] = s;
-   }
-   if(j == 3){
-        g->array[17+i] = s;
-   }
-   if(j == 4){
-        g->array[23+i] = s;
-   }
-   if(j == 5){
-        g->array[29+i] = s;
-   }*/
 }
 
 square game_get_square(cgame g, uint i, uint j)
@@ -121,32 +83,6 @@ square game_get_square(cgame g, uint i, uint j)
     exit(EXIT_FAILURE);
   }
   return g->array[i][j];
-  /*
-  if(j == 0){
-       return g->array[i+j];
-  }else{
-       return g->array[(6*j-1)+i];
-  }
-
-  if(j == 1){
-       return g->s[5+i];
-  }=======
-
-
-
->>>>>>> 745a2f23c8b78f612b8eee44fefd7f242aa9641a
-  if(j == 2){
-       return g->s[11+i];
-  }
-  if(j == 3){
-       return g->s[17+i];
-  }
-  if(j == 4){
-       return g->s[23+i];
-  }
-  if(j == 5){
-       return g->s[29+i];
-  }*/
 }
 
 int game_get_number(cgame g, uint i, uint j)

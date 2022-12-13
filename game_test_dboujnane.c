@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.c"
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
@@ -343,6 +344,50 @@ bool test_game_default_solution(void)
   return true;
 }
 
+bool test_game_nb_cols(){
+  uint nb_rows = 6;
+  uint nb_cols = 6;
+  game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
+  if(g == NULL){
+    return false;
+  }
+  uint x = game_nb_cols(g);
+  if(x != nb_cols){
+    return false;
+  }
+  return true;
+}
+
+bool test_game_is_wrapping(){
+  uint nb_rows = 6;
+  uint nb_cols = 7;
+  game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
+  if(g == NULL){
+    return false;
+  }
+  bool x = game_is_wrapping(g);
+  if(x == false){
+    return false;
+  }else{
+    return true;
+  }
+}
+
+bool test_game_is_unique(){
+  uint nb_rows = 6;
+  uint nb_cols = 7;
+  game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
+  if(g == NULL){
+    return false;
+  }
+  bool x = game_is_unique(g);
+  if(x == false){
+    return false;
+  }else{
+    return true;
+  }
+}
+
 int main(int argc, char* argv[])
 {
   if (argc < 2) {
@@ -377,6 +422,11 @@ int main(int argc, char* argv[])
     }
     if (strcmp(argv[i], "test_game_restart") == 0) {
       if (test_game_restart() == false) {
+        return EXIT_FAILURE;
+      }
+    }
+    if (strcmp(argv[i], "test_game_nb_cols") == 0) {
+      if (test_game_nb_cols() == false) {
         return EXIT_FAILURE;
       }
     }
