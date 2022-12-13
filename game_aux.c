@@ -1,12 +1,9 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 #include "game.h"
-struct game_s {
-  square** array;
-  unsigned int size;
-};
+#include "game_struct.h"
+
 void game_print(cgame g)
 {
   assert(g != NULL);
