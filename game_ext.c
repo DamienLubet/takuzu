@@ -11,7 +11,9 @@ struct game_s{
     bool unique;
 };
 
+
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
+
     if(nb_rows % 2 != 0 || nb_cols % 2 != 0){
         fprintf(stderr,"you must enter un even number for ligne and column!\n");
         exit(EXIT_FAILURE);
@@ -53,7 +55,6 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique) 
     }
     square s [nb_cols * nb_rows];
     for(uint i = 0 ; i< nb_rows *nb_cols ; i++){
-
          s[i] = S_EMPTY;
     }
     game g = game_new_ext(nb_rows, nb_cols, s , wrapping, unique);

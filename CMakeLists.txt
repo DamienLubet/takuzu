@@ -12,7 +12,7 @@ add_executable(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 add_executable(game_test_dlubet game_test_dlubet.c )
 
-add_library(game game.c game_aux.c game_ext.c)
+add_library(game game.c game_aux.c game_ext.c queue.c)
 
 target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
@@ -37,6 +37,11 @@ add_test(test_rmohammadi_game_equal ./game_test_rmohammadi game_equal)
 add_test(test_rmohammadi_game_delete ./game_test_rmohammadi game_delete)
 add_test(test_rmohammadi_set_square ./game_test_rmohammadi set_square)
 add_test(test_rmohammadi_get_square ./game_test_rmohammadi get_square)
+add_test(test_rmohammadi_game_new_empty_ext ./game_test_rmohammadi game_new_empty_ext)
+add_test(test_rmohammadi_game_new_ext ./game_test_rmohammadi game_new_ext)
+add_test(test_rmohammadi_game_nb_rows ./game_test_rmohammadi game_nb_rows)
+
+
 
 
 add_test(test_dlubet_dummy ./game_test_dlubet dummy)
