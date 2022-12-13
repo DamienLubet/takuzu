@@ -188,6 +188,85 @@ bool test_get_square(void)
   return true;
 }
 
+/***************** TEST GAME_NEW_EXT  **************************/
+bool test_game_new_ext (void){
+
+  uint nb_cols = 8 ;
+  uint nb_rows = 6 ;
+  square s ;
+  for (uint i = 0 ; i< nb_cols * nb_rows ; i++){
+    if ( i % 2 == 0 ){
+      s [i] = S_IMMUTABLE_ONE ;
+    }else{
+      s[i] =  S_IMMUTABLE_ZERO ; 
+    }
+  }
+  bool wrapping = false ;
+  bool unique = false ;
+  game g = game_new_ext(nb_rows, nb_cols, s , wrapping , unique);
+  if (g == NULL){
+    fprintf(stderr, "invalid pointer !\n");
+    return false;
+  }
+  if (g ->wrapping != false){
+    return false;
+  }
+  if (g -> unique != false){
+    return false;
+  }
+  for (uint i = 0; i < nb_rows ; i++){
+    for ( uint j = 0 ; j < nb_cols ; j++){
+      if(g-> array[i][j] == S_EMPTY || g-> array[i][j] == S_ONE || g-> array[i][j] == S_ZERO){
+        return false ;
+      }
+    }
+  }
+  game_delete(g);
+  return true;
+}
+/***************** TEST GAME_NEW_EMPTY_EXT ***********************/
+bool test_game_new_empty_ext(void){
+  uint nb_cols = 8 ;
+  uint nb_rows = 6 ;
+  bool wrapping = false ;
+  bool unique = false ;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  if (g == NULL){
+    fprintf(stderr, "invalid pointer !\n");
+    return false;
+  }
+  for (uint i = 0; i < nb_rows ; i++){
+    for ( uint j = 0 ; j < nb_cols ; j++){
+      if(g-> array[i][j] != S_EMPTY ){
+        return false;
+      }
+
+    }
+  }
+  if (g ->wrapping != false){
+    return false;
+  }
+  if (g -> unique != false){
+    return false;
+  }
+  game_delete(g);
+  return true;
+}
+/******************** TEST GAME_NB_ROWS ***************************/
+bool test_game_nb_rows(void){
+  uint nb_cols = 8 ;
+  uint nb_rows = 6 ;
+  bool wrapping = false ;
+  bool unique = false ;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  uint k = game_nb_rows(g);
+  if( k != 6){
+    return false;
+  }
+  game_delete(g);
+  return true;
+}
+
 /************** USAGE****************/
 void usage(int argc, char* argv[])
 {
@@ -227,6 +306,15 @@ int main(int argc, char* argv[])
 
   } else if (strcmp("get_square", argv[1]) == 0) {
     ok = test_get_square();
+
+  }else if (strcmp("game_new_empty_ext", argv[1]) == 0) {
+    ok = test_game_new_empty_ext();
+
+  } else if (strcmp("game_new_ext", argv[1]) == 0) {
+    ok = test_game_new_ext ();
+
+  } else if (strcmp("game_nb_rows", argv[1]) == 0) {
+    ok = test_game_nb_rows();
   } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
