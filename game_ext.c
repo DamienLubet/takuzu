@@ -1,15 +1,7 @@
 #include "game_ext.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-struct game_s{
-    square ** array;
-    uint size;
-    uint rows;
-    uint cols;
-    bool wrapping;
-    bool unique;
-};
+#include "game_struct.h"
 
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
@@ -41,7 +33,6 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     }
     g->rows = nb_rows;
     g->cols = nb_cols;
-    g-> size = nb_cols * nb_rows ;
     g-> wrapping = wrapping ;
     g-> unique = unique ;
     return g;
