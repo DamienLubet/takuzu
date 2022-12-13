@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include "game_ext.c"
 #include "game.h"
 #include "game_aux.h"
 
@@ -193,7 +193,7 @@ bool test_game_new_ext (void){
 
   uint nb_cols = 8 ;
   uint nb_rows = 6 ;
-  square s ;
+  square s [nb_cols * nb_rows];
   for (uint i = 0 ; i< nb_cols * nb_rows ; i++){
     if ( i % 2 == 0 ){
       s [i] = S_IMMUTABLE_ONE ;
@@ -208,7 +208,7 @@ bool test_game_new_ext (void){
     fprintf(stderr, "invalid pointer !\n");
     return false;
   }
-  if (g ->wrapping != false){
+  if (g -> wrapping != false){
     return false;
   }
   if (g -> unique != false){
