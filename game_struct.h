@@ -13,7 +13,6 @@ struct game_s{
     bool unique;
     queue* p_redo;
     queue* p_undo;
-
 };
 
 
