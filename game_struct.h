@@ -15,6 +15,12 @@ struct game_s{
     queue* p_undo;
 };
 
+typedef struct move_{
+  uint rows;
+  uint cols;
+  square s;
+  square sb;
+}move;
 
 // old
 /*
