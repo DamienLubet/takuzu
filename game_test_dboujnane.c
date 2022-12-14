@@ -360,7 +360,7 @@ bool test_game_nb_cols(){
 
 bool test_game_is_wrapping(){
   uint nb_rows = 6;
-  uint nb_cols = 7;
+  uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   if(g == NULL){
     return false;
@@ -375,7 +375,7 @@ bool test_game_is_wrapping(){
 
 bool test_game_is_unique(){
   uint nb_rows = 6;
-  uint nb_cols = 7;
+  uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   if(g == NULL){
     return false;
@@ -427,6 +427,16 @@ int main(int argc, char* argv[])
     }
     if (strcmp(argv[i], "test_game_nb_cols") == 0) {
       if (test_game_nb_cols() == false) {
+        return EXIT_FAILURE;
+      }
+    }
+    if (strcmp(argv[i], "test_game_is_wrapping") == 0) {
+      if (test_game_is_wrapping() == false) {
+        return EXIT_FAILURE;
+      }
+    }
+    if (strcmp(argv[i], "test_game_is_unique") == 0) {
+      if (test_game_is_unique() == false) {
         return EXIT_FAILURE;
       }
     }

@@ -81,7 +81,7 @@ bool game_is_unique(cgame g){
         exit(EXIT_FAILURE);
     }
     return g->unique;
-    }
+}
 
 void game_undo(game g) {
     if(g == NULL){

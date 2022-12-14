@@ -11,13 +11,13 @@ game game_new(square* squares)
   if (squares == NULL) {
     exit(EXIT_FAILURE);
   }
-  game g = game_new_ext(6, 6, squares, false, false);
+  game g = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, squares, false, false);
   return g;
 }
 
 game game_new_empty(void)
 {
-  game g = game_new_empty_ext(6, 6, false, false);
+  game g = game_new_empty_ext(DEFAULT_SIZE, DEFAULT_SIZE, false, false);
   return g;
 }
 
@@ -30,11 +30,10 @@ game game_copy(cgame g)
   if (g_copy == NULL) {
     exit(EXIT_FAILURE);
   }
-  g_copy->size = g->size;
-  g_copy->array = malloc(g_copy->size * sizeof(square));
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    g_copy->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  g_copy->array = malloc(g->rows * sizeof(square));
+  for (uint i = 0; i < g->rows; i++) {
+    g_copy->array[i] = calloc(g->cols, sizeof(square));
+    for (uint j = 0; j < g->cols; j++) {
       g_copy->array[i][j] = g->array[i][j];
     }
   }
@@ -46,8 +45,14 @@ bool game_equal(cgame g1, cgame g2)
   if (g1 == NULL || g2 == NULL) {
     exit(EXIT_FAILURE);
   }
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  if(g1->rows != g2->rows && g1->cols != g2->rows){
+    return false;
+  }
+  if(g1->unique != g2->unique && g1->wrapping != g2->wrapping){
+    return false;
+  }
+  for (uint i = 0; i < g1->cols; i++) {
+    for (uint j = 0; j < g1->cols; j++) {
       if (g1->array[i][j] != g2->array[i][j]) {
         return false;
       }
@@ -58,7 +63,7 @@ bool game_equal(cgame g1, cgame g2)
 
 void game_delete(game g)
 {
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
+  for (uint i = 0; i < g->rows; i++) {
     free(g->array[i]);
   }
   free(g->array);
@@ -67,7 +72,7 @@ void game_delete(game g)
 
 void game_set_square(game g, uint i, uint j, square s)
 {
-  if (g == NULL || i * j > g->size || i < 0 || j < 0) {
+  if (g == NULL || i > g->rows || j > g->cols || i < 0 || j < 0) {
     exit(EXIT_FAILURE);
   }
   g->array[i][j] = s;
@@ -75,7 +80,7 @@ void game_set_square(game g, uint i, uint j, square s)
 
 square game_get_square(cgame g, uint i, uint j)
 {
-  if (g == NULL || i * j > g->size || i < 0 || j < 0) {
+  if (g == NULL ||i > g->rows || j > g->cols || i < 0 || j < 0) {
     exit(EXIT_FAILURE);
   }
   return g->array[i][j];
@@ -101,7 +106,6 @@ int game_get_number(cgame g, uint i, uint j)
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 {
-
   assert(g != NULL);
   square ns;
   if(g->wrapping == true){
@@ -169,7 +173,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 {
-  /*TO DO*/
+  
   assert(g != NULL);
   square n = game_get_next_square(g, i, j, dir, dist);
   if (n == S_IMMUTABLE_ZERO || n == S_ZERO) {
@@ -201,7 +205,6 @@ bool game_is_immutable(cgame g, uint i, uint j)
 
 int game_has_error(cgame g, uint i, uint j)
 {
-  /*TO DO*/
   assert(g != NULL);
   int n = game_get_number(g, i, j);
   if (n == -1) {
@@ -283,7 +286,7 @@ int game_has_error(cgame g, uint i, uint j)
 
 bool game_check_move(cgame g, uint i, uint j, square s)
 {
-  /*TO DO*/
+ 
   assert(g != NULL);
   if (i < 0 || i > DEFAULT_SIZE || j < 0 || j > DEFAULT_SIZE) {
     return false;
@@ -299,7 +302,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 void game_play_move(game g, uint i, uint j, square s)
 {
-  /*TO DO*/
+
   assert(g != NULL);
   if (game_check_move(g, i, j, s) == false) {
     exit(EXIT_FAILURE);
@@ -309,7 +312,7 @@ void game_play_move(game g, uint i, uint j, square s)
 
 bool game_is_over(cgame g)
 {
-  /*TO DO*/
+ 
   assert(g != NULL);
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -326,7 +329,7 @@ bool game_is_over(cgame g)
 
 void game_restart(game g)
 {
-  /*TO DO*/
+ 
   assert(g != NULL);
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
