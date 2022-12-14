@@ -30,11 +30,10 @@ game game_copy(cgame g)
   if (g_copy == NULL) {
     exit(EXIT_FAILURE);
   }
-  g_copy->size = g->size;
-  g_copy->array = malloc(g_copy->size * sizeof(square));
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    g_copy->array[i] = calloc(DEFAULT_SIZE, sizeof(square));
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  g_copy->array = malloc(g->rows * sizeof(square));
+  for (uint i = 0; i < g->rows; i++) {
+    g_copy->array[i] = calloc(g->cols, sizeof(square));
+    for (uint j = 0; j < g->cols; j++) {
       g_copy->array[i][j] = g->array[i][j];
     }
   }
@@ -46,8 +45,14 @@ bool game_equal(cgame g1, cgame g2)
   if (g1 == NULL || g2 == NULL) {
     exit(EXIT_FAILURE);
   }
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  if(g1->rows != g2->rows && g1->cols != g2->rows){
+    return false;
+  }
+  if(g1->unique != g2->unique && g1->wrapping != g2->wrapping){
+    return false;
+  }
+  for (uint i = 0; i < g1->cols; i++) {
+    for (uint j = 0; j < g1->cols; j++) {
       if (g1->array[i][j] != g2->array[i][j]) {
         return false;
       }
@@ -58,7 +63,7 @@ bool game_equal(cgame g1, cgame g2)
 
 void game_delete(game g)
 {
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
+  for (uint i = 0; i < g->rows; i++) {
     free(g->array[i]);
   }
   free(g->array);
