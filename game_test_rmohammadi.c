@@ -2,9 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "game_ext.c"
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
 
 /***************** TEST DUMMY *********************/
 bool test_dummy(void) { return true; }
@@ -193,12 +193,12 @@ bool test_game_new_ext (void){
 
   uint nb_cols = 8 ;
   uint nb_rows = 6 ;
-  square s [nb_cols * nb_rows];
-  for (uint i = 0 ; i< nb_cols * nb_rows ; i++){
+  square s[nb_cols * nb_rows] ;
+  for (int i = 0 ; i< nb_cols * nb_rows ; i++){
     if ( i % 2 == 0 ){
-      s [i] = S_IMMUTABLE_ONE ;
+      s[i] = S_IMMUTABLE_ONE;
     }else{
-      s[i] =  S_IMMUTABLE_ZERO ; 
+      s[i] =  S_IMMUTABLE_ZERO;
     }
   }
   bool wrapping = false ;
@@ -208,18 +208,15 @@ bool test_game_new_ext (void){
     fprintf(stderr, "invalid pointer !\n");
     return false;
   }
-  if (g -> wrapping != false){
-    return false;
-  }
-  if (g -> unique != false){
-    return false;
-  }
   for (uint i = 0; i < nb_rows ; i++){
     for ( uint j = 0 ; j < nb_cols ; j++){
-      if(g-> array[i][j] == S_EMPTY || g-> array[i][j] == S_ONE || g-> array[i][j] == S_ZERO){
-        return false ;
+      if(game_get_square(g, i, j) != S_IMMUTABLE_ONE || game_get_square(g, i, j) != S_IMMUTABLE_ZERO){
+        return false;
       }
     }
+  }
+  if(game_is_wrapping(g) == true){
+    return false;
   }
   game_delete(g);
   return true;
@@ -237,16 +234,15 @@ bool test_game_new_empty_ext(void){
   }
   for (uint i = 0; i < nb_rows ; i++){
     for ( uint j = 0 ; j < nb_cols ; j++){
-      if(g-> array[i][j] != S_EMPTY ){
+      if(game_get_square(g, i, j) != S_EMPTY ){
         return false;
       }
-
     }
   }
-  if (g ->wrapping != false){
+  if (game_is_wrapping(g) != false){
     return false;
   }
-  if (g -> unique != false){
+  if (game_is_unique(g) != false){
     return false;
   }
   game_delete(g);

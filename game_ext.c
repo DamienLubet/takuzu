@@ -34,10 +34,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     g->rows = nb_rows;
     g->cols = nb_cols;
     g->size = g->rows * g->cols;
-    g-> wrapping = wrapping ;
-    g-> unique = unique ;
-    g->p_redo = queue_new();
-    g->p_undo = queue_new();
+    g-> wrapping = wrapping;
+    g-> unique = unique;
     return g;
 }
 
@@ -85,9 +83,6 @@ bool game_is_unique(cgame g){
 
 void game_undo(game g) {
     if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    if(queue_is_empty(g->p_undo)){
         exit(EXIT_FAILURE);
     }
 }

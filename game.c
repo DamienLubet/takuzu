@@ -37,6 +37,11 @@ game game_copy(cgame g)
       g_copy->array[i][j] = g->array[i][j];
     }
   }
+  g_copy->rows = g->rows;
+  g_copy->cols = g->cols;
+  g_copy->size = g->rows * g->cols;
+  g_copy->wrapping = g->wrapping;
+  g_copy->unique = g->unique;
   return g_copy;
 }
 
@@ -268,8 +273,8 @@ int game_has_error(cgame g, uint i, uint j)
         }
       }
     }
-    for(int y = 0; y < g-> rows; y++){
-      for(int y1 = 0; y1 < g->rows; y1++){
+    for(int y = 0; y < g-> cols; y++){
+      for(int y1 = 0; y1 < g->cols; y1++){
         if (game_get_number(g, i, y) != -1) {
           if (game_get_number(g, i, y) == game_get_number(g, i, y1) && y != j) {
             cptiu++;
