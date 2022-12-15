@@ -210,12 +210,15 @@ bool test_game_new_ext (void){
   }
   for (uint i = 0; i < nb_rows ; i++){
     for ( uint j = 0 ; j < nb_cols ; j++){
-      if(game_get_square(g, i, j) != S_IMMUTABLE_ONE || game_get_square(g, i, j) != S_IMMUTABLE_ZERO){
+      if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO || game_get_square(g, i, j) == S_EMPTY){
         return false;
       }
     }
   }
   if(game_is_wrapping(g) == true){
+    return false;
+  }
+  if(game_is_unique(g) == true){
     return false;
   }
   game_delete(g);

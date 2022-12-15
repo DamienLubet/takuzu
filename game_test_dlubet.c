@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
 
 game mygame()
 {
@@ -131,6 +132,25 @@ bool test_game_has_error()
     }
   }
   game_delete(g3);
+  uint rows = 4;
+  uint cols = 4;
+  game g4 = game_new_empty_ext(rows, cols, false, true);
+  game_set_square(g4, 0, 0, S_ONE);
+  game_set_square(g4, 0, 2, S_ONE);
+  game_set_square(g4, 0, 1, S_ZERO);
+  game_set_square(g4, 0, 3, S_ZERO);
+  game_set_square(g4, 1, 0, S_ONE);
+  game_set_square(g4, 1, 2, S_ONE);
+  game_set_square(g4, 1, 1, S_ZERO);
+  game_set_square(g4, 1, 3, S_ZERO);
+  for(int i = 0; i < 2; i++){
+    for(int j = 0; j < cols; j++){
+      if (game_has_error(g, i, j) != 0){
+        return false;
+      }
+    }
+  }
+  game_delete(g4);
   return true;
 }
 
@@ -233,6 +253,17 @@ bool test_game_get_next_number()
     return false;
   }
   game_delete(g);
+  uint cols = 8;
+  uint rows = 4;
+  game g1 = game_new_empty_ext(rows, cols, true, false);
+  game_set_square(g1, 0, 0, S_ONE);
+  game_set_square(g1, 0, 1, S_ONE);
+  game_set_square(g1, 0, cols-1, S_ONE);
+  square x = game_get_next_number(g1, 0, cols-2, RIGHT, 2);
+  if(x != 1){
+    return false;
+  }
+  game_delete(g1);
   return true;
 }
 
@@ -331,6 +362,17 @@ bool test_game_get_next_square()
     return false;
   }
   game_delete(g);
+  uint cols = 8;
+  uint rows = 4;
+  game g1 = game_new_empty_ext(rows, cols, true, false);
+  game_set_square(g1, 0, 0, S_ONE);
+  game_set_square(g1, 0, 1, S_ONE);
+  game_set_square(g1, 0, cols-1, S_ONE);
+  square x = game_get_next_square(g1, 0, cols-2, RIGHT, 2);
+  if(x != S_EMPTY){
+    return false;
+  }
+  game_delete(g1);
   return true;
 }
 

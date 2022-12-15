@@ -30,7 +30,7 @@ game game_copy(cgame g)
   if (g_copy == NULL) {
     exit(EXIT_FAILURE);
   }
-  g_copy->array = malloc(g->rows * sizeof(square));
+  g_copy->array = malloc(g->rows * sizeof(square*));
   for (uint i = 0; i < g->rows; i++) {
     g_copy->array[i] = calloc(g->cols, sizeof(square));
     for (uint j = 0; j < g->cols; j++) {
@@ -56,7 +56,7 @@ bool game_equal(cgame g1, cgame g2)
   if(g1->unique != g2->unique && g1->wrapping != g2->wrapping){
     return false;
   }
-  for (uint i = 0; i < g1->cols; i++) {
+  for (uint i = 0; i < g1->rows; i++) {
     for (uint j = 0; j < g1->cols; j++) {
       if (g1->array[i][j] != g2->array[i][j]) {
         return false;
@@ -131,46 +131,48 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
       }
     }
     if (dir == LEFT) {
-      if (i - dist == -1) {
-        ns = game_get_square(g, i, g->rows-1);
+      if (j - dist == -1) {
+        ns = game_get_square(g, i, g->cols-1);
       }
-      if (i - dist == -2) {
-        ns = game_get_square(g, i, g->rows-2);
+      if (j - dist == -2) {
+        ns = game_get_square(g, i, g->cols-2);
       }
     }
     if(dir == RIGHT){
-      if (i + dist == g->rows){
+      if (i + dist == g->cols){
         ns = game_get_square(g, i, 0);
       }
-      if (i + dist == g->rows + 1){
-        ns = game_get_square(g, i, 0);
+      if (i + dist == g->cols + 1){
+        ns = game_get_square(g, i, 1);
       }
     }
   }
-  if (dir == UP) {
-    if (i - dist < 0) {
-      return -1;
+  else{
+    if (dir == UP) {
+      if (i - dist < 0) {
+        return -1;
+      }
+      ns = game_get_square(g, i - dist, j);
     }
-    ns = game_get_square(g, i - dist, j);
-  }
-  if (dir == DOWN) {
-    if (i + dist >= g->rows) {
-      return -1;
+    if (dir == DOWN) {
+      if (i + dist >= g->rows) {
+        return -1;
+      }
+      ns = game_get_square(g, i + dist, j);
     }
-    ns = game_get_square(g, i + dist, j);
-  }
 
-  if (dir == LEFT) {
-    if (j - dist < 0) {
-      return -1;
+    if (dir == LEFT) {
+      if (j - dist < 0) {
+        return -1;
+      }
+      ns = game_get_square(g, i, j - dist);
     }
-    ns = game_get_square(g, i, j - dist);
-  }
-  if (dir == RIGHT) {
-    if (j + dist >= g->cols) {
-      return -1;
+    if (dir == RIGHT) {
+      if (j + dist >= g->cols) {
+        return -1;
+      }
+      ns = game_get_square(g, i, j + dist);
     }
-    ns = game_get_square(g, i, j + dist);
   }
   return ns;
 }
@@ -193,8 +195,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 bool game_is_empty(cgame g, uint i, uint j)
 {
   assert(g != NULL);
-  assert(i >= 0 && i < DEFAULT_SIZE);
-  assert(j >= 0 && j < DEFAULT_SIZE);
+  assert(i >= 0 && i < g->rows);
+  assert(j >= 0 && j < g->cols);
   return game_get_square(g, i, j) == S_EMPTY;
 }
 
@@ -216,19 +218,21 @@ int game_has_error(cgame g, uint i, uint j)
     return 0;
   }
   int cptj = 0, cpti = 0;
-  for (int x = 0; x < DEFAULT_SIZE; x++) {
+  for (int x = 0; x < g->rows; x++) {
     if (game_get_number(g, x, j) != -1) {
       if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
-        cptj++;
-      }
-    }
-    if (game_get_number(g, i, x) != -1) {
-      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
         cpti++;
       }
     }
   }
-  if (cptj > 3 || cpti > 3) {
+  for(int x = 0; x < g->cols; x++) {
+    if (game_get_number(g, i, x) != -1) {
+      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
+        cptj++;
+      }
+    }
+  }
+  if (cptj > g->rows / 2 || cpti > g->cols / 2) {
     return 1;
   }
 
@@ -237,7 +241,7 @@ int game_has_error(cgame g, uint i, uint j)
       return 1;
     }
   }
-  if (i == DEFAULT_SIZE - 1) {
+  if (i == g->rows - 1) {
     if (n == game_get_next_number(g, i, j, UP, 1) && n == game_get_next_number(g, i, j, UP, 2)) {
       return 1;
     }
@@ -247,18 +251,32 @@ int game_has_error(cgame g, uint i, uint j)
       return 1;
     }
   }
-  if (j == DEFAULT_SIZE - 1) {
+  if (j == g->cols - 1) {
     if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, LEFT, 2)) {
       return 1;
     }
   }
-  if (i > 0 && i < DEFAULT_SIZE - 1) {
+  if (i > 0 && i < g->rows - 1) {
     if (n == game_get_next_number(g, i, j, DOWN, 1) && n == game_get_next_number(g, i, j, UP, 1)) {
       return 1;
     }
   }
-  if (j > 0 && j < DEFAULT_SIZE - 1) {
+  if (j > 0 && j < g->cols - 1) {
     if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, RIGHT, 1)) {
+      return 1;
+    }
+  }
+  if(g->unique == true){
+    if (n == game_get_next_number(g, i, j, DOWN, 1) && n == game_get_next_number(g, i, j, DOWN, 2)) {
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, UP, 1) && n == game_get_next_number(g, i, j, UP, 2)){
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, RIGHT, 1) && n == game_get_next_number(g, i, j, RIGHT, 2)) {
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, LEFT, 2)) {
       return 1;
     }
   }
@@ -293,7 +311,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 {
  
   assert(g != NULL);
-  if (i < 0 || i > DEFAULT_SIZE || j < 0 || j > DEFAULT_SIZE) {
+  if (i < 0 || i > g->rows || j < 0 || j > g->cols) {
     return false;
   }
   if (s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO) {
@@ -319,8 +337,8 @@ bool game_is_over(cgame g)
 {
  
   assert(g != NULL);
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g->rows; i++) {
+    for (int j = 0; j < g->cols; j++) {
       if (game_get_square(g, i, j) == S_EMPTY) {
         return false;
       }
@@ -336,8 +354,8 @@ void game_restart(game g)
 {
  
   assert(g != NULL);
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g->rows; i++) {
+    for (int j = 0; j < g->cols; j++) {
       if (game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO) {
         g->array[i][j] = S_EMPTY;
       }
