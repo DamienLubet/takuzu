@@ -214,6 +214,34 @@ int game_has_error(cgame g, uint i, uint j)
 {
   assert(g != NULL);
   int n = game_get_number(g, i, j);
+  if (g->unique == true){
+    int cptju = 0, cptiu = 0;
+    for (int x = 0; x < g->rows; x++) {
+      for (int j1 = 0; j1 < g->cols; j1++) {
+        if (game_get_number(g, x, j) != -1) {
+          if (game_get_number(g, x, j) == game_get_number(g, x, j1) && j != j1) {
+            cptju++;
+          }
+        }
+      }
+      if(cptju == g->cols){
+        return 1;
+      }
+    }
+    for(int x = 0; x < g->cols; x++){
+      for(int i1 = 0; i1 < g->rows; i1++){
+        if (game_get_number(g, i, x) != -1) {
+          if (game_get_number(g, i, x) == game_get_number(g, i1, x) && i != i1) {
+            cptiu++;
+          }
+        }
+      }
+      if (cptiu == g->rows)
+      {
+        return 1;
+      }
+    }
+  }
   if (n == -1) {
     return 0;
   }
@@ -279,30 +307,6 @@ int game_has_error(cgame g, uint i, uint j)
     if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, LEFT, 2)) {
       return 1;
     }
-  }
-  if (g->unique == true){
-    int cptju = 0, cptiu = 0;
-    for (int x = 0; x < g->rows; x++) {
-      for (int x1 = 0; x1 < g->rows; x1++) {
-        if (game_get_number(g, x, j) != -1) {
-          if (game_get_number(g, x, j) == game_get_number(g, x1, j) && x != i) {
-            cptju++;
-          }
-        }
-      }
-    }
-    for(int y = 0; y < g-> cols; y++){
-      for(int y1 = 0; y1 < g->cols; y1++){
-        if (game_get_number(g, i, y) != -1) {
-          if (game_get_number(g, i, y) == game_get_number(g, i, y1) && y != j) {
-            cptiu++;
-          }
-        }
-      }
-    }
-  }
-  if (cptj == g->cols || cpti == g->rows) {
-    return 1;
   }
   return 0;
 }
