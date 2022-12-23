@@ -33,13 +33,12 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     }
     queue * q = queue_new();
     queue * p = queue_new();
-
     g->rows = nb_rows;
     g->cols = nb_cols;
     g-> wrapping = wrapping ;
     g-> unique = unique ;
-    g->p_redo = queue_new();
-    g->p_undo = queue_new();
+    g->p = p;
+    g->q = q;
     return g;
 }
 

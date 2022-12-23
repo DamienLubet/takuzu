@@ -13,7 +13,7 @@ struct game_s{
     bool unique;
     queue * q ;
     queue * p ;
-}
+};
 
 typedef struct move{
   uint indice_row ;
