@@ -341,7 +341,7 @@ void game_play_move(game g, uint i, uint j, square s){
   }
   
     
-    move* data ;
+    move* data = malloc(sizeof(move));
     if(!data){
         fprintf(stderr,"Not enough memory!");
         exit(EXIT_FAILURE);
