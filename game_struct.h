@@ -11,8 +11,8 @@ struct game_s{
     uint cols;
     bool wrapping;
     bool unique;
-    queue* p_redo;
-    queue* p_undo;
+//    queue* p_redo;
+//    queue* p_undo;
 };
 
 typedef struct move_{
