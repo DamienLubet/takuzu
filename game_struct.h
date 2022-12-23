@@ -11,15 +11,14 @@ struct game_s{
     uint cols;
     bool wrapping;
     bool unique;
-    queue* p_redo;
-    queue* p_undo;
+    queue * q ;
+    queue * p ;
+
 };
 
-
-// old
-/*
-struct game_s {
-  square** array;
-  unsigned int size;
-};
-*/
+typedef struct move_{
+  uint indice_row ;
+  uint indice_col;
+  square current_square ;
+  square last_square;
+}move;

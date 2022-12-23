@@ -56,12 +56,13 @@ bool game_equal(cgame g1, cgame g2)
   return true;
 }
 
-void game_delete(game g)
-{
+void game_delete(game g){
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     free(g->array[i]);
   }
   free(g->array);
+  queue_free(g->q);
+  queue_free(g->p);
   free(g);
 }
 
@@ -237,14 +238,26 @@ bool game_check_move(cgame g, uint i, uint j, square s)
   return true;
 }
 
-void game_play_move(game g, uint i, uint j, square s)
-{
+void game_play_move(game g, uint i, uint j, square s){
 
   assert(g != NULL);
   if (game_check_move(g, i, j, s) == false) {
     exit(EXIT_FAILURE);
   }
-  g->array[i][j] = s;
+  
+    
+    move* data = (move*)malloc(sizeof(move));
+    if(!data){
+        fprintf(stderr,"Not enough memory!");
+        exit(EXIT_FAILURE);
+    }
+    data-> indice_row = i;
+    data-> indice_col = j;
+    data->last_square = g->array[i][j];
+    data->current_square = s ;
+    queue_push_tail(g->q , data);
+
+    g->array[i][j] = s;
 }
 
 bool game_is_over(cgame g)
@@ -264,15 +277,16 @@ bool game_is_over(cgame g)
   return true;
 }
 
-void game_restart(game g)
-{
+void game_restart(game g){
  
   assert(g != NULL);
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g->rows; i++) {
+    for (int j = 0; j < g->cols; j++) {
       if (game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO) {
         g->array[i][j] = S_EMPTY;
       }
     }
   }
+    queue_clear(g->q);
+    queue_clear(g->p);
 }

@@ -31,12 +31,15 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
             k++;
         }
     }
+    queue * q = queue_new();
+    queue * p = queue_new();
+
     g->rows = nb_rows;
     g->cols = nb_cols;
     g-> wrapping = wrapping ;
     g-> unique = unique ;
     g->p_redo = queue_new();
-    g->p_undo = queue_new()
+    g->p_undo = queue_new();
     return g;
 }
 
@@ -78,40 +81,28 @@ bool game_is_wrapping(cgame g){
 bool game_is_unique(cgame g){
     if(g == NULL){
         exit(EXIT_FAILURE);
-    }/*
-    bool unique = true;
-    uint i_p = 0;
-    sur les lignes
-    while(i_p != g->cols){
-        for(uint i=0; i<g->cols; i++){
-            if(i_p == i){
-                i = i + 1;
-            }
-            for(uint j=0; j<g->rows; j++){
-                if(g->array[i_p][j] == g->array[i][j]){
-                    unique = false;
-                }
-            }
-        }
     }
-    sur les colonnes
-    uint i_p = 0;
-    while(i_p != g->rows){
-        for(uint i=0; i<g->rows; i++){
-            if(i_p == i){
-                i = i + 1;
-            }
-            for(uint j=0; j<g->cols; j++){
-                if(g->array[j][i_p] == g->array[j][i]){
-                    unique = false;
-                }
-            }
-        }
-    }
-    return unique;*/
     return g->unique;
+}
+
+//annuler les derniers coups joués
+void game_undo(game g) {
+    if(g == NULL){
+        exit(EXIT_FAILURE);
     }
+    move* data = queue_pop_tail(g->q);
+    queue_push_tail(g->p , data);
 
-void game_undo(game g) {}
+    data->current_square = data->last_square ;
+    g->array[data->indice_row][data ->indice_col] = data->current_square;
 
-void game_redo(game g) {}
+}
+
+//rejouer les derniers coups annulés
+void game_redo(game g) {
+     if(g == NULL){
+        exit(EXIT_FAILURE);
+    }
+    move* data = queue_pop_tail(g->p);
+    g->array[data->indice_row][data ->indice_col] = data->current_square;
+}
