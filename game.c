@@ -1,10 +1,10 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
 #include "game.h"
 #include "game_ext.h"
 #include "game_struct.h"
 
-#include <assert.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 game game_new(square* squares)
 {
@@ -341,7 +341,7 @@ void game_play_move(game g, uint i, uint j, square s){
   }
   
     
-    move* data = (move*)malloc(sizeof(move));
+    move* data ;
     if(!data){
         fprintf(stderr,"Not enough memory!");
         exit(EXIT_FAILURE);
@@ -350,7 +350,7 @@ void game_play_move(game g, uint i, uint j, square s){
     data-> indice_col = j;
     data->last_square = g->array[i][j];
     data->current_square = s ;
-    queue_push_tail(g->q , data);
+    queue_push_tail(g->q ,data);
 
     g->array[i][j] = s;
 }
