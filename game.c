@@ -21,27 +21,19 @@ game game_new_empty(void)
   return g;
 }
 
-game game_copy(cgame g)
-{
+game game_copy(cgame g){
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
-  game g_copy = malloc(sizeof(struct game_s));
-  if (g_copy == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  g_copy->array = malloc(g->rows * sizeof(square*));
+  square s [g->rows* g->cols];
+  uint k =0;
   for (uint i = 0; i < g->rows; i++) {
-    g_copy->array[i] = calloc(g->cols, sizeof(square));
     for (uint j = 0; j < g->cols; j++) {
-      g_copy->array[i][j] = g->array[i][j];
+      s[k] = g->array[i][j];
+      k++;
     }
   }
-  g_copy->rows = g->rows;
-  g_copy->cols = g->cols;
-  g_copy->size = g->rows * g->cols;
-  g_copy->wrapping = g->wrapping;
-  g_copy->unique = g->unique;
+  game g_copy = game_new_ext(g->rows, g->cols , s , g->wrapping, g->unique);
   return g_copy;
 }
 
