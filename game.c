@@ -30,14 +30,18 @@ game game_copy(cgame g)
   if (g_copy == NULL) {
     exit(EXIT_FAILURE);
   }
-  g_copy->array = malloc (g->rows * sizeof(square*));
-
-  for (uint i = 0 ; i < g->rows ; i++){
-    g_copy->array[i] = calloc ( g->cols , sizeof(square));
-    for ( uint j =0 ; j < g->cols ; j++){
-      g_copy ->array[i][j] = g->array [i][j];
+  g_copy->array = malloc(g->rows * sizeof(square*));
+  for (uint i = 0; i < g->rows; i++) {
+    g_copy->array[i] = calloc(g->cols, sizeof(square));
+    for (uint j = 0; j < g->cols; j++) {
+      g_copy->array[i][j] = g->array[i][j];
     }
   }
+  g_copy->rows = g->rows;
+  g_copy->cols = g->cols;
+  g_copy->size = g->rows * g->cols;
+  g_copy->wrapping = g->wrapping;
+  g_copy->unique = g->unique;
   return g_copy;
 }
 
@@ -46,8 +50,14 @@ bool game_equal(cgame g1, cgame g2)
   if (g1 == NULL || g2 == NULL) {
     exit(EXIT_FAILURE);
   }
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  if(g1->rows != g2->rows && g1->cols != g2->rows){
+    return false;
+  }
+  if(g1->unique != g2->unique && g1->wrapping != g2->wrapping){
+    return false;
+  }
+  for (uint i = 0; i < g1->rows; i++) {
+    for (uint j = 0; j < g1->cols; j++) {
       if (g1->array[i][j] != g2->array[i][j]) {
         return false;
       }
@@ -55,6 +65,7 @@ bool game_equal(cgame g1, cgame g2)
   }
   return true;
 }
+
 
 void game_delete(game g){
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
@@ -102,36 +113,76 @@ int game_get_number(cgame g, uint i, uint j)
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 {
-  
   assert(g != NULL);
   square ns;
-  if (dir == UP) {
-    if (i - dist < 0) {
-      return -1;
+  if(g->wrapping == true){
+    if (dir == UP) {
+      if (i - dist == -1) {
+        return game_get_square(g, g->rows-1, j);
+      }
+      else if (i - dist == -2) {
+        return game_get_square(g, g->rows-2, j);
+      }
+      ns = game_get_square(g, i - dist, j);
     }
-    ns = game_get_square(g, i - dist, j);
-  }
-  if (dir == DOWN) {
-    if (i + dist >= DEFAULT_SIZE) {
-      return -1;
+    if(dir == DOWN){
+      if (i + dist == g->rows){
+        return game_get_square(g, 0, j);
+      }
+      else if (i + dist == g->rows + 1){
+        return game_get_square(g, 1, j);
+      }
+      ns = game_get_square(g, i + dist, j);
     }
-    ns = game_get_square(g, i + dist, j);
+    if (dir == LEFT) {
+      if (j - dist == -1) {
+        return game_get_square(g, i, g->cols-1);
+      }
+      else if (j - dist == -2) {
+        return game_get_square(g, i, g->cols-2);
+      }
+      ns = game_get_square(g, i, j - dist);
+    }
+    if(dir == RIGHT){
+      if (j + dist == g->cols){
+        return game_get_square(g, i, 0);
+      }
+      else if (j + dist == g->cols + 1){
+        return game_get_square(g, i, 1);
+      }
+      ns = game_get_square(g, i, j + dist);
+    }
   }
+  else{
+    if (dir == UP) {
+      if (i - dist < 0) {
+        return -1;
+      }
+      ns = game_get_square(g, i - dist, j);
+    }
+    if (dir == DOWN) {
+      if (i + dist >= g->rows) {
+        return -1;
+      }
+      ns = game_get_square(g, i + dist, j);
+    }
 
-  if (dir == LEFT) {
-    if (j - dist < 0) {
-      return -1;
+    if (dir == LEFT) {
+      if (j - dist < 0) {
+        return -1;
+      }
+      ns = game_get_square(g, i, j - dist);
     }
-    ns = game_get_square(g, i, j - dist);
-  }
-  if (dir == RIGHT) {
-    if (j + dist >= DEFAULT_SIZE) {
-      return -1;
+    if (dir == RIGHT) {
+      if (j + dist >= g->cols) {
+        return -1;
+      }
+      ns = game_get_square(g, i, j + dist);
     }
-    ns = game_get_square(g, i, j + dist);
   }
   return ns;
 }
+
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 {
@@ -150,8 +201,8 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 bool game_is_empty(cgame g, uint i, uint j)
 {
   assert(g != NULL);
-  assert(i >= 0 && i < DEFAULT_SIZE);
-  assert(j >= 0 && j < DEFAULT_SIZE);
+  assert(i >= 0 && i < g->rows);
+  assert(j >= 0 && j < g->cols);
   return game_get_square(g, i, j) == S_EMPTY;
 }
 
@@ -172,20 +223,64 @@ int game_has_error(cgame g, uint i, uint j)
   if (n == -1) {
     return 0;
   }
-  int cptj = 0, cpti = 0;
-  for (int x = 0; x < DEFAULT_SIZE; x++) {
-    if (game_get_number(g, x, j) != -1) {
-      if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
-        cptj++;
+  if (g->unique == true){
+    int cptju = 0, cptiu = 0;
+    for (int x = 0; x < g->rows; x++) {
+      for (int j1 = 0; j1 < g->cols; j1++) {
+        if (game_get_number(g, x, j) != -1) {
+          if (game_get_number(g, x, j) == game_get_number(g, x, j1) && j != j1) {
+            cptju++;
+          }
+        }
+      }
+      if(cptju == g->cols){
+        return 1;
       }
     }
-    if (game_get_number(g, i, x) != -1) {
-      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
+    for(int x = 0; x < g->cols; x++){
+      for(int i1 = 0; i1 < g->rows; i1++){
+        if (game_get_number(g, i, x) != -1) {
+          if (game_get_number(g, i, x) == game_get_number(g, i1, x) && i != i1) {
+            cptiu++;
+          }
+        }
+      }
+      if (cptiu == g->rows)
+      {
+        return 1;
+      }
+    }
+  }
+  if(g->wrapping == true){
+    if (n == game_get_next_number(g, i, j, DOWN, 1) && n == game_get_next_number(g, i, j, DOWN, 2)) {
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, UP, 1) && n == game_get_next_number(g, i, j, UP, 2)){
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, RIGHT, 1) && n == game_get_next_number(g, i, j, RIGHT, 2)) {
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, LEFT, 2)) {
+      return 1;
+    }
+  }
+  int cptj = 0, cpti = 0;
+  for (int x = 0; x < g->rows; x++) {
+    if (game_get_number(g, x, j) != -1) {
+      if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
         cpti++;
       }
     }
   }
-  if (cptj > 3 || cpti > 3) {
+  for(int x = 0; x < g->cols; x++) {
+    if (game_get_number(g, i, x) != -1) {
+      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
+        cptj++;
+      }
+    }
+  }
+  if (cptj > g->rows / 2 || cpti > g->cols / 2) {
     return 1;
   }
 
@@ -194,7 +289,7 @@ int game_has_error(cgame g, uint i, uint j)
       return 1;
     }
   }
-  if (i == DEFAULT_SIZE - 1) {
+  if (i == g->rows - 1) {
     if (n == game_get_next_number(g, i, j, UP, 1) && n == game_get_next_number(g, i, j, UP, 2)) {
       return 1;
     }
@@ -204,17 +299,17 @@ int game_has_error(cgame g, uint i, uint j)
       return 1;
     }
   }
-  if (j == DEFAULT_SIZE - 1) {
+  if (j == g->cols - 1) {
     if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, LEFT, 2)) {
       return 1;
     }
   }
-  if (i > 0 && i < DEFAULT_SIZE - 1) {
+  if (i > 0 && i < g->rows - 1) {
     if (n == game_get_next_number(g, i, j, DOWN, 1) && n == game_get_next_number(g, i, j, UP, 1)) {
       return 1;
     }
   }
-  if (j > 0 && j < DEFAULT_SIZE - 1) {
+  if (j > 0 && j < g->cols - 1) {
     if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, RIGHT, 1)) {
       return 1;
     }
@@ -226,7 +321,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 {
  
   assert(g != NULL);
-  if (i < 0 || i > DEFAULT_SIZE || j < 0 || j > DEFAULT_SIZE) {
+  if (i < 0 || i > g->rows || j < 0 || j > g->cols) {
     return false;
   }
   if (s == S_IMMUTABLE_ONE || s == S_IMMUTABLE_ZERO) {
@@ -264,8 +359,8 @@ bool game_is_over(cgame g)
 {
  
   assert(g != NULL);
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g->rows; i++) {
+    for (int j = 0; j < g->cols; j++) {
       if (game_get_square(g, i, j) == S_EMPTY) {
         return false;
       }

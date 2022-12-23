@@ -85,6 +85,7 @@ bool game_is_unique(cgame g){
     return g->unique;
 }
 
+
 //annuler les derniers coups joués
 void game_undo(game g) {
     if(g == NULL){
@@ -95,9 +96,7 @@ void game_undo(game g) {
 
     data->current_square = data->last_square ;
     g->array[data->indice_row][data ->indice_col] = data->current_square;
-
 }
-
 //rejouer les derniers coups annulés
 void game_redo(game g) {
      if(g == NULL){
