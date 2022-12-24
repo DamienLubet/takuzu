@@ -31,14 +31,12 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
             k++;
         }
     }
-    queue * q = queue_new();
-    queue * p = queue_new();
     g->rows = nb_rows;
     g->cols = nb_cols;
     g-> wrapping = wrapping ;
     g-> unique = unique ;
-    g->p = p;
-    g->q = q;
+    g->p = queue_new();
+    g->q = queue_new();
     return g;
 }
 

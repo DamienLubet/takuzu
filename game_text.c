@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "game.h"
 #include "game_aux.h"
-
+#include "game_ext.h"
 
 
 int main(void){
@@ -15,7 +15,7 @@ int main(void){
         game_print(game_g);
         printf("> ? [h for help]\n");
         scanf(" %c", &c);
-        if(c == 'h' || c == 'r' || c == 'q'){
+        if(c == 'h' || c == 'r' || c == 'q' || c == 'z' || c == 'y'){
             if(c == 'h'){ 
                 printf("> action: help\n");
                 printf("- press 'w <i> <j>' to put a zero/white at square (i, j)\n");
@@ -33,6 +33,14 @@ int main(void){
                 printf("What a shame, you gave up !!\n");
                 game_delete(game_g);
                 return EXIT_SUCCESS;
+            }
+            if(c == 'z'){
+                printf("> action: cancel last move\n");
+                game_undo(game_g);
+            }
+            if(c == 'y'){
+                printf("> action: replay last move cancel\n");
+                game_redo(game_g);
             }
         }else{
             scanf("%d %d", &i, &j);
