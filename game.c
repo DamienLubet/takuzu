@@ -64,7 +64,8 @@ void game_delete(game g){
     free(g->array[i]);
   }
   free(g->array);
-
+  queue_free(g->q);
+  queue_free(g->p);
   free(g);
 }
 
@@ -344,7 +345,6 @@ void game_play_move(game g, uint i, uint j, square s){
     queue_push_tail(g->q ,data);
 
     g->array[i][j] = s;
-    free(data);
 }
 
 bool game_is_over(cgame g)

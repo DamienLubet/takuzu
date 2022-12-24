@@ -39,10 +39,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     g-> unique = unique ;
     g->p = p;
     g->q = q;
-    queue_free(q);
-    queue_free(p);
     return g;
-
 }
 
 
