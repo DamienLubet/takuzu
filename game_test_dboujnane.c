@@ -463,7 +463,7 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
       }
     }
-    if(strcmp(argv[i], "testv2_game_is_over_unique") == 0){
+    if(strcmp(argv[i], "testv2_is_over_unique") == 0){
       if(testv2_is_over_unique() == false){
         return EXIT_FAILURE;
       }
