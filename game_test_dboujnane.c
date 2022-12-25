@@ -41,16 +41,12 @@ bool test_game_is_over(void)
   if (win == true) {
     return false;
   }
-  game_delete(g);
   game g2 = game_default_solution();
   bool win2 = game_is_over(g2);
   if (win2 == false) {
     return false;
   }
   game g4 = game_default();
-  /*game_play_move(g4, 1, 0, S_ZERO);
-  game_play_move(g4, 1, 1, S_ZERO);
-  game_play_move(g4, 1, 2, S_ZERO);*/
   game_play_move(g4, 0, 0, S_ZERO);
   game_play_move(g4, 0, 3, S_ZERO);
   game_play_move(g4, 0, 4, S_ONE);
@@ -79,21 +75,18 @@ bool test_game_is_over(void)
   game_play_move(g4, 5, 3, S_ONE);
   game_play_move(g4, 5, 4, S_ZERO);
   if (game_is_over(g4) == true) {
-    /*game_delete(g);
-    game_delete(g2);
-    game_delete(g4);*/
     return false;
-  } /*else{
-       return false;
-   }*/
-  game_delete(g2);
+  }
   game g3 = game_default_solution();
   game_play_move(g3, 0, 4, S_ONE);
   bool win3 = game_is_over(g3);
   if (win3 == true) {
     return false;
   }
+  game_delete(g);
   game_delete(g2);
+  game_delete(g3);
+  game_delete(g4);
   return true;
 }
 
