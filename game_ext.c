@@ -7,7 +7,7 @@
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
 
     if(nb_rows % 2 != 0 || nb_cols % 2 != 0){
-        fprintf(stderr,"you must enter un even number for ligne and column!\n");
+        fprintf(stderr,"you must enter un even number for rows and column!\n");
         exit(EXIT_FAILURE);
     }
     if(squares == NULL){

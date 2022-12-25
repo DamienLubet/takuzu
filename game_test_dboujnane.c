@@ -39,11 +39,14 @@ bool test_game_is_over(void)
   game_play(g);
   bool win = game_is_over(g);
   if (win == true) {
+    game_delete(g);
     return false;
   }
   game g2 = game_default_solution();
   bool win2 = game_is_over(g2);
   if (win2 == false) {
+    game_delete(g);
+    game_delete(g2);
     return false;
   }
   game g4 = game_default();
@@ -75,18 +78,25 @@ bool test_game_is_over(void)
   game_play_move(g4, 5, 3, S_ONE);
   game_play_move(g4, 5, 4, S_ZERO);
   if (game_is_over(g4) == true) {
+    game_delete(g);
+    game_delete(g2);
+    game_delete(g4);
     return false;
   }
   game g3 = game_default_solution();
   game_play_move(g3, 0, 4, S_ONE);
   bool win3 = game_is_over(g3);
   if (win3 == true) {
+    game_delete(g);
+    game_delete(g2);
+    game_delete(g4);
+    game_delete(g3);
     return false;
   }
   game_delete(g);
   game_delete(g2);
-  game_delete(g3);
   game_delete(g4);
+  game_delete(g3);
   return true;
 }
 
@@ -381,6 +391,26 @@ bool test_game_is_unique(){
   }
 }
 
+bool testv2_is_over_unique(void){
+  uint nb_rows = 4;
+  uint nb_cols = 8;
+  square s[4*8] = {
+    S_IMMUTABLE_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE,
+    S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO,
+    S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE,
+    S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE
+  };
+  bool unique = true;
+  game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
+  bool win = game_is_over(g);
+  if(win == true){
+    game_delete(g);
+    return false;
+  }
+  game_delete(g);
+  return true;
+}
+
 int main(int argc, char* argv[])
 {
   if (argc < 2) {
@@ -430,6 +460,11 @@ int main(int argc, char* argv[])
     }
     if (strcmp(argv[i], "test_game_is_unique") == 0) {
       if (test_game_is_unique() == false) {
+        return EXIT_FAILURE;
+      }
+    }
+    if(strcmp(argv[i], "testv2_game_is_over_unique") == 0){
+      if(testv2_is_over_unique() == false){
         return EXIT_FAILURE;
       }
     }
