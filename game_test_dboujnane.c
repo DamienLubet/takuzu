@@ -398,10 +398,16 @@ bool testv2_is_over_unique(void){
     S_IMMUTABLE_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE,
     S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO,
     S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE,
-    S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE
-  };
+    S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE};
   bool unique = true;
-  game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
+  game g = game_new_empty_ext(nb_rows, nb_cols, false, unique);
+  uint k=0;
+  for(uint i=0; i< g->rows; i++){
+    for(uint j=0; j< g->cols; j++){
+      game_play_move(g, i, j, s[k]);
+      k++;
+    }
+  }
   bool win = game_is_over(g);
   if(win == true){
     game_delete(g);

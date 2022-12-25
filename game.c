@@ -361,6 +361,75 @@ bool game_is_over(cgame g)
       }
     }
   }
+/*test si le jeu est gagné avec l'option unique*/
+  if(g->unique == true){
+    bool *tab_rows;
+    uint k=0;
+    bool x=false;
+    /*sur les lignes*/
+    for(uint i_check = 0; i_check< g->rows; i_check++){
+      for(uint i=0; i<g->rows; i++){
+        if(i == i_check){
+          if(i+1<g->rows){
+            i++;
+          }else{
+            break;
+          }
+        }
+        for(uint j=0; j<g->cols; j++){
+          if(game_get_square(g, i_check, j) == game_get_square(g, i, j)){
+            tab_rows[k] = false;
+            k++;
+          }else{
+            tab_rows[k] = true;
+            k++;
+          }
+        }
+        for(uint y=0; y<g->cols; y++){
+          if(tab_rows[y] == true){
+            x = true;
+          }
+        }
+	if(x == false){
+	  return x;
+	}
+        k = 0;
+      }
+    }
+    bool *tab_cols;
+    k = 0;
+    /*sur les colonnes*/
+    for(uint j_check = 0; j_check< g->cols; j_check++){
+      for(uint j=0; j<g->cols; j++){
+        if(j == j_check){
+          if(j+1<g->cols){
+            j++;
+          }else{
+            break;
+          }
+        }
+        for(uint i=0; i<g->rows; i++){
+          if(game_get_square(g, i, j_check) == game_get_square(g, i, j)){
+            tab_cols[k] = false;
+            k++;
+          }else{
+            tab_cols[k] = true;
+            k++;
+          }
+        }
+        for(uint y=0; y<g->rows; y++){
+          if(tab_cols[y] == true){
+            x = true;
+          }
+        }
+	if(x == false){
+	  return x;
+	}
+        k = 0;
+      }
+    }
+    return x;
+  }
   return true;
 }
 
