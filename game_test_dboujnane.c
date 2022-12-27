@@ -417,6 +417,32 @@ bool testv2_is_over_unique(void){
   return true;
 }
 
+bool testv2_is_over_wrapping(void){
+  uint nb_rows = 4;
+  uint nb_cols =8;
+  square s[4*8] = {
+    S_IMMUTABLE_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO, 
+    S_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO,
+    S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE,
+    S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE};
+  bool wrapping = true;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, false);
+  uint k=0;
+  for(uint i=0; i< g->rows; i++){
+    for(uint j=0; j< g->cols; j++){
+      game_play_move(g, i, j, s[k]);
+      k++;
+    }
+  }
+  bool win = game_is_over(g);
+  if(win == true){
+    game_delete(g);
+    return false;
+  }
+  game_delete(g);
+  return true;
+}
+
 int main(int argc, char* argv[])
 {
   if (argc < 2) {
@@ -471,6 +497,11 @@ int main(int argc, char* argv[])
     }
     if(strcmp(argv[i], "testv2_is_over_unique") == 0){
       if(testv2_is_over_unique() == false){
+        return EXIT_FAILURE;
+      }
+    }
+    if(strcmp(argv[i], "testv2_is_over_wrapping") == 0){
+      if(testv2_is_over_wrapping() == false){
         return EXIT_FAILURE;
       }
     }

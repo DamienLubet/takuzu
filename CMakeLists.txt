@@ -28,6 +28,8 @@ add_test(test_dboujnane_test_game_nb_cols ./game_test_dboujnane test_game_nb_col
 add_test(test_dboujnane_test_game_is_wrapping ./game_test_dboujnane test_game_is_wrapping)
 add_test(test_dboujnane_test_game_is_unique ./game_test_dboujnane test_game_is_unique)
 add_test(test_dboujnane_testv2_is_over_unique ./game_test_dboujnane testv2_is_over_unique)
+add_test(test_dboujnane_testv2_is_over_wrapping ./game_test_dboujnane testv2_is_over_wrapping)
+
 
 add_test(test_rmohammadi_dummy ./game_test_rmohammadi dummy)
 add_test(test_rmohammadi_game_new ./game_test_rmohammadi game_new)
