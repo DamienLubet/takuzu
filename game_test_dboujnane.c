@@ -394,20 +394,20 @@ bool test_game_is_unique(){
 bool testv2_is_over_unique(void){
   uint nb_rows = 4;
   uint nb_cols = 8;
-  square s[4*8] = {
+  square s[32] = {
     S_IMMUTABLE_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE,
     S_ZERO, S_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO,
     S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE,
     S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE};
   bool unique = true;
-  game g = game_new_empty_ext(nb_rows, nb_cols, false, unique);
-  uint k=0;
+  game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
+  /*uint k=0;
   for(uint i=0; i< g->rows; i++){
     for(uint j=0; j< g->cols; j++){
       game_play_move(g, i, j, s[k]);
       k++;
     }
-  }
+  }*/
   bool win = game_is_over(g);
   if(win == true){
     game_delete(g);
@@ -420,20 +420,20 @@ bool testv2_is_over_unique(void){
 bool testv2_is_over_wrapping(void){
   uint nb_rows = 4;
   uint nb_cols =8;
-  square s[4*8] = {
+  square s[32] = {
     S_IMMUTABLE_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO, 
     S_ZERO, S_ZERO, S_ONE, S_ONE, S_ZERO, S_ONE, S_ONE, S_ZERO,
     S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE,
     S_ONE, S_ONE, S_ZERO, S_ZERO, S_ONE, S_ZERO, S_ZERO, S_ONE};
   bool wrapping = true;
-  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, false);
-  uint k=0;
+  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, false);
+  /*uint k=0;
   for(uint i=0; i< g->rows; i++){
     for(uint j=0; j< g->cols; j++){
       game_play_move(g, i, j, s[k]);
       k++;
     }
-  }
+  }*/
   bool win = game_is_over(g);
   if(win == true){
     game_delete(g);

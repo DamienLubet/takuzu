@@ -343,7 +343,9 @@ void game_play_move(game g, uint i, uint j, square s){
     data->last_square = g->array[i][j];
     data->current_square = s ;
     queue_push_tail(g->q ,data);
-
+    if(queue_is_empty(g->p) == false){
+      queue_clear(g->p);
+    }
     g->array[i][j] = s;
 }
 
