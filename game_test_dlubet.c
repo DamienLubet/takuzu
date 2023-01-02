@@ -408,13 +408,14 @@ bool testv2_game_undo()
   game_play_move(g, 0, 0, S_ZERO);
   game_undo(g);
   if (game_get_square(g, 0, 0) != S_ONE) {
+    game_delete(g);
     return false;
   }
   game_undo(g);
   if (game_get_square(g, 0, 0) != S_EMPTY) {
+    game_delete(g);
     return false;
   }
-
   game_delete(g);
   return true;
 }
@@ -428,17 +429,21 @@ bool testv2_game_redo()
   game_undo(g);
   game_redo(g);
   if (game_get_square(g, 0, 0) != S_ONE) {
+    game_delete(g);
     return false;
   }
   game_redo(g);
   if (game_get_square(g, 0, 0) != S_ZERO) {
+    game_delete(g);
     return false;
   }
   game_play_move(g, 0, 0, S_ONE);
   game_redo(g);
   if (game_get_square(g, 0, 0) != S_ONE) {
+    game_delete(g);
     return false;
   }
+  game_delete(g);
   return true;
 }
 /**************** USAGE ***************************/
