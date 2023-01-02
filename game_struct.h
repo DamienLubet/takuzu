@@ -15,9 +15,11 @@ struct game_s{
     queue * p ;
 };
 
-typedef struct move{
+struct moves{
   uint indice_row ;
   uint indice_col;
   square current_square ;
   square last_square;
-}move;
+};
+
+typedef struct moves* move;

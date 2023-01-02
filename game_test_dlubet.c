@@ -37,8 +37,8 @@ bool test_game_check_move()
       game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) == false) {
     test3 = true;
   }
-  /*if (game_check_move(g, 6, 0, S_EMPTY) == false && game_check_move(g, 6, 0, S_ONE) == false &&
-      game_check_move(g, 6, 0, S_ZERO) == false) {
+  /*if (game_check_move(g, 5, 0, S_EMPTY) == false && game_check_move(g, 6, 0, S_ONE) == false &&
+      game_check_move(g, 5, 0, S_ZERO) == false) {
     test4 = true;
   }*/
   if (game_check_move(g, 0, 6, S_EMPTY) == false && game_check_move(g, 0, 6, S_ONE) == false &&
@@ -64,7 +64,7 @@ bool test_game_has_error()
       }
     }
   }
-
+  game_delete(g);
   game g2 = game_new_empty();
   game_set_square(g2, 0, 0, S_ONE);
   game_set_square(g2, 0, 1, S_ONE);
@@ -94,6 +94,7 @@ bool test_game_has_error()
       ci = 0;
     }
   }
+  game_delete(g2);
   game g3 = game_new_empty();
   game_set_square(g, 0, 0, S_ONE);
   game_set_square(g2, 0, 1, S_ONE);
@@ -130,6 +131,7 @@ bool test_game_has_error()
       }
     }
   }
+  game_delete(g3);
   uint rows = 4;
   uint cols = 4;
   game g4 = game_new_empty_ext(rows, cols, false, true);
@@ -137,17 +139,17 @@ bool test_game_has_error()
   game_set_square(g4, 0, 2, S_ONE);
   game_set_square(g4, 0, 1, S_ZERO);
   game_set_square(g4, 0, 3, S_ZERO);
-  game_set_square(g4, 1, 0, S_ONE);
-  game_set_square(g4, 1, 2, S_ONE);
-  game_set_square(g4, 1, 1, S_ZERO);
-  game_set_square(g4, 1, 3, S_ZERO);
-  for(int i = 0; i < 2; i++){
-    for(int j = 0; j < cols; j++){
-      if (game_has_error(g4, i, j) == 0){
+  game_set_square(g4, 2, 0, S_ONE);
+  game_set_square(g4, 2, 2, S_ONE);
+  game_set_square(g4, 2, 1, S_ZERO);
+  game_set_square(g4, 2, 3, S_ZERO);
+  for(int j = 0; j < cols; j++){
+    int i = 2;
+    if (game_has_error(g4, i, j) == 0){
         return false;
       }
     }
-  }
+  game_delete(g4);
   game g5 = game_new_empty_ext(rows, cols, false, true);
   game_set_square(g5, 0, 0, S_ONE);
   game_set_square(g5, 2, 0, S_ONE);
@@ -164,6 +166,7 @@ bool test_game_has_error()
       }
     }
   }
+  game_delete(g5);
   game g6 = game_new_empty_ext(rows, cols, true, false);
   game_set_square(g6, 0, 0, S_ONE);
   game_set_square(g6, 0, 1, S_ONE);
@@ -171,12 +174,7 @@ bool test_game_has_error()
   if(game_has_error(g6, 0, 0) == 0 && game_has_error(g6, 0, 1) == 0 && game_has_error(g6, 0, cols-1) == 0){
     return false;
   }
-  game_delete(g);
-  game_delete(g2);
-  game_delete(g3);
-  game_delete(g4);
   game_delete(g5);
-  game_delete(g6);
   return true;
 }
 

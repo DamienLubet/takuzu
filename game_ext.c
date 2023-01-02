@@ -90,7 +90,7 @@ void game_undo(game g) {
     if(g == NULL){
         exit(EXIT_FAILURE);
     }
-    move* data = queue_pop_tail(g->q);
+    move data = queue_pop_tail(g->q);
     queue_push_tail(g->p , data);
 
     //data->current_square = data->last_square ;
@@ -101,7 +101,7 @@ void game_redo(game g) {
      if(g == NULL){
         exit(EXIT_FAILURE);
     }
-    move* data = queue_pop_tail(g->p);
+    move data = queue_pop_tail(g->p);
     queue_push_tail(g->q , data);
 
     int x = game_get_number(g, data->indice_row, data ->indice_col);

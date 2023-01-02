@@ -210,10 +210,12 @@ int game_has_error(cgame g, uint i, uint j)
   if (n == -1) {
     return 0;
   }
+   int cptju, cptiu;
   if (g->unique == true) {
-    int cptju = 0, cptiu = 0;
-    for (int x = 0; x < g->rows; x++) {
-      for (int j1 = 0; j1 < g->cols; j1++) {
+    for (int j1 = 0; j1 < g->cols; j1++) {
+      cptju = 0;
+      for (int x = 0; x < g->rows; x++) {
+      
         if (game_get_square(g, x, j) != S_EMPTY) {
           if (game_get_number(g, x, j) == game_get_number(g, x, j1) && j != j1) {
             cptju++;
@@ -221,16 +223,18 @@ int game_has_error(cgame g, uint i, uint j)
         }
       }
       if (cptju == g->cols) {
-        return 1;
-      }
+          return 1;
+        }
     }
-    for (int x = 0; x < g->cols; x++) {
-      for (int i1 = 0; i1 < g->rows; i1++) {
+    for (int i1 = 0; i1 < g->rows; i1++) {
+      cptiu = 0;
+      for (int x = 0; x < g->cols; x++) {
         if (game_get_square(g, i, x) != S_EMPTY) {
           if (game_get_number(g, i, x) == game_get_number(g, i1, x) && i != i1) {
             cptiu++;
           }
         }
+      
       }
       if (cptiu == g->rows) {
         return 1;
@@ -327,7 +331,7 @@ void game_play_move(game g, uint i, uint j, square s)
   if (game_check_move(g, i, j, s) == false) {
     exit(EXIT_FAILURE);
   }
-  move* data = malloc(sizeof(move));
+  move data = malloc(sizeof(struct moves));
   if (!data) {
     fprintf(stderr, "Not enough memory!");
     exit(EXIT_FAILURE);
