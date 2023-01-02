@@ -414,6 +414,7 @@ bool testv2_game_undo()
   if (game_get_square(g, 0, 0) != S_EMPTY) {
     return false;
   }
+  
   game_delete(g);
   return true;
 }
@@ -431,6 +432,11 @@ bool testv2_game_redo()
   }
   game_redo(g);
   if (game_get_square(g, 0, 0) != S_ZERO) {
+    return false;
+  }
+  game_play_move(g, 0, 0, S_ONE);
+  game_redo(g);
+  if (game_get_square(g, 0, 0) != S_ONE) {
     return false;
   }
   return true;

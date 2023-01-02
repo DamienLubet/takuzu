@@ -95,6 +95,9 @@ void game_undo(game g)
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
+    if(queue_is_empty(g->q) == true ){
+    return;
+  }
   move data = queue_pop_tail(g->q);
   queue_push_tail(g->p, data);
 
@@ -107,7 +110,11 @@ void game_redo(game g)
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
+  if(queue_is_empty(g->p) == true ){
+    return;
+  }
   move data = queue_pop_tail(g->p);
   queue_push_tail(g->q, data);
   g->array[data->indice_row][data->indice_col] = data->current_square;
+
 }
