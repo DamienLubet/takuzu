@@ -210,12 +210,11 @@ int game_has_error(cgame g, uint i, uint j)
   if (n == -1) {
     return 0;
   }
-   int cptju, cptiu;
+  int cptju, cptiu;
   if (g->unique == true) {
     for (int j1 = 0; j1 < g->cols; j1++) {
       cptju = 0;
       for (int x = 0; x < g->rows; x++) {
-      
         if (game_get_square(g, x, j) != S_EMPTY) {
           if (game_get_number(g, x, j) == game_get_number(g, x, j1) && j != j1) {
             cptju++;
@@ -223,8 +222,8 @@ int game_has_error(cgame g, uint i, uint j)
         }
       }
       if (cptju == g->cols) {
-          return 1;
-        }
+        return 1;
+      }
     }
     for (int i1 = 0; i1 < g->rows; i1++) {
       cptiu = 0;
@@ -234,7 +233,6 @@ int game_has_error(cgame g, uint i, uint j)
             cptiu++;
           }
         }
-      
       }
       if (cptiu == g->rows) {
         return 1;

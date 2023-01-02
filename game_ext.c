@@ -1,110 +1,116 @@
 #include "game_ext.h"
+
 #include <stdio.h>
 #include <stdlib.h>
+
 #include "game_struct.h"
 
-
-game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
-
-    if(nb_rows % 2 != 0 || nb_cols % 2 != 0){
-        fprintf(stderr,"you must enter un even number for rows and column!\n");
-        exit(EXIT_FAILURE);
+game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
+{
+  if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
+    fprintf(stderr, "you must enter un even number for rows and column!\n");
+    exit(EXIT_FAILURE);
+  }
+  if (squares == NULL) {
+    fprintf(stderr, "invalid squares pointer !\n");
+  }
+  struct game_s* g = malloc(sizeof(struct game_s));
+  if (g == NULL) {
+    fprintf(stderr, "Not enough memory!\n");
+    exit(EXIT_FAILURE);
+  }
+  g->array = malloc(nb_rows * sizeof(square*));
+  if (g->array == NULL) {
+    fprintf(stderr, "Not enough memory!\n");
+    exit(EXIT_FAILURE);
+  }
+  uint k = 0;
+  for (uint i = 0; i < nb_rows; i++) {
+    g->array[i] = calloc(nb_cols, sizeof(square));
+    for (uint j = 0; j < nb_cols; j++) {
+      g->array[i][j] = squares[k];
+      k++;
     }
-    if(squares == NULL){
-        fprintf(stderr,"invalid squares pointer !\n");
-    }
-    struct game_s* g = malloc (sizeof(struct game_s));
-    if (g == NULL){
-        fprintf(stderr,"Not enough memory!\n");
-        exit(EXIT_FAILURE);
-    }
-    g->array = malloc (nb_rows * sizeof(square*));
-    if (g->array == NULL){
-        fprintf(stderr,"Not enough memory!\n");
-        exit(EXIT_FAILURE);
-    }
-    uint k = 0 ;
-    for( uint i = 0 ; i < nb_rows ; i++){
-        g->array[i] = calloc (nb_cols,sizeof(square));
-        for (uint j = 0 ; j < nb_cols ; j++){
-            g-> array[i][j] = squares[k];
-            k++;
-        }
-    }
-    queue * q = queue_new();
-    queue * p = queue_new();
-    g->rows = nb_rows;
-    g->cols = nb_cols;
-    g-> wrapping = wrapping ;
-    g-> unique = unique ;
-    g->p = p;
-    g->q = q;
-    return g;
+  }
+  queue* q = queue_new();
+  queue* p = queue_new();
+  g->rows = nb_rows;
+  g->cols = nb_cols;
+  g->wrapping = wrapping;
+  g->unique = unique;
+  g->p = p;
+  g->q = q;
+  return g;
 }
 
-
-game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique) {
-    if(nb_rows % 2 != 0 || nb_cols % 2 != 0){
-        fprintf(stderr,"you must enter un even number for ligne and column!\n");
-        exit(EXIT_FAILURE);
-    }
-    square s [nb_cols * nb_rows];
-    for(uint i = 0 ; i< nb_rows *nb_cols ; i++){
-         s[i] = S_EMPTY;
-    }
-    game g = game_new_ext(nb_rows, nb_cols, s , wrapping, unique);
-    return g ;
+game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
+{
+  if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
+    fprintf(stderr, "you must enter un even number for ligne and column!\n");
+    exit(EXIT_FAILURE);
+  }
+  square s[nb_cols * nb_rows];
+  for (uint i = 0; i < nb_rows * nb_cols; i++) {
+    s[i] = S_EMPTY;
+  }
+  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
+  return g;
 }
 
-uint game_nb_rows(cgame g) {
-    if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    return g->rows ;
+uint game_nb_rows(cgame g)
+{
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  return g->rows;
 }
 
-uint game_nb_cols(cgame g){
-    if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    return g->cols;
+uint game_nb_cols(cgame g)
+{
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  return g->cols;
 }
 
-bool game_is_wrapping(cgame g){
-    if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    return g->wrapping;
+bool game_is_wrapping(cgame g)
+{
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  return g->wrapping;
 }
 
-bool game_is_unique(cgame g){
-    if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    return g->unique;
+bool game_is_unique(cgame g)
+{
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  return g->unique;
 }
 
+// annuler les derniers coups joués
+void game_undo(game g)
+{
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  move data = queue_pop_tail(g->q);
+  queue_push_tail(g->p, data);
 
-//annuler les derniers coups joués
-void game_undo(game g) {
-    if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    move data = queue_pop_tail(g->q);
-    queue_push_tail(g->p , data);
-
-    //data->current_square = data->last_square ;
-    g->array[data->indice_row][data ->indice_col] = data->last_square;
+  // data->current_square = data->last_square ;
+  g->array[data->indice_row][data->indice_col] = data->last_square;
 }
-//rejouer les derniers coups annulés
-void game_redo(game g) {
-     if(g == NULL){
-        exit(EXIT_FAILURE);
-    }
-    move data = queue_pop_tail(g->p);
-    queue_push_tail(g->q , data);
+// rejouer les derniers coups annulés
+void game_redo(game g)
+{
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  move data = queue_pop_tail(g->p);
+  queue_push_tail(g->q, data);
 
-    int x = game_get_number(g, data->indice_row, data ->indice_col);
-    printf("%d", x);
-    g->array[data->indice_row][data ->indice_col] = data->current_square;
+  int x = game_get_number(g, data->indice_row, data->indice_col);
+  printf("%d", x);
+  g->array[data->indice_row][data->indice_col] = data->current_square;
 }
