@@ -326,9 +326,6 @@ void game_play_move(game g, uint i, uint j, square s)
   if (game_check_move(g, i, j, s) == false) {
     exit(EXIT_FAILURE);
   }
-  if (game_check_move(g, i, j, s) == false) {
-    exit(EXIT_FAILURE);
-  }
   move data = malloc(sizeof(struct moves));
   if (!data) {
     fprintf(stderr, "Not enough memory!");
