@@ -26,7 +26,6 @@ int main(void)
         printf("- press 'q' to quit\n");
         printf("- press 'z' to cancel last move\n");
         printf("- press 'y' to replay last move cancel\n");
-
       }
       if (c == 'r') {
         printf("> action: restart\n");

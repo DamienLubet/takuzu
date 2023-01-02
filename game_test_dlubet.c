@@ -414,7 +414,7 @@ bool testv2_game_undo()
   if (game_get_square(g, 0, 0) != S_EMPTY) {
     return false;
   }
-  
+
   game_delete(g);
   return true;
 }

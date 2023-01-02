@@ -95,20 +95,19 @@ void game_undo(game g)
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
-   move data ;
+  move data;
 
-  if(queue_is_empty(g->q) == true ){
+  if (queue_is_empty(g->q) == true) {
     return;
-  }else if(queue_length(g->q) == 1){
+  } else if (queue_length(g->q) == 1) {
     data = queue_pop_head(g->q);
-  }else{
+  } else {
     data = queue_pop_tail(g->q);
   }
- 
 
-  if(queue_is_empty(g->p)){
-    queue_push_head(g->p , data);
-  }else{
+  if (queue_is_empty(g->p)) {
+    queue_push_head(g->p, data);
+  } else {
     queue_push_tail(g->p, data);
   }
   // data->current_square = data->last_square ;
@@ -121,14 +120,13 @@ void game_redo(game g)
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
-  move data ;
-  if(queue_is_empty(g->p) == true ){
+  move data;
+  if (queue_is_empty(g->p) == true) {
     return;
-  }else if(queue_length(g->p) == 1){
+  } else if (queue_length(g->p) == 1) {
     data = queue_pop_head(g->p);
-  }else{
+  } else {
     data = queue_pop_tail(g->p);
   }
   g->array[data->indice_row][data->indice_col] = data->current_square;
-
 }
