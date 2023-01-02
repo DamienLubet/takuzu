@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
@@ -189,77 +190,80 @@ bool test_get_square(void)
 }
 
 /***************** TEST GAME_NEW_EXT  **************************/
-bool test_game_new_ext (void){
-
-  uint nb_cols = 8 ;
-  uint nb_rows = 6 ;
-  square s[nb_cols * nb_rows] ;
-  for (int i = 0 ; i< nb_cols * nb_rows ; i++){
-    if ( i % 2 == 0 ){
+bool test_game_new_ext(void)
+{
+  uint nb_cols = 8;
+  uint nb_rows = 6;
+  square s[nb_cols * nb_rows];
+  for (int i = 0; i < nb_cols * nb_rows; i++) {
+    if (i % 2 == 0) {
       s[i] = S_IMMUTABLE_ONE;
-    }else{
-      s[i] =  S_IMMUTABLE_ZERO;
+    } else {
+      s[i] = S_IMMUTABLE_ZERO;
     }
   }
-  bool wrapping = false ;
-  bool unique = false ;
-  game g = game_new_ext(nb_rows, nb_cols, s , wrapping , unique);
-  if (g == NULL){
+  bool wrapping = false;
+  bool unique = false;
+  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
+  if (g == NULL) {
     fprintf(stderr, "invalid pointer !\n");
     return false;
   }
-  for (uint i = 0; i < nb_rows ; i++){
-    for ( uint j = 0 ; j < nb_cols ; j++){
-      if(game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO || game_get_square(g, i, j) == S_EMPTY){
+  for (uint i = 0; i < nb_rows; i++) {
+    for (uint j = 0; j < nb_cols; j++) {
+      if (game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO ||
+          game_get_square(g, i, j) == S_EMPTY) {
         return false;
       }
     }
   }
-  if(game_is_wrapping(g) == true){
+  if (game_is_wrapping(g) == true) {
     return false;
   }
-  if(game_is_unique(g) == true){
+  if (game_is_unique(g) == true) {
     return false;
   }
   game_delete(g);
   return true;
 }
 /***************** TEST GAME_NEW_EMPTY_EXT ***********************/
-bool test_game_new_empty_ext(void){
-  uint nb_cols = 8 ;
-  uint nb_rows = 6 ;
-  bool wrapping = false ;
-  bool unique = false ;
+bool test_game_new_empty_ext(void)
+{
+  uint nb_cols = 8;
+  uint nb_rows = 6;
+  bool wrapping = false;
+  bool unique = false;
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
-  if (g == NULL){
+  if (g == NULL) {
     fprintf(stderr, "invalid pointer !\n");
     return false;
   }
-  for (uint i = 0; i < nb_rows ; i++){
-    for ( uint j = 0 ; j < nb_cols ; j++){
-      if(game_get_square(g, i, j) != S_EMPTY ){
+  for (uint i = 0; i < nb_rows; i++) {
+    for (uint j = 0; j < nb_cols; j++) {
+      if (game_get_square(g, i, j) != S_EMPTY) {
         return false;
       }
     }
   }
-  if (game_is_wrapping(g) != false){
+  if (game_is_wrapping(g) != false) {
     return false;
   }
-  if (game_is_unique(g) != false){
+  if (game_is_unique(g) != false) {
     return false;
   }
   game_delete(g);
   return true;
 }
 /******************** TEST GAME_NB_ROWS ***************************/
-bool test_game_nb_rows(void){
-  uint nb_cols = 8 ;
-  uint nb_rows = 6 ;
-  bool wrapping = false ;
-  bool unique = false ;
+bool test_game_nb_rows(void)
+{
+  uint nb_cols = 8;
+  uint nb_rows = 6;
+  bool wrapping = false;
+  bool unique = false;
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
   uint k = game_nb_rows(g);
-  if( k != 6){
+  if (k != 6) {
     return false;
   }
   game_delete(g);
@@ -306,11 +310,11 @@ int main(int argc, char* argv[])
   } else if (strcmp("get_square", argv[1]) == 0) {
     ok = test_get_square();
 
-  }else if (strcmp("game_new_empty_ext", argv[1]) == 0) {
+  } else if (strcmp("game_new_empty_ext", argv[1]) == 0) {
     ok = test_game_new_empty_ext();
 
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
-    ok = test_game_new_ext ();
+    ok = test_game_new_ext();
 
   } else if (strcmp("game_nb_rows", argv[1]) == 0) {
     ok = test_game_nb_rows();
