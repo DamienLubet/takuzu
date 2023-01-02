@@ -109,8 +109,5 @@ void game_redo(game g)
   }
   move data = queue_pop_tail(g->p);
   queue_push_tail(g->q, data);
-
-  int x = game_get_number(g, data->indice_row, data->indice_col);
-  printf("%d", x);
   g->array[data->indice_row][data->indice_col] = data->current_square;
 }
