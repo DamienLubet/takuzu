@@ -21,6 +21,7 @@ bool test_game_play_move(void)
       if (game_check_move(g, i, j, S_ZERO) == true) {
         game_play_move(g, i, j, S_ZERO);
         if (game_get_square(g, i, j) != S_ZERO) {
+          game_delete(g);
           return false;
         }
       }
@@ -189,6 +190,10 @@ bool test_game_default_solution(void)
     game_delete(solve);
     return false;
   }
+  if(game_is_wrapping(solve) == true || game_is_unique(solve) == true){
+    game_delete(solve);
+    return false;
+  }
   square s;
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
@@ -353,12 +358,15 @@ bool test_game_nb_cols()
   uint nb_cols = 6;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   if (g == NULL) {
+    game_delete(g);
     return false;
   }
   uint x = game_nb_cols(g);
   if (x != nb_cols) {
+    game_delete(g);
     return false;
   }
+  game_delete(g);
   return true;
 }
 
@@ -368,12 +376,15 @@ bool test_game_is_wrapping()
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   if (g == NULL) {
+    game_delete(g);
     return false;
   }
   bool x = game_is_wrapping(g);
   if (x == false) {
+    game_delete(g);
     return false;
   } else {
+    game_delete(g);
     return true;
   }
 }
