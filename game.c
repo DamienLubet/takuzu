@@ -252,6 +252,12 @@ int game_has_error(cgame g, uint i, uint j)
     if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, LEFT, 2)) {
       return 1;
     }
+    if (n == game_get_next_number(g, i, j, DOWN, 1) && n == game_get_next_number(g, i, j, UP, 1)) {
+      return 1;
+    }
+    if (n == game_get_next_number(g, i, j, LEFT, 1) && n == game_get_next_number(g, i, j, RIGHT, 1)) {
+      return 1;
+    }
   }
   int cptj = 0, cpti = 0;
   for (int x = 0; x < g->rows; x++) {
