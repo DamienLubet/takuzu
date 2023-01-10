@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "game.h": "c",
+        "game_aux.h": "c",
+        "stdio.h": "c"
+    }
+}
