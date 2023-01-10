@@ -66,6 +66,11 @@ bool test_game_copy(void)
   if (g == NULL) return false;
   bool k = game_equal(c, g);
   if (!k) return false;
+  if((game_is_unique(c) != game_is_unique(g)) || (game_is_wrapping(c) != game_is_wrapping(g))){
+    game_delete(g);
+    game_delete(c);
+    return false;
+  }
   game_delete(g);
   game_delete(c);
   return true;
