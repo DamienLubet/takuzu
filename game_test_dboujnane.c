@@ -452,62 +452,49 @@ int main(int argc, char* argv[])
     fprintf(stderr, "Invalid parameters\n");
     return EXIT_FAILURE;
   }
-  for (int i = 1; i < argc; i++) {
-    if (strcmp(argv[i], "test_game_play_move") == 0) {
-      if (test_game_play_move() == false) {
-        return EXIT_FAILURE;
-      }
+  bool ok = false;
+  if (strcmp(argv[1],"test_game_play_move") == 0) {
+      ok = test_game_play_move();
     }
-    if (strcmp(argv[i], "test_game_defaulf") == 0) {
-      if (test_game_default() == false) {
-        return EXIT_FAILURE;
-      }
+  else if (strcmp(argv[1], "test_game_default") == 0) {
+      ok = test_game_default();
     }
-    if (strcmp(argv[i], "test_game_default_solution") == 0) {
-      if (test_game_default_solution() == false) {
-        return EXIT_FAILURE;
-      }
+  else if (strcmp(argv[1], "test_game_default_solution") == 0) {
+      ok = test_game_default_solution();
     }
-    if (strcmp(argv[i], "test_game_is_over") == 0) {
-      if (test_game_is_over() == false) {
-        return EXIT_FAILURE;
-      }
+  else if (strcmp(argv[1], "test_game_is_over") == 0) {
+      ok = test_game_is_over();
     }
-    if (strcmp(argv[i], "test_game_print") == 0) {
-      if (test_game_print() == false) {
-        return EXIT_FAILURE;
-      }
+  else if(strcmp(argv[1], "test_game_print") == 0) {
+      ok = test_game_print();
     }
-    if (strcmp(argv[i], "test_game_restart") == 0) {
-      if (test_game_restart() == false) {
-        return EXIT_FAILURE;
-      }
+  else if(strcmp(argv[1], "test_game_restart") == 0) {
+     ok = test_game_restart();
     }
-    if (strcmp(argv[i], "test_game_nb_cols") == 0) {
-      if (test_game_nb_cols() == false) {
-        return EXIT_FAILURE;
-      }
+  else if(strcmp(argv[1], "test_game_nb_cols") == 0) {
+      ok = test_game_nb_cols();
     }
-    if (strcmp(argv[i], "test_game_is_wrapping") == 0) {
-      if (test_game_is_wrapping() == false) {
-        return EXIT_FAILURE;
-      }
+  else if(strcmp(argv[1], "test_game_is_wrapping") == 0) {
+      ok = test_game_is_wrapping();
     }
-    if (strcmp(argv[i], "test_game_is_unique") == 0) {
-      if (test_game_is_unique() == false) {
-        return EXIT_FAILURE;
-      }
+  else if(strcmp(argv[1], "test_game_is_unique") == 0) {
+      ok = test_game_is_unique();
     }
-    if (strcmp(argv[i], "testv2_is_over_unique") == 0) {
-      if (testv2_is_over_unique() == false) {
-        return EXIT_FAILURE;
-      }
+  else if(strcmp(argv[1], "testv2_is_over_unique") == 0) {
+      ok = testv2_is_over_unique();
     }
-    if (strcmp(argv[i], "testv2_is_over_wrapping") == 0) {
-      if (testv2_is_over_wrapping() == false) {
-        return EXIT_FAILURE;
-      }
-    }
+  else if(strcmp(argv[1], "testv2_is_over_wrapping") == 0) {
+      ok = testv2_is_over_wrapping();
+    
+  } else {
+    fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
+    exit(EXIT_FAILURE);
   }
-  return EXIT_SUCCESS;
+  if (ok) {
+    fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
+    return EXIT_SUCCESS;
+  } else {
+    fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
+    return EXIT_FAILURE;
+  }
 }
