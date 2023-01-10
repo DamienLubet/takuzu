@@ -26,8 +26,7 @@ typedef struct element_s element_t;
 
 /* *********************************************************** */
 
-queue* queue_new()
-{
+queue* queue_new() {
   queue* q = malloc(sizeof(queue));
   assert(q);
   q->length = 0;
@@ -37,8 +36,7 @@ queue* queue_new()
 
 /* *********************************************************** */
 
-void queue_push_head(queue* q, void* data)
-{
+void queue_push_head(queue* q, void* data) {
   assert(q);
   element_t* e = malloc(sizeof(element_t));
   assert(e);
@@ -53,8 +51,7 @@ void queue_push_head(queue* q, void* data)
 
 /* *********************************************************** */
 
-void queue_push_tail(queue* q, void* data)
-{
+void queue_push_tail(queue* q, void* data) {
   assert(q);
   element_t* e = malloc(sizeof(element_t));
   assert(e);
@@ -69,8 +66,7 @@ void queue_push_tail(queue* q, void* data)
 
 /* *********************************************************** */
 
-void* queue_pop_head(queue* q)
-{
+void* queue_pop_head(queue* q) {
   assert(q);
   assert(q->length > 0);
   if (!q->head) return NULL;
@@ -86,8 +82,7 @@ void* queue_pop_head(queue* q)
 
 /* *********************************************************** */
 
-void* queue_pop_tail(queue* q)
-{
+void* queue_pop_tail(queue* q) {
   assert(q);
   assert(q->length > 0);
   if (!q->tail) return NULL;
@@ -103,24 +98,21 @@ void* queue_pop_tail(queue* q)
 
 /* *********************************************************** */
 
-int queue_length(const queue* q)
-{
+int queue_length(const queue* q) {
   assert(q);
   return q->length;
 }
 
 /* *********************************************************** */
 
-bool queue_is_empty(const queue* q)
-{
+bool queue_is_empty(const queue* q) {
   assert(q);
   return (q->length == 0);
 }
 
 /* *********************************************************** */
 
-void* queue_peek_head(queue* q)
-{
+void* queue_peek_head(queue* q) {
   assert(q);
   assert(q->head);
   return q->head->data;
@@ -128,8 +120,7 @@ void* queue_peek_head(queue* q)
 
 /* *********************************************************** */
 
-void* queue_peek_tail(queue* q)
-{
+void* queue_peek_tail(queue* q) {
   assert(q);
   assert(q->tail);
   return q->tail->data;
@@ -137,8 +128,7 @@ void* queue_peek_tail(queue* q)
 
 /* *********************************************************** */
 
-void queue_clear(queue* q)
-{
+void queue_clear(queue* q) {
   assert(q);
   element_t* e = q->head;
   while (e) {
@@ -152,8 +142,7 @@ void queue_clear(queue* q)
 
 /* *********************************************************** */
 
-void queue_clear_full(queue* q, void (*destroy)(void*))
-{
+void queue_clear_full(queue* q, void (*destroy)(void*)) {
   assert(q);
   element_t* e = q->head;
   while (e) {
@@ -168,16 +157,14 @@ void queue_clear_full(queue* q, void (*destroy)(void*))
 
 /* *********************************************************** */
 
-void queue_free(queue* q)
-{
+void queue_free(queue* q) {
   queue_clear(q);
   free(q);
 }
 
 /* *********************************************************** */
 
-void queue_free_full(queue* q, void (*destroy)(void*))
-{
+void queue_free_full(queue* q, void (*destroy)(void*)) {
   queue_clear_full(q, destroy);
   free(q);
 }

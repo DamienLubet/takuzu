@@ -8,8 +8,7 @@
 #include "game_aux.h"
 #include "game_ext.h"
 
-game mygame()
-{
+game mygame() {
   game g = game_default();
   game_set_square(g, 0, 0, S_ZERO);
   return g;
@@ -17,31 +16,33 @@ game mygame()
 
 /**************** PLAY_CHECK_MOVE ***************************/
 
-bool test_game_check_move()
-{
+bool test_game_check_move() {
   game g = mygame();
   bool test;
   bool test2;
   bool test3;
   // bool test4;
   bool test5;
-  if (game_check_move(g, 0, 0, S_EMPTY) != false && game_check_move(g, 0, 0, S_ONE) != false &&
+  if (game_check_move(g, 0, 0, S_EMPTY) != false &&
+      game_check_move(g, 0, 0, S_ONE) != false &&
       game_check_move(g, 0, 0, S_ZERO) != false) {
     test = true;
   }
-  if (game_check_move(g, 0, 1, S_EMPTY) == false && game_check_move(g, 0, 1, S_ONE) == false &&
+  if (game_check_move(g, 0, 1, S_EMPTY) == false &&
+      game_check_move(g, 0, 1, S_ONE) == false &&
       game_check_move(g, 0, 1, S_ZERO) == false) {
     test2 = true;
   }
-  if (game_check_move(g, 0, 0, S_EMPTY) != false && game_check_move(g, 0, 0, S_IMMUTABLE_ONE) == false &&
+  if (game_check_move(g, 0, 0, S_EMPTY) != false &&
+      game_check_move(g, 0, 0, S_IMMUTABLE_ONE) == false &&
       game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) == false) {
     test3 = true;
   }
-  /*if (game_check_move(g, 5, 0, S_EMPTY) == false && game_check_move(g, 6, 0, S_ONE) == false &&
-      game_check_move(g, 5, 0, S_ZERO) == false) {
-    test4 = true;
+  /*if (game_check_move(g, 5, 0, S_EMPTY) == false && game_check_move(g, 6, 0,
+  S_ONE) == false && game_check_move(g, 5, 0, S_ZERO) == false) { test4 = true;
   }*/
-  if (game_check_move(g, 0, 6, S_EMPTY) == false && game_check_move(g, 0, 6, S_ONE) == false &&
+  if (game_check_move(g, 0, 6, S_EMPTY) == false &&
+      game_check_move(g, 0, 6, S_ONE) == false &&
       game_check_move(g, 0, 6, S_ZERO) == false) {
     test5 = true;
   }
@@ -54,8 +55,7 @@ bool test_game_check_move()
 
 /**************** HAS_ERROR ***************************/
 
-bool test_game_has_error()
-{
+bool test_game_has_error() {
   game g = mygame();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -101,30 +101,38 @@ bool test_game_has_error()
   game_set_square(g2, 0, 2, S_ONE);
   for (int i = 0; i < DEFAULT_SIZE - 2; i++) {
     for (int j = 0; j < DEFAULT_SIZE - 2; j++) {
-      if (game_get_number(g3, i, j) == 0 && game_get_next_number(g3, i, j, RIGHT, 1) == 0 &&
+      if (game_get_number(g3, i, j) == 0 &&
+          game_get_next_number(g3, i, j, RIGHT, 1) == 0 &&
           game_get_next_number(g3, i, j, RIGHT, 2) == 0) {
-        if (game_has_error(g, i, j) == false && game_has_error(g, i, j + 1) == false &&
+        if (game_has_error(g, i, j) == false &&
+            game_has_error(g, i, j + 1) == false &&
             game_has_error(g, i, j + 2) == false) {
           return false;
         }
       }
-      if (game_get_number(g3, i, j) == 0 && game_get_next_number(g3, i, j, DOWN, 1) == 0 &&
+      if (game_get_number(g3, i, j) == 0 &&
+          game_get_next_number(g3, i, j, DOWN, 1) == 0 &&
           game_get_next_number(g3, i, j, DOWN, 2) == 0) {
-        if (game_has_error(g, i, j) == false && game_has_error(g, i + 1, j) == false &&
+        if (game_has_error(g, i, j) == false &&
+            game_has_error(g, i + 1, j) == false &&
             game_has_error(g, i + 2, j) == false) {
           return false;
         }
       }
-      if (game_get_number(g3, i, j) == 1 && game_get_next_number(g3, i, j, RIGHT, 1) == 1 &&
+      if (game_get_number(g3, i, j) == 1 &&
+          game_get_next_number(g3, i, j, RIGHT, 1) == 1 &&
           game_get_next_number(g3, i, j, RIGHT, 2) == 1) {
-        if (game_has_error(g, i, j) == false && game_has_error(g, i, j + 1) == false &&
+        if (game_has_error(g, i, j) == false &&
+            game_has_error(g, i, j + 1) == false &&
             game_has_error(g, i, j + 2) == false) {
           return false;
         }
       }
-      if (game_get_number(g3, i, j) == 1 && game_get_next_number(g3, i, j, DOWN, 1) == 1 &&
+      if (game_get_number(g3, i, j) == 1 &&
+          game_get_next_number(g3, i, j, DOWN, 1) == 1 &&
           game_get_next_number(g3, i, j, DOWN, 2) == 1) {
-        if (game_has_error(g, i, j) == false && game_has_error(g, i + 1, j) == false &&
+        if (game_has_error(g, i, j) == false &&
+            game_has_error(g, i + 1, j) == false &&
             game_has_error(g, i + 2, j) == false) {
           return false;
         }
@@ -171,7 +179,8 @@ bool test_game_has_error()
   game_set_square(g6, 0, 0, S_ONE);
   game_set_square(g6, 0, 1, S_ONE);
   game_set_square(g6, 0, cols - 1, S_ONE);
-  if (game_has_error(g6, 0, 0) == 0 && game_has_error(g6, 0, 1) == 0 && game_has_error(g6, 0, cols - 1) == 0) {
+  if (game_has_error(g6, 0, 0) == 0 && game_has_error(g6, 0, 1) == 0 &&
+      game_has_error(g6, 0, cols - 1) == 0) {
     return false;
   }
   game_delete(g5);
@@ -180,15 +189,15 @@ bool test_game_has_error()
 
 /**************** IS_IMMUTABLE ***************************/
 
-bool test_game_is_immutable()
-{
+bool test_game_is_immutable() {
   game g = game_default();
   bool test;
   bool test2;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if ((i == 0 && j == 1) || (i == 0 && j == 2) || (i == 2 && j == 1) || (i == 2 && j == 4) || (i == 3 && j == 1) ||
-          (i == 3 && j == 2) || (i == 4 && j == 2) || (i == 4 && j == 5) || (i == 5 && j == 5)) {
+      if ((i == 0 && j == 1) || (i == 0 && j == 2) || (i == 2 && j == 1) ||
+          (i == 2 && j == 4) || (i == 3 && j == 1) || (i == 3 && j == 2) ||
+          (i == 4 && j == 2) || (i == 4 && j == 5) || (i == 5 && j == 5)) {
         if (game_is_immutable(g, i, j) == true) {
           test = true;
         }
@@ -209,8 +218,7 @@ bool test_game_is_immutable()
 
 /**************** IS_EMPTY ***************************/
 
-bool test_game_is_empty()
-{
+bool test_game_is_empty() {
   game g = game_default();
   bool test1 = game_is_empty(g, 0, 0);
   bool test2 = !game_is_empty(g, 0, 1);
@@ -227,8 +235,7 @@ bool test_game_is_empty()
 
 /**************** GET_NEXT_NUMBER ***************************/
 
-bool test_game_get_next_number()
-{
+bool test_game_get_next_number() {
   game g = game_new_empty();
   if (!g) {
     fprintf(stderr, "invalid pointer in the get square !\n");
@@ -258,13 +265,15 @@ bool test_game_get_next_number()
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);
-  if (game_get_next_number(g, k + 1, f, UP, 1) != 1 || game_get_next_number(g, k, f + 1, LEFT, 1) != 1) {
+  if (game_get_next_number(g, k + 1, f, UP, 1) != 1 ||
+      game_get_next_number(g, k, f + 1, LEFT, 1) != 1) {
     return false;
   }
   uint i = DEFAULT_SIZE - 1;
   uint j = DEFAULT_SIZE - 1;
   game_set_square(g, i, j, S_IMMUTABLE_ONE);
-  if (game_get_next_number(g, i - 1, j, DOWN, 1) != 1 || game_get_next_number(g, i, j - 1, RIGHT, 1) != 1) {
+  if (game_get_next_number(g, i - 1, j, DOWN, 1) != 1 ||
+      game_get_next_number(g, i, j - 1, RIGHT, 1) != 1) {
     return false;
   }
   uint h = DEFAULT_SIZE - 1;
@@ -293,8 +302,7 @@ bool test_game_get_next_number()
 
 /**************** GET_NUMBER ***************************/
 
-bool test_game_get_number()
-{
+bool test_game_get_number() {
   game g = game_new_empty();
   if (!g) {
     fprintf(stderr, "invalid pointer in the get square !\n");
@@ -335,8 +343,7 @@ bool test_game_get_number()
 
 /**************** GET_NEXT_SQUARE ***************************/
 
-bool test_game_get_next_square()
-{
+bool test_game_get_next_square() {
   game g = game_new_empty();
   if (!g) {
     fprintf(stderr, "invalid pointer in the get square !\n");
@@ -366,7 +373,8 @@ bool test_game_get_next_square()
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);
-  if (game_get_next_square(g, k + 1, f, UP, 1) != S_ONE || game_get_next_square(g, k, f + 1, LEFT, 1) != S_ONE) {
+  if (game_get_next_square(g, k + 1, f, UP, 1) != S_ONE ||
+      game_get_next_square(g, k, f + 1, LEFT, 1) != S_ONE) {
     return false;
   }
   uint i = DEFAULT_SIZE - 1;
@@ -401,8 +409,7 @@ bool test_game_get_next_square()
 }
 
 /**************** UNDO ***************************/
-bool testv2_game_undo()
-{
+bool testv2_game_undo() {
   game g = game_default();
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
@@ -420,8 +427,7 @@ bool testv2_game_undo()
   return true;
 }
 
-bool testv2_game_redo()
-{
+bool testv2_game_redo() {
   game g = game_default();
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
@@ -448,16 +454,14 @@ bool testv2_game_redo()
 }
 /**************** USAGE ***************************/
 
-void usage(int argc, char* argv[])
-{
+void usage(int argc, char* argv[]) {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
 /************************************************/
 
-bool test_dummy(char* c)
-{
+bool test_dummy(char* c) {
   if (c[0] == 'd') {
     if (c[1] == 'u') {
       if (c[2] == 'm') {
@@ -474,8 +478,7 @@ bool test_dummy(char* c)
 
 /******************main**************************/
 
-int main(int argc, char* argv[])
-{
+int main(int argc, char* argv[]) {
   if (argc == 1) {
     usage(argc, argv);
   }

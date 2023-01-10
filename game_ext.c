@@ -5,8 +5,8 @@
 
 #include "game_struct.h"
 
-game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
-{
+game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
+                  bool unique) {
   if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
     fprintf(stderr, "you must enter un even number for rows and column!\n");
     exit(EXIT_FAILURE);
@@ -43,8 +43,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   return g;
 }
 
-game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
-{
+game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
+                        bool unique) {
   if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
     fprintf(stderr, "you must enter un even number for ligne and column!\n");
     exit(EXIT_FAILURE);
@@ -57,32 +57,28 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
   return g;
 }
 
-uint game_nb_rows(cgame g)
-{
+uint game_nb_rows(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->rows;
 }
 
-uint game_nb_cols(cgame g)
-{
+uint game_nb_cols(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->cols;
 }
 
-bool game_is_wrapping(cgame g)
-{
+bool game_is_wrapping(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->wrapping;
 }
 
-bool game_is_unique(cgame g)
-{
+bool game_is_unique(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
@@ -90,8 +86,7 @@ bool game_is_unique(cgame g)
 }
 
 // annuler les derniers coups joués
-void game_undo(game g)
-{
+void game_undo(game g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
@@ -115,8 +110,7 @@ void game_undo(game g)
 }
 
 // rejouer les derniers coups annulés
-void game_redo(game g)
-{
+void game_redo(game g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }

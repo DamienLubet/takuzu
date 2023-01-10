@@ -5,8 +5,7 @@
 #include "game.h"
 #include "game_struct.h"
 
-void game_print(cgame g)
-{
+void game_print(cgame g) {
   assert(g != NULL);
   printf("   012345\n");
   printf("   ------\n");
@@ -36,21 +35,22 @@ void game_print(cgame g)
   printf("   ------\n");
 }
 
-game game_default(void)
-{
+game game_default(void) {
   square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
-      S_EMPTY, S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY,          S_EMPTY,
-      S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_EMPTY,
-      S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO, S_EMPTY,
-      S_EMPTY, S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_EMPTY,
-      S_EMPTY, S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO,
-      S_EMPTY, S_EMPTY,          S_EMPTY,          S_EMPTY, S_EMPTY,          S_IMMUTABLE_ZERO};
+      S_EMPTY,          S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
+      S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO,
+      S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY,
+      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO};
   game g = game_new(s);
   return g;
 }
 
-game game_default_solution(void)
-{
+game game_default_solution(void) {
   square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ZERO,
                                            S_IMMUTABLE_ONE,
                                            S_IMMUTABLE_ZERO,

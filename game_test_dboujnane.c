@@ -10,8 +10,7 @@
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
-bool test_game_play_move(void)
-{
+bool test_game_play_move(void) {
   game g = game_default();
   if (g == NULL) {
     return false;
@@ -30,8 +29,7 @@ bool test_game_play_move(void)
   return true;
 }
 
-bool test_game_is_over(void)
-{
+bool test_game_is_over(void) {
   game g = game_default();
   if (g == NULL) {
     return false;
@@ -100,8 +98,7 @@ bool test_game_is_over(void)
   return true;
 }
 
-bool test_game_restart(void)
-{
+bool test_game_restart(void) {
   game g = game_default();
   if (g == NULL) {
     return false;
@@ -126,8 +123,7 @@ bool test_game_restart(void)
   return true;
 }
 
-bool test_game_print(void)
-{
+bool test_game_print(void) {
   game g = game_default();
   if (g == NULL) {
     game_delete(g);
@@ -137,8 +133,7 @@ bool test_game_print(void)
   return true;
 }
 
-bool test_game_default(void)
-{
+bool test_game_default(void) {
   game g = game_default();
   if (g == NULL) {
     game_delete(g);
@@ -146,7 +141,8 @@ bool test_game_default(void)
   }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_get_square(g, i, j) == S_ONE || game_get_square(g, i, j) == S_ZERO) {
+      if (game_get_square(g, i, j) == S_ONE ||
+          game_get_square(g, i, j) == S_ZERO) {
         return false;
       }
     }
@@ -182,8 +178,7 @@ bool test_game_default(void)
   return true;
 }
 
-bool test_game_default_solution(void)
-{
+bool test_game_default_solution(void) {
   game solve = game_default_solution();
   if (solve == NULL) {
     game_delete(solve);
@@ -347,8 +342,7 @@ bool test_game_default_solution(void)
   return true;
 }
 
-bool test_game_nb_cols()
-{
+bool test_game_nb_cols() {
   uint nb_rows = 6;
   uint nb_cols = 6;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
@@ -362,8 +356,7 @@ bool test_game_nb_cols()
   return true;
 }
 
-bool test_game_is_wrapping()
-{
+bool test_game_is_wrapping() {
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
@@ -378,8 +371,7 @@ bool test_game_is_wrapping()
   }
 }
 
-bool test_game_is_unique()
-{
+bool test_game_is_unique() {
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
@@ -394,14 +386,41 @@ bool test_game_is_unique()
   }
 }
 
-bool testv2_is_over_unique(void)
-{
+bool testv2_is_over_unique(void) {
   uint nb_rows = 4;
   uint nb_cols = 8;
-  square s[32] = {S_IMMUTABLE_ZERO, S_ZERO, S_ONE,  S_ONE,  S_ZERO, S_ONE, S_ONE,  S_ZERO, S_ZERO,
-                  S_ZERO,           S_ONE,  S_ONE,  S_ZERO, S_ONE,  S_ONE, S_ZERO, S_ONE,  S_ONE,
-                  S_ZERO,           S_ZERO, S_ONE,  S_ZERO, S_ZERO, S_ONE, S_ONE,  S_ONE,  S_ZERO,
-                  S_ZERO,           S_ONE,  S_ZERO, S_ZERO, S_ONE};
+  square s[32] = {S_IMMUTABLE_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE};
   bool unique = true;
   game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
   /*uint k=0;
@@ -420,14 +439,41 @@ bool testv2_is_over_unique(void)
   return true;
 }
 
-bool testv2_is_over_wrapping(void)
-{
+bool testv2_is_over_wrapping(void) {
   uint nb_rows = 4;
   uint nb_cols = 8;
-  square s[32] = {S_IMMUTABLE_ZERO, S_ZERO, S_ONE,  S_ONE,  S_ZERO, S_ONE, S_ONE,  S_ZERO, S_ZERO,
-                  S_ZERO,           S_ONE,  S_ONE,  S_ZERO, S_ONE,  S_ONE, S_ZERO, S_ONE,  S_ONE,
-                  S_ZERO,           S_ZERO, S_ONE,  S_ZERO, S_ZERO, S_ONE, S_ONE,  S_ONE,  S_ZERO,
-                  S_ZERO,           S_ONE,  S_ZERO, S_ZERO, S_ONE};
+  square s[32] = {S_IMMUTABLE_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ONE,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE,
+                  S_ZERO,
+                  S_ZERO,
+                  S_ONE};
   bool wrapping = true;
   game g = game_new_ext(nb_rows, nb_cols, s, wrapping, false);
   /*uint k=0;
@@ -446,46 +492,35 @@ bool testv2_is_over_wrapping(void)
   return true;
 }
 
-int main(int argc, char* argv[])
-{
+int main(int argc, char* argv[]) {
   if (argc < 2) {
     fprintf(stderr, "Invalid parameters\n");
     return EXIT_FAILURE;
   }
   bool ok = false;
-  if (strcmp(argv[1],"test_game_play_move") == 0) {
-      ok = test_game_play_move();
-    }
-  else if (strcmp(argv[1], "test_game_default") == 0) {
-      ok = test_game_default();
-    }
-  else if (strcmp(argv[1], "test_game_default_solution") == 0) {
-      ok = test_game_default_solution();
-    }
-  else if (strcmp(argv[1], "test_game_is_over") == 0) {
-      ok = test_game_is_over();
-    }
-  else if(strcmp(argv[1], "test_game_print") == 0) {
-      ok = test_game_print();
-    }
-  else if(strcmp(argv[1], "test_game_restart") == 0) {
-     ok = test_game_restart();
-    }
-  else if(strcmp(argv[1], "test_game_nb_cols") == 0) {
-      ok = test_game_nb_cols();
-    }
-  else if(strcmp(argv[1], "test_game_is_wrapping") == 0) {
-      ok = test_game_is_wrapping();
-    }
-  else if(strcmp(argv[1], "test_game_is_unique") == 0) {
-      ok = test_game_is_unique();
-    }
-  else if(strcmp(argv[1], "testv2_is_over_unique") == 0) {
-      ok = testv2_is_over_unique();
-    }
-  else if(strcmp(argv[1], "testv2_is_over_wrapping") == 0) {
-      ok = testv2_is_over_wrapping();
-    
+  if (strcmp(argv[1], "test_game_play_move") == 0) {
+    ok = test_game_play_move();
+  } else if (strcmp(argv[1], "test_game_default") == 0) {
+    ok = test_game_default();
+  } else if (strcmp(argv[1], "test_game_default_solution") == 0) {
+    ok = test_game_default_solution();
+  } else if (strcmp(argv[1], "test_game_is_over") == 0) {
+    ok = test_game_is_over();
+  } else if (strcmp(argv[1], "test_game_print") == 0) {
+    ok = test_game_print();
+  } else if (strcmp(argv[1], "test_game_restart") == 0) {
+    ok = test_game_restart();
+  } else if (strcmp(argv[1], "test_game_nb_cols") == 0) {
+    ok = test_game_nb_cols();
+  } else if (strcmp(argv[1], "test_game_is_wrapping") == 0) {
+    ok = test_game_is_wrapping();
+  } else if (strcmp(argv[1], "test_game_is_unique") == 0) {
+    ok = test_game_is_unique();
+  } else if (strcmp(argv[1], "testv2_is_over_unique") == 0) {
+    ok = testv2_is_over_unique();
+  } else if (strcmp(argv[1], "testv2_is_over_wrapping") == 0) {
+    ok = testv2_is_over_wrapping();
+
   } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
