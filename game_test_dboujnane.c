@@ -125,17 +125,23 @@ bool test_game_is_over(void)
     game_delete(g3);
     return false;
   }
-  if(testv2_is_over_unique() == false){
-    game_delete(g);
-    game_delete(g2);
-    game_delete(g4);
-    game_delete(g3);
+  uint nb_rows = 4;
+  uint nb_cols = 8;
+  square s[32] = {S_IMMUTABLE_ZERO, S_ZERO, S_ONE,  S_ONE,  S_ZERO, S_ONE, S_ONE,  S_ZERO, S_ZERO,
+                  S_ZERO,           S_ONE,  S_ONE,  S_ZERO, S_ONE,  S_ONE, S_ZERO, S_ONE,  S_ONE,
+                  S_ZERO,           S_ZERO, S_ONE,  S_ZERO, S_ZERO, S_ONE, S_ONE,  S_ONE,  S_ZERO,
+                  S_ZERO,           S_ONE,  S_ZERO, S_ZERO, S_ONE};
+  bool unique = true;
+  game g5 = game_new_ext(nb_rows, nb_cols, s, false, unique);
+  if (game_is_over(g5) == true) {
+    game_delete(g5);
     return false;
   }
   game_delete(g);
   game_delete(g2);
   game_delete(g4);
   game_delete(g3);
+  game_delete(g5);
   return true;
 }
 
