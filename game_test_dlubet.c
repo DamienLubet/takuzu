@@ -3,10 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "game_struct.h"
+
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_struct.h"
 
 game mygame() {
   game g = game_default();
@@ -431,7 +432,7 @@ bool testv2_game_redo() {
   game g = game_default();
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
-  int k =  queue_length(g->q);
+  int k = queue_length(g->q);
   game_undo(g);
   game_undo(g);
   game_redo(g);
@@ -440,8 +441,8 @@ bool testv2_game_redo() {
     return false;
   }
   game_redo(g);
-  int j =  queue_length(g->q);
-  if (j != k){
+  int j = queue_length(g->q);
+  if (j != k) {
     return false;
   }
   if (game_get_square(g, 0, 0) != S_ZERO) {
@@ -455,8 +456,6 @@ bool testv2_game_redo() {
     return false;
   }
 
-
-  
   game_delete(g);
   return true;
 }
