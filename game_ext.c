@@ -129,13 +129,11 @@ void game_redo(game g) {
   } else {
     data = queue_pop_tail(g->p);
   }
-  
-  data->last_square = g->array[data->indice_row][data->indice_col];
-  g->array[data->indice_row][data->indice_col] = data->current_square;
-  
   if (queue_is_empty(g->q)) {
     queue_push_head(g->q, data);
   } else {
     queue_push_tail(g->q, data);
   }
+  g->array[data->indice_row][data->indice_col] = data->current_square;
+
 }
