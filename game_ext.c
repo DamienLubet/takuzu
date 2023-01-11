@@ -90,7 +90,7 @@ void game_undo(game g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
-  if(g->q == NULL){
+  if (g->q == NULL) {
     exit(EXIT_FAILURE);
   }
   move data;
@@ -109,16 +109,14 @@ void game_undo(game g) {
     queue_push_tail(g->p, data);
   }
   g->array[data->indice_row][data->indice_col] = data->last_square;
- 
-
 }
-//game_redo ne deplace pas le coup rejoué dans la pile undo
+// game_redo ne deplace pas le coup rejoué dans la pile undo
 // rejouer les derniers coups annulés
 void game_redo(game g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
-  if(g->p == NULL){
+  if (g->p == NULL) {
     exit(EXIT_FAILURE);
   }
   move data;
@@ -135,5 +133,4 @@ void game_redo(game g) {
     queue_push_tail(g->q, data);
   }
   g->array[data->indice_row][data->indice_col] = data->current_square;
-
 }
