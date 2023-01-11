@@ -6,6 +6,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_struct.h"
 
 /***************** TEST DUMMY *********************/
 bool test_dummy(void) { return true; }
@@ -80,6 +81,9 @@ bool test_game_copy(void) {
       (game_is_wrapping(c) != game_is_wrapping(g))) {
     game_delete(g);
     game_delete(c);
+    return false;
+  }
+  if (g->wrapping != false || g->unique != false) {
     return false;
   }
   game_delete(g);
