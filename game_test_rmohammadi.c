@@ -97,7 +97,7 @@ bool test_game_copy(void) {
 
   game m = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, s, true, true);
   game copy_m = game_copy(m);
-  if (copy_m->wrapping != true || copy_m->unique != true) {
+  if (game_is_wrapping(copy_m) != true || game_is_unique(copy_m) != true) {
     return false;
   }
 
