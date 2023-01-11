@@ -19,39 +19,33 @@ game mygame() {
 
 bool test_game_check_move() {
   game g = mygame();
-  bool test;
-  bool test2;
-  bool test3;
-  // bool test4;
-  bool test5;
-  if (game_check_move(g, 0, 0, S_EMPTY) != false &&
-      game_check_move(g, 0, 0, S_ONE) != false &&
-      game_check_move(g, 0, 0, S_ZERO) != false) {
-    test = true;
+
+  if (game_check_move(g, 0, 0, S_EMPTY) == false &&
+      game_check_move(g, 0, 0, S_ONE) == false &&
+      game_check_move(g, 0, 0, S_ZERO) == false) {
+    game_delete(g);
+    return false;
   }
-  if (game_check_move(g, 0, 1, S_EMPTY) == false &&
-      game_check_move(g, 0, 1, S_ONE) == false &&
-      game_check_move(g, 0, 1, S_ZERO) == false) {
-    test2 = true;
+  if (game_check_move(g, 0, 1, S_EMPTY) != false &&
+      game_check_move(g, 0, 1, S_ONE) != false &&
+      game_check_move(g, 0, 1, S_ZERO) != false) {
+    game_delete(g);
+    return false;
   }
-  if (game_check_move(g, 0, 0, S_EMPTY) != false &&
-      game_check_move(g, 0, 0, S_IMMUTABLE_ONE) == false &&
-      game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) == false) {
-    test3 = true;
+  if (game_check_move(g, 0, 0, S_EMPTY) == false &&
+      game_check_move(g, 0, 0, S_IMMUTABLE_ONE) != false &&
+      game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) != false) {
+    game_delete(g);
+    return false;
   }
-  /*if (game_check_move(g, 5, 0, S_EMPTY) == false && game_check_move(g, 6, 0,
-  S_ONE) == false && game_check_move(g, 5, 0, S_ZERO) == false) { test4 = true;
-  }*/
-  if (game_check_move(g, 0, 6, S_EMPTY) == false &&
-      game_check_move(g, 0, 6, S_ONE) == false &&
-      game_check_move(g, 0, 6, S_ZERO) == false) {
-    test5 = true;
+  if (game_check_move(g, 0, 5, S_EMPTY) == false &&
+      game_check_move(g, 0, 5, S_ONE) == false &&
+      game_check_move(g, 0, 5, S_ZERO) == false) {
+    game_delete(g);
+    return false;
   }
   game_delete(g);
-  if (test && test2 && test3 && test5) {
-    return true;
-  }
-  return false;
+  return true;
 }
 
 /**************** HAS_ERROR ***************************/
@@ -75,19 +69,19 @@ bool test_game_has_error() {
   int ci = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_get_number(g, i, j) == 1) {
+      if (game_get_number(g2, i, j) == 1) {
         cj++;
       }
       if (cj > 3) {
-        if (game_has_error(g, i, j) == false) {
+        if (game_has_error(g2, i, j) == false) {
           return false;
         }
       }
-      if (game_get_number(g, i, j) == 0) {
+      if (game_get_number(g2, i, j) == 0) {
         ci++;
       }
       if (ci > 3) {
-        if (game_has_error(g, i, j) == false) {
+        if (game_has_error(g2, i, j) == false) {
           return false;
         }
       }
@@ -97,44 +91,44 @@ bool test_game_has_error() {
   }
   game_delete(g2);
   game g3 = game_new_empty();
-  game_set_square(g, 0, 0, S_ONE);
-  game_set_square(g2, 0, 1, S_ONE);
-  game_set_square(g2, 0, 2, S_ONE);
+  game_set_square(g3, 0, 0, S_ONE);
+  game_set_square(g3, 0, 1, S_ONE);
+  game_set_square(g3, 0, 2, S_ONE);
   for (int i = 0; i < DEFAULT_SIZE - 2; i++) {
     for (int j = 0; j < DEFAULT_SIZE - 2; j++) {
       if (game_get_number(g3, i, j) == 0 &&
           game_get_next_number(g3, i, j, RIGHT, 1) == 0 &&
           game_get_next_number(g3, i, j, RIGHT, 2) == 0) {
-        if (game_has_error(g, i, j) == false &&
-            game_has_error(g, i, j + 1) == false &&
-            game_has_error(g, i, j + 2) == false) {
+        if (game_has_error(g3, i, j) == false &&
+            game_has_error(g3, i, j + 1) == false &&
+            game_has_error(g3, i, j + 2) == false) {
           return false;
         }
       }
       if (game_get_number(g3, i, j) == 0 &&
           game_get_next_number(g3, i, j, DOWN, 1) == 0 &&
           game_get_next_number(g3, i, j, DOWN, 2) == 0) {
-        if (game_has_error(g, i, j) == false &&
-            game_has_error(g, i + 1, j) == false &&
-            game_has_error(g, i + 2, j) == false) {
+        if (game_has_error(g3, i, j) == false &&
+            game_has_error(g3, i + 1, j) == false &&
+            game_has_error(g3, i + 2, j) == false) {
           return false;
         }
       }
       if (game_get_number(g3, i, j) == 1 &&
           game_get_next_number(g3, i, j, RIGHT, 1) == 1 &&
           game_get_next_number(g3, i, j, RIGHT, 2) == 1) {
-        if (game_has_error(g, i, j) == false &&
-            game_has_error(g, i, j + 1) == false &&
-            game_has_error(g, i, j + 2) == false) {
+        if (game_has_error(g3, i, j) == false &&
+            game_has_error(g3, i, j + 1) == false &&
+            game_has_error(g3, i, j + 2) == false) {
           return false;
         }
       }
       if (game_get_number(g3, i, j) == 1 &&
           game_get_next_number(g3, i, j, DOWN, 1) == 1 &&
           game_get_next_number(g3, i, j, DOWN, 2) == 1) {
-        if (game_has_error(g, i, j) == false &&
-            game_has_error(g, i + 1, j) == false &&
-            game_has_error(g, i + 2, j) == false) {
+        if (game_has_error(g3, i, j) == false &&
+            game_has_error(g3, i + 1, j) == false &&
+            game_has_error(g3, i + 2, j) == false) {
           return false;
         }
       }
@@ -184,7 +178,7 @@ bool test_game_has_error() {
       game_has_error(g6, 0, cols - 1) == 0) {
     return false;
   }
-  game_delete(g5);
+  game_delete(g6);
   return true;
 }
 

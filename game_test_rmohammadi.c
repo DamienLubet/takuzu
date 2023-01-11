@@ -6,45 +6,39 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
-#include "game_struct.h"
 
 /***************** TEST DUMMY *********************/
 bool test_dummy(void) { return true; }
 
 /******************* TEST GAME_NEW******************************/
 bool test_game_new(void) {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_ONE,
-                                           S_EMPTY,         S_IMMUTABLE_ZERO,
-                                           S_EMPTY,         S_ONE,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_IMMUTABLE_ONE,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_IMMUTABLE_ONE, S_EMPTY,
-                                           S_EMPTY,         S_IMMUTABLE_ZERO,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_EMPTY,
-                                           S_EMPTY,         S_ONE,
-                                           S_EMPTY,         S_EMPTY};
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
+      S_EMPTY,         S_EMPTY,          S_EMPTY, S_ONE,
+      S_EMPTY,         S_IMMUTABLE_ZERO, S_EMPTY, S_ONE,
+      S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY,
+      S_EMPTY,         S_EMPTY,          S_EMPTY, S_IMMUTABLE_ONE,
+      S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY,
+      S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY,
+      S_IMMUTABLE_ONE, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO,
+      S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY};
 
   square game_get_square(cgame g, uint i, uint j);
 
   game g = game_new(s);
-  if (g == NULL) return false;
-
+  if (g == NULL) {
+    game_delete(g);
+    return false;
+  }
   game g2 = game_new_empty();
   bool k = game_equal(g, g2);
   if (k) {
     fprintf(stderr, "the squares are all empty !\n");
+    game_delete(g2);
     return false;
   }
 
   game_delete(g);
+  game_delete(g2);
   return true;
 }
 /******************** TEST NEW_EMPTY *************************/
@@ -158,7 +152,7 @@ bool test_set_square(void) {
     fprintf(stderr, "Error in  the function game_set_square!\n");
     return false;
   }
-
+  game_delete(q);
   uint k = DEFAULT_SIZE / 2 + 1;
   uint f = DEFAULT_SIZE / 2 - 1;
   game_set_square(g, k, f, S_ONE);
