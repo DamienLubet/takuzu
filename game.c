@@ -353,10 +353,7 @@ bool game_is_over(cgame g) {
   assert(g != NULL);
   for (int i = 0; i < g->rows; i++) {
     for (int j = 0; j < g->cols; j++) {
-      if (game_get_square(g, i, j) == S_EMPTY) {
-        return false;
-      }
-      if (game_has_error(g, i, j) != 0) {
+      if (game_get_square(g, i, j) == S_EMPTY || game_has_error(g, i, j) != 0) {
         return false;
       }
     }
