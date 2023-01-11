@@ -83,11 +83,28 @@ bool test_game_copy(void) {
     game_delete(c);
     return false;
   }
-  if (g->wrapping != false || g->unique != false) {
+
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
+      S_EMPTY,          S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
+      S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO,
+      S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY,
+      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
+      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO};
+
+  game m = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, s, true, true);
+  game copy_m = game_copy(m);
+  if (copy_m->wrapping != true || copy_m->unique != true) {
     return false;
   }
+
   game_delete(g);
   game_delete(c);
+  game_delete(m);
+  game_delete(copy_m);
   return true;
 }
 
