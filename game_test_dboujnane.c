@@ -8,7 +8,7 @@
 #include "game_aux.h"
 #include "game_ext.c"
 
-void game_play(game g) { game_set_square(g, 0, 0, S_ZERO); }
+void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
 bool test_game_play_move(void) {
   game g = game_default();
@@ -35,7 +35,7 @@ bool test_game_is_over(void) {
   if (g == NULL) {
     return false;
   }
-  game_play(g);
+  game_set_square(g, 0, 0, S_ZERO);
   bool win = game_is_over(g);
   if (win == true) {
     game_delete(g);
