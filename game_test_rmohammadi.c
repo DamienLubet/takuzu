@@ -46,7 +46,6 @@ bool test_game_new(void) {
 bool test_new_empty(void) {
   game g = game_new_empty();
   if (g == NULL) return false;
-  ;
 
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {

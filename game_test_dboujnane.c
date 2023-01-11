@@ -99,8 +99,14 @@ bool test_game_restart(void) {
     return false;
   }
   game_play(g);
+  game_play_move(g, 0, 0, S_ONE);
   game_restart(g);
   if (g == NULL) {
+    game_delete(g);
+    return false;
+  }
+  game_undo(g);
+  if(game_get_square(g, 0, 0) != S_EMPTY){
     game_delete(g);
     return false;
   }
