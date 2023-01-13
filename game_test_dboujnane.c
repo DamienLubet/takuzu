@@ -21,6 +21,7 @@ bool test_game_play_move(void) {
       if (game_check_move(g, i, j, S_ZERO) == true) {
         game_play_move(g, i, j, S_ZERO);
         if (game_get_square(g, i, j) != S_ZERO) {
+          game_delete(g);
           return false;
         }
       }
