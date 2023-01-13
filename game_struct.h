@@ -7,7 +7,6 @@
 
 struct game_s {
   square** array;
-  uint size;
   uint rows;
   uint cols;
   bool wrapping;
