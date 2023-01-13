@@ -61,8 +61,8 @@ void game_delete(game g) {
     free(g->array[i]);
   }
   free(g->array);
-  queue_free(g->q);
-  queue_free(g->p);
+  queue_free_full(g->q, free);
+  queue_free_full(g->p, free);
   free(g);
 }
 
