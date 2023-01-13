@@ -368,7 +368,6 @@ bool test_game_nb_cols() {
   }
   game_delete(g);
   return true;
-  
 }
 
 bool test_game_is_wrapping() {
