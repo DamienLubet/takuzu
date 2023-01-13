@@ -40,10 +40,7 @@ bool game_equal(cgame g1, cgame g2) {
   if (g1 == NULL || g2 == NULL) {
     exit(EXIT_FAILURE);
   }
-  if (g1->rows != g2->rows && g1->cols != g2->rows) {
-    return false;
-  }
-  if (g1->unique != g2->unique && g1->wrapping != g2->wrapping) {
+  if (g1->rows != g2->rows && g1->cols != g2->rows && g1->unique != g2->unique && g1->wrapping != g2->wrapping) {
     return false;
   }
   for (uint i = 0; i < g1->rows; i++) {
