@@ -371,6 +371,6 @@ void game_restart(game g) {
       }
     }
   }
-  queue_clear(g->q);
-  queue_clear(g->p);
+  queue_clear_full(g->q, free);
+  queue_clear_full(g->p, free);
 }
