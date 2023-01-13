@@ -13,9 +13,6 @@ void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
 bool test_game_play_move(void) {
   game g = game_default();
-  if (g == NULL) {
-    return false;
-  }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_check_move(g, i, j, S_ZERO) == true) {
@@ -33,22 +30,10 @@ bool test_game_play_move(void) {
 
 bool test_game_is_over(void) {
   game g = game_default();
-  if (g == NULL) {
-    return false;
-  }
   game_play(g);
   bool win = game_is_over(g);
-  if (win == true) {
-    game_delete(g);
-    return false;
-  }
   game g2 = game_default_solution();
   bool win2 = game_is_over(g2);
-  if (win2 == false) {
-    game_delete(g);
-    game_delete(g2);
-    return false;
-  }
   game g4 = game_default();
   game_play_move(g4, 0, 0, S_ZERO);
   game_play_move(g4, 0, 3, S_ZERO);
@@ -77,16 +62,10 @@ bool test_game_is_over(void) {
   game_play_move(g4, 5, 2, S_ONE);
   game_play_move(g4, 5, 3, S_ONE);
   game_play_move(g4, 5, 4, S_ZERO);
-  if (game_is_over(g4) == true) {
-    game_delete(g);
-    game_delete(g2);
-    game_delete(g4);
-    return false;
-  }
   game g3 = game_default_solution();
   game_play_move(g3, 0, 4, S_ONE);
   bool win3 = game_is_over(g3);
-  if (win3 == true) {
+  if (win == true || win2 == false || game_is_over(g4) == true || win3 == true) {
     game_delete(g);
     game_delete(g2);
     game_delete(g4);
@@ -102,15 +81,8 @@ bool test_game_is_over(void) {
 
 bool test_game_restart(void) {
   game g = game_default();
-  if (g == NULL) {
-    return false;
-  }
   game_play(g);
   game_restart(g);
-  if (g == NULL) {
-    game_delete(g);
-    return false;
-  }
   square s;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -135,10 +107,6 @@ bool test_game_restart(void) {
 
 bool test_game_print(void) {
   game g = game_default();
-  if (g == NULL) {
-    game_delete(g);
-    return false;
-  }
   game_print(g);
   game_delete(g);
   return true;
@@ -146,10 +114,6 @@ bool test_game_print(void) {
 
 bool test_game_default(void) {
   game g = game_default();
-  if (g == NULL) {
-    game_delete(g);
-    return false;
-  }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_square(g, i, j) == S_ONE ||
@@ -158,31 +122,10 @@ bool test_game_default(void) {
       }
     }
   }
-  if (game_get_square(g, 0, 1) != S_IMMUTABLE_ONE) {
-    return false;
-  }
-  if (game_get_square(g, 0, 2) != S_IMMUTABLE_ZERO) {
-    return false;
-  }
-  if (game_get_square(g, 2, 1) != S_IMMUTABLE_ZERO) {
-    return false;
-  }
-  if (game_get_square(g, 2, 4) != S_IMMUTABLE_ZERO) {
-    return false;
-  }
-  if (game_get_square(g, 3, 1) != S_IMMUTABLE_ZERO) {
-    return false;
-  }
-  if (game_get_square(g, 3, 2) != S_IMMUTABLE_ONE) {
-    return false;
-  }
-  if (game_get_square(g, 4, 2) != S_IMMUTABLE_ONE) {
-    return false;
-  }
-  if (game_get_square(g, 4, 5) != S_IMMUTABLE_ZERO) {
-    return false;
-  }
-  if (game_get_square(g, 5, 5) != S_IMMUTABLE_ZERO) {
+  if (game_get_square(g, 0, 1) != S_IMMUTABLE_ONE || game_get_square(g, 0, 2) != S_IMMUTABLE_ZERO || game_get_square(g, 2, 1) != S_IMMUTABLE_ZERO || game_get_square(g, 2, 4) != S_IMMUTABLE_ZERO
+  || game_get_square(g, 3, 1) != S_IMMUTABLE_ZERO || game_get_square(g, 3, 2) != S_IMMUTABLE_ONE || game_get_square(g, 4, 2) != S_IMMUTABLE_ONE
+  || game_get_square(g, 4, 5) != S_IMMUTABLE_ZERO || game_get_square(g, 5, 5) != S_IMMUTABLE_ZERO) {
+    game_delete(g);
     return false;
   }
   game_delete(g);
@@ -191,10 +134,6 @@ bool test_game_default(void) {
 
 bool test_game_default_solution(void) {
   game solve = game_default_solution();
-  if (solve == NULL) {
-    game_delete(solve);
-    return false;
-  }
   square s;
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
@@ -205,147 +144,18 @@ bool test_game_default_solution(void) {
       }
     }
   }
-  if (game_get_square(solve, 0, 0) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 0, 1) != S_IMMUTABLE_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 0, 2) != S_IMMUTABLE_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 0, 3) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 0, 4) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 0, 5) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 1, 0) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 1, 1) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 1, 2) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 1, 3) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 1, 4) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 1, 5) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 2, 0) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 2, 1) != S_IMMUTABLE_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 2, 2) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 2, 3) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 2, 4) != S_IMMUTABLE_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 2, 5) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 3, 0) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 3, 1) != S_IMMUTABLE_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 3, 2) != S_IMMUTABLE_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 3, 3) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 3, 4) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 3, 5) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 4, 0) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 4, 1) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 4, 2) != S_IMMUTABLE_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 4, 3) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 4, 4) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 4, 5) != S_IMMUTABLE_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 5, 0) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 5, 1) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 5, 2) != S_ZERO) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 5, 3) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 5, 4) != S_ONE) {
-    game_delete(solve);
-    return false;
-  }
-  if (game_get_square(solve, 5, 5) != S_IMMUTABLE_ZERO) {
+  if (game_get_square(solve, 0, 0) != S_ZERO || game_get_square(solve, 0, 1) != S_IMMUTABLE_ONE || game_get_square(solve, 0, 2) != S_IMMUTABLE_ZERO 
+  || game_get_square(solve, 0, 3) != S_ONE || game_get_square(solve, 0, 4) != S_ZERO || game_get_square(solve, 0, 5) != S_ONE
+  || game_get_square(solve, 1, 0) != S_ZERO || game_get_square(solve, 1, 1) != S_ONE || game_get_square(solve, 1, 2) != S_ONE
+  || game_get_square(solve, 1, 3) != S_ZERO || game_get_square(solve, 1, 4) != S_ONE || game_get_square(solve, 1, 5) != S_ZERO
+  || game_get_square(solve, 2, 0) != S_ONE || game_get_square(solve, 2, 1) != S_IMMUTABLE_ZERO || game_get_square(solve, 2, 2) != S_ZERO
+  || game_get_square(solve, 2, 3) != S_ONE || game_get_square(solve, 2, 4) != S_IMMUTABLE_ZERO || game_get_square(solve, 2, 5) != S_ONE
+  || game_get_square(solve, 3, 0) != S_ONE || game_get_square(solve, 3, 1) != S_IMMUTABLE_ZERO || game_get_square(solve, 3, 2) != S_IMMUTABLE_ONE
+  || game_get_square(solve, 3, 3) != S_ZERO || game_get_square(solve, 3, 4) != S_ZERO || game_get_square(solve, 3, 5) != S_ONE
+  || game_get_square(solve, 4, 0) != S_ZERO || game_get_square(solve, 4, 1) != S_ONE || game_get_square(solve, 4, 2) != S_IMMUTABLE_ONE
+  || game_get_square(solve, 4, 3) != S_ZERO || game_get_square(solve, 4, 4) != S_ONE || game_get_square(solve, 4, 5) != S_IMMUTABLE_ZERO
+  || game_get_square(solve, 5, 0) != S_ONE || game_get_square(solve, 5, 1) != S_ZERO || game_get_square(solve, 5, 2) != S_ZERO
+  || game_get_square(solve, 5, 3) != S_ONE || game_get_square(solve, 5, 4) != S_ONE || game_get_square(solve, 5, 5) != S_IMMUTABLE_ZERO) {
     game_delete(solve);
     return false;
   }
@@ -357,10 +167,6 @@ bool test_game_nb_cols() {
   uint nb_rows = 6;
   uint nb_cols = 6;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
-  if (g == NULL) {
-    game_delete(g);
-    return false;
-  }
   uint x = game_nb_cols(g);
   if (x != nb_cols) {
     game_delete(g);
@@ -374,10 +180,6 @@ bool test_game_is_wrapping() {
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
-  if (g == NULL) {
-    game_delete(g);
-    return false;
-  }
   bool x = game_is_wrapping(g);
   if (x == false) {
     game_delete(g);
@@ -392,10 +194,6 @@ bool test_game_is_unique() {
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
-  if (g == NULL) {
-    game_delete(g);
-    return false;
-  }
   bool x = game_is_unique(g);
   if (x == false) {
     game_delete(g);
@@ -489,13 +287,6 @@ bool testv2_is_over_wrapping(void) {
                   S_ONE};
   bool wrapping = true;
   game g = game_new_ext(nb_rows, nb_cols, s, wrapping, false);
-  /*uint k=0;
-  for(uint i=0; i< g->rows; i++){
-    for(uint j=0; j< g->cols; j++){
-      game_play_move(g, i, j, s[k]);
-      k++;
-    }
-  }*/
   bool win = game_is_over(g);
   if (win == true) {
     game_delete(g);
