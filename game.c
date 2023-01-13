@@ -194,8 +194,9 @@ bool game_is_immutable(cgame g, uint i, uint j) {
 
 int game_has_error(cgame g, uint i, uint j) {
   assert(g != NULL);
+  square ns = game_get_square(g, i, j);
   int n = game_get_number(g, i, j);
-  if (n == -1) {
+  if (ns == S_EMPTY){
     return 0;
   }
   int cptju, cptiu;
@@ -273,7 +274,6 @@ int game_has_error(cgame g, uint i, uint j) {
   if (cptj > g->rows / 2 || cpti > g->cols / 2) {
     return 1;
   }
-
   if (i == 0) {
     if (n == game_get_next_number(g, i, j, DOWN, 1) &&
         n == game_get_next_number(g, i, j, DOWN, 2)) {
