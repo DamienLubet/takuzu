@@ -209,7 +209,7 @@ int game_has_error(cgame g, uint i, uint j) {
           }
         }
       }
-      if (cptju == g->rows) {
+      if (cptju == g->cols) {
         return 1;
       }
     }
@@ -223,7 +223,7 @@ int game_has_error(cgame g, uint i, uint j) {
           }
         }
       }
-      if (cptiu == g->cols) {
+      if (cptiu == g->rows) {
         return 1;
       }
     }
@@ -269,7 +269,7 @@ int game_has_error(cgame g, uint i, uint j) {
       }
     }
   }
-  if (cptj > g->cols || cpti > g->rows) {
+  if (cptj > g->cols / 2 || cpti > g->rows / 2) {
     return 1;
   }
   if (i == 0) {
