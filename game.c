@@ -209,7 +209,7 @@ int game_has_error(cgame g, uint i, uint j) {
           }
         }
       }
-      if (cptju == g->cols) {
+      if (cptju == g->rows) {
         return 1;
       }
     }
@@ -223,7 +223,7 @@ int game_has_error(cgame g, uint i, uint j) {
           }
         }
       }
-      if (cptiu == g->rows) {
+      if (cptiu == g->cols) {
         return 1;
       }
     }
@@ -291,7 +291,7 @@ int game_has_error(cgame g, uint i, uint j) {
       return 1;
     }
   }
-  } 
+  }
   int cptj = 0, cpti = 0;
   for (int x = 0; x < g->rows; x++) {
     if (game_get_number(g, x, j) != -1) {
@@ -307,7 +307,7 @@ int game_has_error(cgame g, uint i, uint j) {
       }
     }
   }
-  if (cptj > g-> rows || cpti > g->cols) {
+  if (cptj > g-> cols || cpti > g->rows) {
     return 1;
   }
  return 0;
