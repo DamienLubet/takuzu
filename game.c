@@ -254,25 +254,8 @@ int game_has_error(cgame g, uint i, uint j) {
       return 1;
     }
   }
-  int cptj = 0, cpti = 0;
-  for (int x = 0; x < g->rows; x++) {
-    if (game_get_number(g, x, j) != -1) {
-      if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
-        cpti++;
-      }
-    }
-  }
-  for (int x = 0; x < g->cols; x++) {
-    if (game_get_number(g, i, x) != -1) {
-      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
-        cptj++;
-      }
-    }
-  }
-  if (cptj > g->rows / 2 || cpti > g->cols / 2) {
-    return 1;
-  }
-  if (i == 0) {
+  else{
+     if (i == 0) {
     if (n == game_get_next_number(g, i, j, DOWN, 1) &&
         n == game_get_next_number(g, i, j, DOWN, 2)) {
       return 1;
@@ -308,7 +291,27 @@ int game_has_error(cgame g, uint i, uint j) {
       return 1;
     }
   }
-  return 0;
+  
+  }
+  int cptj = 0, cpti = 0;
+  for (int x = 0; x < g->rows; x++) {
+    if (game_get_number(g, x, j) != -1) {
+      if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
+        cpti++;
+      }
+    }
+  }
+  for (int x = 0; x < g->cols; x++) {
+    if (game_get_number(g, i, x) != -1) {
+      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
+        cptj++;
+      }
+    }
+  }
+  if (cptj > g->cols / 2 || cpti > g->rows/ 2) {
+    return 1;
+  }
+ return 0;
 }
 
 bool game_check_move(cgame g, uint i, uint j, square s) {

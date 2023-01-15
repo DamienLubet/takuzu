@@ -9,9 +9,9 @@ void game_print(cgame g) {
   assert(g != NULL);
   printf("   012345\n");
   printf("   ------\n");
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
+  for (uint i = 0; i < g->rows; i++) {
     printf("%d |", i);
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+    for (uint j = 0; j < g->cols; j++) {
       switch (game_get_square(g, i, j)) {
         case S_EMPTY:
           printf(" ");

@@ -3,7 +3,7 @@ project(game_text C)
 include(CTest)
 enable_testing()
 
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall --coverage" )
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall " )
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
 
