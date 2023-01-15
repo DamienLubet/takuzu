@@ -270,10 +270,8 @@ bool testv2_is_over_unique(void) {
                   S_ZERO,
                   S_ZERO,
                   S_ONE};
-  bool unique = true;
-  game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
-  bool win = game_is_over(g);
-  if (win == true) {
+  game g = game_new_ext(nb_rows, nb_cols, s, false, true);
+  if (game_is_over(g) != false) {
     game_delete(g);
     return false;
   }
@@ -316,10 +314,8 @@ bool testv2_is_over_wrapping(void) {
                   S_ZERO,
                   S_ZERO,
                   S_ONE};
-  bool wrapping = true;
-  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, false);
-  bool win = game_is_over(g);
-  if (win == true) {
+  game g = game_new_ext(nb_rows, nb_cols, s, true, false);
+  if (game_is_over(g) != false) {
     game_delete(g);
     return false;
   }
