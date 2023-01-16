@@ -11,6 +11,8 @@
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
+/*****************Test GAME_PLAY_MOVE*****************/
+
 bool test_game_play_move(void) {
   game g = game_default();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -27,6 +29,8 @@ bool test_game_play_move(void) {
   game_delete(g);
   return true;
 }
+
+/*****************Test GAME_IS_OVER*****************/
 
 bool test_game_is_over(void) {
   game g = game_default();
@@ -62,23 +66,22 @@ bool test_game_is_over(void) {
   game_play_move(g4, 5, 2, S_ONE);
   game_play_move(g4, 5, 3, S_ONE);
   game_play_move(g4, 5, 4, S_ZERO);
+  bool win4 = game_is_over(g4);
   game g3 = game_default_solution();
   game_play_move(g3, 0, 4, S_ONE);
   bool win3 = game_is_over(g3);
-  if (win == true || win2 == false || game_is_over(g4) == true ||
-      win3 == true) {
-    game_delete(g);
-    game_delete(g2);
-    game_delete(g4);
-    game_delete(g3);
-    return false;
-  }
   game_delete(g);
   game_delete(g2);
   game_delete(g4);
   game_delete(g3);
+  if (win == true || win2 == false || win4 == true ||
+      win3 == true) {
+    return false;
+  }
   return true;
 }
+
+/*****************Test GAME_RESTART*****************/
 
 bool test_game_restart(void) {
   game g = game_default();
@@ -113,6 +116,11 @@ bool test_game_print(void) {
   return true;
 }
 
+/*****************Test GAME_DEFAULT*****************/
+/*
+Teste si le jeu est conforme au jeu par défaut ligne par ligne
+*/
+
 bool test_game_default(void) {
   game g = game_default();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -138,6 +146,11 @@ bool test_game_default(void) {
   game_delete(g);
   return true;
 }
+
+/*****************Test GAME_DEFAULT_SOLUTION*****************/
+/*
+Teste si la solution du jeu est bien conforme à celui par défaut
+*/
 
 bool test_game_default_solution(void) {
   game solve = game_default_solution();
@@ -194,46 +207,51 @@ bool test_game_default_solution(void) {
   return true;
 }
 
+/*****************Test GAME_NB_COLS*****************/
+
 bool test_game_nb_cols() {
   uint nb_rows = 6;
   uint nb_cols = 6;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   uint x = game_nb_cols(g);
+  game_delete(g);
   if (x != nb_cols) {
-    game_delete(g);
     return false;
   }
-  game_delete(g);
   return true;
 }
+
+/*****************Test GAME_IS_WRAPPING*****************/
 
 bool test_game_is_wrapping() {
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   bool x = game_is_wrapping(g);
+  game_delete(g);
   if (x == false) {
-    game_delete(g);
     return false;
   } else {
-    game_delete(g);
     return true;
   }
 }
+
+/*****************Test GAME_IS_UNIQUE*****************/
 
 bool test_game_is_unique() {
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
   bool x = game_is_unique(g);
+  game_delete(g);
   if (x == false) {
-    game_delete(g);
     return false;
   } else {
-    game_delete(g);
     return true;
   }
 }
+
+/*****************Test GAME_IS_OVER_UNIQUE*****************/
 
 bool testv2_is_over_unique(void) {
   uint nb_rows = 4;
@@ -273,13 +291,14 @@ bool testv2_is_over_unique(void) {
   bool unique = true;
   game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
   bool win = game_is_over(g);
+  game_delete(g);
   if (win == true) {
-    game_delete(g);
     return false;
   }
-  game_delete(g);
   return true;
 }
+
+/*****************Test GAME_IS_OVER_WRAPPING*****************/
 
 bool testv2_is_over_wrapping(void) {
   uint nb_rows = 4;
@@ -319,13 +338,14 @@ bool testv2_is_over_wrapping(void) {
   bool wrapping = true;
   game g = game_new_ext(nb_rows, nb_cols, s, wrapping, false);
   bool win = game_is_over(g);
+  game_delete(g);
   if (win == true) {
-    game_delete(g);
     return false;
   }
-  game_delete(g);
   return true;
 }
+
+/************************************************************/
 
 int main(int argc, char* argv[]) {
   if (argc < 2) {

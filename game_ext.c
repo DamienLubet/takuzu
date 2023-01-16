@@ -7,12 +7,9 @@
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
                   bool unique) {
-  if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
+  if (nb_rows % 2 != 0 || nb_cols % 2 != 0 || squares == NULL) {
     fprintf(stderr, "you must enter un even number for rows and column!\n");
     exit(EXIT_FAILURE);
-  }
-  if (squares == NULL) {
-    fprintf(stderr, "invalid squares pointer !\n");
   }
   struct game_s* g = malloc(sizeof(struct game_s));
   if (g == NULL) {
@@ -45,10 +42,6 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         bool unique) {
-  if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
-    fprintf(stderr, "you must enter un even number for ligne and column!\n");
-    exit(EXIT_FAILURE);
-  }
   square s[nb_cols * nb_rows];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     s[i] = S_EMPTY;
@@ -110,6 +103,7 @@ void game_undo(game g) {
   }
   g->array[data->indice_row][data->indice_col] = data->last_square;
 }
+
 // game_redo ne deplace pas le coup rejoué dans la pile undo
 // rejouer les derniers coups annulés
 void game_redo(game g) {

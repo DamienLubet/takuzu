@@ -88,5 +88,6 @@ int main(void) {
   }
   printf("Congratulations !\n");
   game_print(game_g);
+  game_delete(game_g);
   return EXIT_SUCCESS;
 }
