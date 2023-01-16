@@ -112,22 +112,6 @@ bool queue_is_empty(const queue* q) {
 
 /* *********************************************************** */
 
-void* queue_peek_head(queue* q) {
-  assert(q);
-  assert(q->head);
-  return q->head->data;
-}
-
-/* *********************************************************** */
-
-void* queue_peek_tail(queue* q) {
-  assert(q);
-  assert(q->tail);
-  return q->tail->data;
-}
-
-/* *********************************************************** */
-
 void queue_clear(queue* q) {
   assert(q);
   element_t* e = q->head;
@@ -153,13 +137,6 @@ void queue_clear_full(queue* q, void (*destroy)(void*)) {
   }
   q->head = q->tail = NULL;
   q->length = 0;
-}
-
-/* *********************************************************** */
-
-void queue_free(queue* q) {
-  queue_clear(q);
-  free(q);
 }
 
 /* *********************************************************** */

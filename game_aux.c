@@ -7,11 +7,19 @@
 
 void game_print(cgame g) {
   assert(g != NULL);
-  printf("   012345\n");
-  printf("   ------\n");
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
+  printf("   ");
+  for (int k =0; k < g->cols ; k++){
+    printf("%d",k);
+  }
+  printf("\n");
+  printf("   ");
+  for (int p= 0; p < g->cols ;p++){
+    printf("-");
+  }
+  printf("\n");
+  for (uint i = 0; i < g->rows; i++) {
     printf("%d |", i);
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+    for (uint j = 0; j < g->cols; j++) {
       switch (game_get_square(g, i, j)) {
         case S_EMPTY:
           printf(" ");
@@ -32,7 +40,11 @@ void game_print(cgame g) {
     }
     printf("|\n");
   }
-  printf("   ------\n");
+  printf("   ");
+  for (int p= 0; p < g->cols ;p++){
+    printf("-");
+  }
+  printf("\n");
 }
 
 game game_default(void) {

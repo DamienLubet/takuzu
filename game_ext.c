@@ -1,9 +1,7 @@
-#include "game_ext.h"
-
 #include <stdio.h>
 #include <stdlib.h>
-
 #include "game_struct.h"
+#include "game_ext.h"
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
                   bool unique) {
@@ -39,14 +37,13 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
   g->q = q;
   return g;
 }
-
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         bool unique) {
   square s[nb_cols * nb_rows];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     s[i] = S_EMPTY;
   }
-  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
+  game g = game_new_ext(nb_rows, nb_cols,s, wrapping, unique);
   return g;
 }
 

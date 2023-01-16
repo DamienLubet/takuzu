@@ -288,8 +288,7 @@ bool testv2_is_over_unique(void) {
                   S_ZERO,
                   S_ZERO,
                   S_ONE};
-  bool unique = true;
-  game g = game_new_ext(nb_rows, nb_cols, s, false, unique);
+  game g = game_new_ext(nb_rows, nb_cols, s, false, true);
   bool win = game_is_over(g);
   game_delete(g);
   if (win == true) {
