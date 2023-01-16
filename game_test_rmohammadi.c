@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
@@ -20,9 +19,8 @@ bool test_game_new(void) {
       S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY,
       S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY,
       S_IMMUTABLE_ONE, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO,
+      S_IMMUTABLE_ONE, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO,
       S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY};
-
-  square game_get_square(cgame g, uint i, uint j);
 
   game g = game_new(s);
   if (g == NULL) {
@@ -30,8 +28,7 @@ bool test_game_new(void) {
     return false;
   }
   game g2 = game_new_empty();
-  bool k = game_equal(g, g2);
-  if (k) {
+  if (game_equal(g, g2)) {
     fprintf(stderr, "the squares are all empty !\n");
     game_delete(g2);
     return false;
@@ -293,58 +290,43 @@ bool test_game_nb_rows(void) {
   game_delete(g);
   return true;
 }
-
 /************** USAGE****************/
 void usage(int argc, char* argv[]) {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
-
 /**********************************************/
-
 int main(int argc, char* argv[]) {
   if (argc != 2) usage(argc, argv);
-
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
-
   bool ok = false;
   if (strcmp("dummy", argv[1]) == 0) {
     ok = test_dummy();
-
   } else if (strcmp("game_new", argv[1]) == 0) {
     ok = test_game_new();
-
   } else if (strcmp("game_new_empty", argv[1]) == 0) {
     ok = test_new_empty();
-
   } else if (strcmp("game_copy", argv[1]) == 0) {
     ok = test_game_copy();
-
   } else if (strcmp("game_equal", argv[1]) == 0) {
     ok = test_game_equal();
-
   } else if (strcmp("game_delete", argv[1]) == 0) {
     ok = test_game_delete();
-
   } else if (strcmp("set_square", argv[1]) == 0) {
     ok = test_set_square();
-
   } else if (strcmp("get_square", argv[1]) == 0) {
     ok = test_get_square();
-
   } else if (strcmp("game_new_empty_ext", argv[1]) == 0) {
     ok = test_game_new_empty_ext();
-
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
     ok = test_game_new_ext();
-
   } else if (strcmp("game_nb_rows", argv[1]) == 0) {
     ok = test_game_nb_rows();
   } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }
-  if (ok) {
+  if (ok){
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
   } else {
