@@ -260,7 +260,7 @@ bool test_game_new_ext(void) {
       }
     }
   }
-  //Tester les paramètres de jeu si ils sont toutes correctes
+  //Tester les paramètres de jeu si ils sont toutes adaptée 
 
   if (game_is_wrapping(g) == true) {
     return false;
@@ -284,7 +284,7 @@ bool test_game_new_empty_ext(void) {
     fprintf(stderr, "invalid pointer !\n");
     return false;
   }
-
+//Vrifiér si toutes les cases du tableau sont vides
   for (uint i = 0; i < nb_rows; i++) {
     for (uint j = 0; j < nb_cols; j++) {
       if (game_get_square(g, i, j) != S_EMPTY) {
@@ -292,6 +292,7 @@ bool test_game_new_empty_ext(void) {
       }
     }
   }
+  //Tester les paramètre s'ils sont bien initialiées
   if (game_is_wrapping(g) != false) {
     return false;
   }
@@ -303,11 +304,14 @@ bool test_game_new_empty_ext(void) {
 }
 /******************** TEST GAME_NB_ROWS ***************************/
 bool test_game_nb_rows(void) {
+
   uint nb_cols = 8;
   uint nb_rows = 6;
   bool wrapping = false;
   bool unique = false;
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+
+//Créer un nouveau jeu et tester tout simplement le nombre de lignes dans ce jeu
   uint k = game_nb_rows(g);
   if (k != 6) {
     return false;
