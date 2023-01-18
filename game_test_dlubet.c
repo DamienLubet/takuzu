@@ -232,10 +232,6 @@ bool test_game_is_empty() {
 
 bool test_game_get_next_number() {
   game g = game_new_empty();
-  if (!g) {
-    fprintf(stderr, "invalid pointer in the get square !\n");
-    return false;
-  }
   for (uint i = 0; i < DEFAULT_SIZE - 1; i++) {
     for (uint j = 0; j < DEFAULT_SIZE - 1; j++) {
       int number1 = game_get_next_number(g, i, j, RIGHT, 1);
@@ -299,10 +295,6 @@ bool test_game_get_next_number() {
 
 bool test_game_get_number() {
   game g = game_new_empty();
-  if (!g) {
-    fprintf(stderr, "invalid pointer in the get square !\n");
-    return false;
-  }
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       int number = game_get_number(g, i, j);
@@ -340,10 +332,6 @@ bool test_game_get_number() {
 
 bool test_game_get_next_square() {
   game g = game_new_empty();
-  if (!g) {
-    fprintf(stderr, "invalid pointer in the get square !\n");
-    return false;
-  }
   for (uint i = 0; i < DEFAULT_SIZE - 1; i++) {
     for (uint j = 0; j < DEFAULT_SIZE - 1; j++) {
       square square1 = game_get_next_square(g, i, j, RIGHT, 1);
@@ -455,14 +443,14 @@ bool testv2_game_redo() {
 }
 /**************** USAGE ***************************/
 
-void usage(int argc, char* argv[]) {
+void usage(int argc, char *argv[]) {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
 /************************************************/
 
-bool test_dummy(char* c) {
+bool test_dummy(char *c) {
   if (c[0] == 'd') {
     if (c[1] == 'u') {
       if (c[2] == 'm') {
@@ -479,7 +467,7 @@ bool test_dummy(char* c) {
 
 /******************main**************************/
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
   if (argc == 1) {
     usage(argc, argv);
   }

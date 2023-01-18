@@ -11,16 +11,14 @@
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
-/*****************Test GAME_PLAY_MOVE*****************/
-
 bool test_game_play_move(void) {
+  /*Teste si la fonction place bien un coup joué*/
   game g = game_default();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_check_move(g, i, j, S_ZERO) == true) {
         game_play_move(g, i, j, S_ZERO);
         if (game_get_square(g, i, j) != S_ZERO) {
-          game_delete(g);
           return false;
         }
       }
@@ -30,9 +28,8 @@ bool test_game_play_move(void) {
   return true;
 }
 
-/*****************Test GAME_IS_OVER*****************/
-
 bool test_game_is_over(void) {
+  /*Teste si la fonction renvoie le bon état de fin du jeu*/
   game g = game_default();
   game_play(g);
   bool win = game_is_over(g);
@@ -74,16 +71,14 @@ bool test_game_is_over(void) {
   game_delete(g2);
   game_delete(g4);
   game_delete(g3);
-  if (win == true || win2 == false || win4 == true ||
-      win3 == true) {
+  if (win == true || win2 == false || win4 == true || win3 == true) {
     return false;
   }
   return true;
 }
 
-/*****************Test GAME_RESTART*****************/
-
 bool test_game_restart(void) {
+  /*Teste si la fonction réinitialise bien le jeu*/
   game g = game_default();
   game_play(g);
   game_restart(g);
@@ -92,17 +87,11 @@ bool test_game_restart(void) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       s = game_get_square(g, i, j);
       if (s == S_ONE || s == S_ZERO) {
-        game_delete(g);
         return false;
       }
     }
   }
-  if (!queue_is_empty(g->q)) {
-    game_delete(g);
-    return false;
-  }
-  if (!queue_is_empty(g->p)) {
-    game_delete(g);
+  if (!queue_is_empty(g->q) || !queue_is_empty(g->p)) {
     return false;
   }
   game_delete(g);
@@ -110,18 +99,15 @@ bool test_game_restart(void) {
 }
 
 bool test_game_print(void) {
+  /*Teste si la fonction fonctionne (pas de segfault)*/
   game g = game_default();
   game_print(g);
   game_delete(g);
   return true;
 }
 
-/*****************Test GAME_DEFAULT*****************/
-/*
-Teste si le jeu est conforme au jeu par défaut ligne par ligne
-*/
-
 bool test_game_default(void) {
+  /*Teste si la fonction renvoie le bon jeu par défaut*/
   game g = game_default();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -140,26 +126,20 @@ bool test_game_default(void) {
       game_get_square(g, 4, 2) != S_IMMUTABLE_ONE ||
       game_get_square(g, 4, 5) != S_IMMUTABLE_ZERO ||
       game_get_square(g, 5, 5) != S_IMMUTABLE_ZERO) {
-    game_delete(g);
     return false;
   }
   game_delete(g);
   return true;
 }
 
-/*****************Test GAME_DEFAULT_SOLUTION*****************/
-/*
-Teste si la solution du jeu est bien conforme à celui par défaut
-*/
-
 bool test_game_default_solution(void) {
+  /*Teste si la fonction renvoie la bonne solution par défaut*/
   game solve = game_default_solution();
   square s;
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       s = game_get_square(solve, i, j);
       if (s == S_EMPTY) {
-        game_delete(solve);
         return false;
       }
     }
@@ -200,16 +180,14 @@ bool test_game_default_solution(void) {
       game_get_square(solve, 5, 3) != S_ONE ||
       game_get_square(solve, 5, 4) != S_ONE ||
       game_get_square(solve, 5, 5) != S_IMMUTABLE_ZERO) {
-    game_delete(solve);
     return false;
   }
   game_delete(solve);
   return true;
 }
 
-/*****************Test GAME_NB_COLS*****************/
-
-bool test_game_nb_cols() {
+bool test_game_nb_cols() { /*Teste si la fonction renvoie le bon nombre de
+                              colonnes*/
   uint nb_rows = 6;
   uint nb_cols = 6;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
@@ -221,9 +199,8 @@ bool test_game_nb_cols() {
   return true;
 }
 
-/*****************Test GAME_IS_WRAPPING*****************/
-
-bool test_game_is_wrapping() {
+bool test_game_is_wrapping() { /*Teste si la fonction renvoie le bon état de
+                                  l'option wrapping*/
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
@@ -236,9 +213,8 @@ bool test_game_is_wrapping() {
   }
 }
 
-/*****************Test GAME_IS_UNIQUE*****************/
-
-bool test_game_is_unique() {
+bool test_game_is_unique() { /*Teste si la fonction renvoie le bon état de
+                                l'option unique*/
   uint nb_rows = 6;
   uint nb_cols = 8;
   game g = game_new_empty_ext(nb_rows, nb_cols, true, true);
@@ -251,9 +227,8 @@ bool test_game_is_unique() {
   }
 }
 
-/*****************Test GAME_IS_OVER_UNIQUE*****************/
-
-bool testv2_is_over_unique(void) {
+bool testv2_is_over_unique(void) { /*Teste si la fonction game_is_over prend en
+                                      compte l'option unique*/
   uint nb_rows = 4;
   uint nb_cols = 8;
   square s[32] = {S_IMMUTABLE_ZERO,
@@ -297,9 +272,8 @@ bool testv2_is_over_unique(void) {
   return true;
 }
 
-/*****************Test GAME_IS_OVER_WRAPPING*****************/
-
-bool testv2_is_over_wrapping(void) {
+bool testv2_is_over_wrapping(void) { /*Teste si la fonction game_is_over prend
+                                        en compte l'option wrapping*/
   uint nb_rows = 4;
   uint nb_cols = 8;
   square s[32] = {S_IMMUTABLE_ZERO,
@@ -344,9 +318,7 @@ bool testv2_is_over_wrapping(void) {
   return true;
 }
 
-/************************************************************/
-
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
   if (argc < 2) {
     fprintf(stderr, "Invalid parameters\n");
     return EXIT_FAILURE;
