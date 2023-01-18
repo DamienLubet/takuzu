@@ -19,6 +19,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square *squares, bool wrapping,
     fprintf(stderr, "Not enough memory!\n");
     exit(EXIT_FAILURE);
   }
+  //initialiser les cases du jeu
   uint k = 0;
   for (uint i = 0; i < nb_rows; i++) {
     g->array[i] = calloc(nb_cols, sizeof(square));
@@ -27,8 +28,9 @@ game game_new_ext(uint nb_rows, uint nb_cols, square *squares, bool wrapping,
       k++;
     }
   }
-  queue *q = queue_new();
-  queue *p = queue_new();
+  /*Créer la pile pour la fonction undo et redo et initialiser  tous les paramètres*/
+  queue* q = queue_new();
+  queue* p = queue_new();
   g->rows = nb_rows;
   g->cols = nb_cols;
   g->wrapping = wrapping;
@@ -44,7 +46,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     s[i] = S_EMPTY;
   }
-  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
+  //On appelle game_new_ext et on initialise tous nos paramèteres
+  game g = game_new_ext(nb_rows, nb_cols,s, wrapping, unique);
   return g;
 }
 
@@ -85,7 +88,7 @@ void game_undo(game g) {
     exit(EXIT_FAILURE);
   }
   move data;
-
+//Si la pile est vide la fonction ne fait rien
   if (queue_is_empty(g->q) == true) {
     return;
   } else if (queue_length(g->q) == 1) {
@@ -93,18 +96,20 @@ void game_undo(game g) {
   } else {
     data = queue_pop_tail(g->q);
   }
-
+// game_undo déplace le coup annulé dans la pile redo
   if (queue_is_empty(g->p)) {
     queue_push_head(g->p, data);
   } else {
     queue_push_tail(g->p, data);
   }
+
   g->array[data->indice_row][data->indice_col] = data->last_square;
 }
 
 /*game_redo ne déplace pas le coup rejoué dans la pile undo
 rejouer les derniers coups annulés*/
 
+// rejouer les derniers coups annulés
 void game_redo(game g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
@@ -113,6 +118,7 @@ void game_redo(game g) {
     exit(EXIT_FAILURE);
   }
   move data;
+  //Si la pile est vide la fonction ne fait rien
   if (queue_is_empty(g->p) == true) {
     return;
   } else if (queue_length(g->p) == 1) {
@@ -120,6 +126,7 @@ void game_redo(game g) {
   } else {
     data = queue_pop_tail(g->p);
   }
+  // game_redo deplace le coup rejoué dans la pile undo
   if (queue_is_empty(g->q)) {
     queue_push_head(g->q, data);
   } else {
