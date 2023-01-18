@@ -1,10 +1,10 @@
+#include "game.h"
+#include "game_aux.h"
+#include "game_ext.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "game.h"
-#include "game_aux.h"
-#include "game_ext.h"
 
 /***************** TEST DUMMY *********************/
 bool test_dummy(void) { return true; }
@@ -42,7 +42,8 @@ bool test_game_new(void) {
 
 bool test_new_empty(void) {
   game g = game_new_empty();
-  if (g == NULL) return false;
+  if (g == NULL)
+    return false;
 
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -61,12 +62,15 @@ bool test_new_empty(void) {
 bool test_game_copy(void) {
   game c;
   c = game_default();
-  if (c == NULL) return false;
+  if (c == NULL)
+    return false;
 
   game g = game_copy(c);
-  if (g == NULL) return false;
+  if (g == NULL)
+    return false;
   bool k = game_equal(c, g);
-  if (!k) return false;
+  if (!k)
+    return false;
   if ((game_is_unique(c) != game_is_unique(g)) ||
       (game_is_wrapping(c) != game_is_wrapping(g))) {
     game_delete(g);
@@ -152,26 +156,32 @@ bool test_set_square(void) {
   uint k = DEFAULT_SIZE / 2 + 1;
   uint f = DEFAULT_SIZE / 2 - 1;
   game_set_square(g, k, f, S_ONE);
-  if (game_get_square(g, k, f) != S_ONE) return false;
+  if (game_get_square(g, k, f) != S_ONE)
+    return false;
 
   game_set_square(g, f, k, S_IMMUTABLE_ONE);
-  if (game_get_square(g, f, k) != S_IMMUTABLE_ONE) return false;
+  if (game_get_square(g, f, k) != S_IMMUTABLE_ONE)
+    return false;
 
   uint i = DEFAULT_SIZE - 2;
   uint j = DEFAULT_SIZE - 1;
 
   game_set_square(g, i, j, S_ZERO);
-  if (game_get_square(g, i, j) != S_ZERO) return false;
+  if (game_get_square(g, i, j) != S_ZERO)
+    return false;
 
   game_set_square(g, j, i, S_ONE);
-  if (game_get_square(g, j, i) != S_ONE) return false;
+  if (game_get_square(g, j, i) != S_ONE)
+    return false;
 
   uint h = DEFAULT_SIZE - 1;
   game_set_square(g, 0, h, S_ONE);
-  if (game_get_square(g, 0, h) != S_ONE) return false;
+  if (game_get_square(g, 0, h) != S_ONE)
+    return false;
 
   game_set_square(g, h, 0, S_ZERO);
-  if (game_get_square(g, h, 0) != S_ZERO) return false;
+  if (game_get_square(g, h, 0) != S_ZERO)
+    return false;
 
   game_delete(g);
   return true;
@@ -188,25 +198,30 @@ bool test_get_square(void) {
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       square square = game_get_square(g, i, j);
-      if (square != S_EMPTY) return false;
+      if (square != S_EMPTY)
+        return false;
     }
   }
   uint k = DEFAULT_SIZE / 2 - 2;
   uint f = DEFAULT_SIZE / 2 - 1;
   game_set_square(g, k, f, S_ONE);
-  if (game_get_square(g, k, f) != S_ONE) return false;
+  if (game_get_square(g, k, f) != S_ONE)
+    return false;
 
   uint i = DEFAULT_SIZE - 1;
   uint j = DEFAULT_SIZE - 2;
   game_set_square(g, i, j, S_IMMUTABLE_ONE);
-  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE) return false;
+  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE)
+    return false;
 
   uint h = DEFAULT_SIZE - 1;
   game_set_square(g, 0, h, S_IMMUTABLE_ZERO);
-  if (game_get_square(g, 0, h) != S_IMMUTABLE_ZERO) return false;
+  if (game_get_square(g, 0, h) != S_IMMUTABLE_ZERO)
+    return false;
 
   game_set_square(g, h, 0, S_ZERO);
-  if (game_get_square(g, h, 0) != S_ZERO) return false;
+  if (game_get_square(g, h, 0) != S_ZERO)
+    return false;
 
   game_delete(g);
   return true;
@@ -291,13 +306,14 @@ bool test_game_nb_rows(void) {
   return true;
 }
 /************** USAGE****************/
-void usage(int argc, char* argv[]) {
+void usage(int argc, char *argv[]) {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 /**********************************************/
-int main(int argc, char* argv[]) {
-  if (argc != 2) usage(argc, argv);
+int main(int argc, char *argv[]) {
+  if (argc != 2)
+    usage(argc, argv);
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
   bool ok = false;
   if (strcmp("dummy", argv[1]) == 0) {
@@ -326,7 +342,7 @@ int main(int argc, char* argv[]) {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }
-  if (ok){
+  if (ok) {
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
   } else {

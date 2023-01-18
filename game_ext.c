@@ -1,20 +1,20 @@
+#include "game_ext.h"
+#include "game_struct.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include "game_struct.h"
-#include "game_ext.h"
 
-game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
+game game_new_ext(uint nb_rows, uint nb_cols, square *squares, bool wrapping,
                   bool unique) {
   if (nb_rows % 2 != 0 || nb_cols % 2 != 0 || squares == NULL) {
     fprintf(stderr, "you must enter un even number for rows and column!\n");
     exit(EXIT_FAILURE);
   }
-  struct game_s* g = malloc(sizeof(struct game_s));
+  struct game_s *g = malloc(sizeof(struct game_s));
   if (g == NULL) {
     fprintf(stderr, "Not enough memory!\n");
     exit(EXIT_FAILURE);
   }
-  g->array = malloc(nb_rows * sizeof(square*));
+  g->array = malloc(nb_rows * sizeof(square *));
   if (g->array == NULL) {
     fprintf(stderr, "Not enough memory!\n");
     exit(EXIT_FAILURE);
@@ -27,8 +27,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
       k++;
     }
   }
-  queue* q = queue_new();
-  queue* p = queue_new();
+  queue *q = queue_new();
+  queue *p = queue_new();
   g->rows = nb_rows;
   g->cols = nb_cols;
   g->wrapping = wrapping;
@@ -37,13 +37,14 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
   g->q = q;
   return g;
 }
+
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         bool unique) {
   square s[nb_cols * nb_rows];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     s[i] = S_EMPTY;
   }
-  game g = game_new_ext(nb_rows, nb_cols,s, wrapping, unique);
+  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
   return g;
 }
 
@@ -101,8 +102,9 @@ void game_undo(game g) {
   g->array[data->indice_row][data->indice_col] = data->last_square;
 }
 
-// game_redo ne deplace pas le coup rejoué dans la pile undo
-// rejouer les derniers coups annulés
+/*game_redo ne déplace pas le coup rejoué dans la pile undo
+rejouer les derniers coups annulés*/
+
 void game_redo(game g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
