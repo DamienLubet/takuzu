@@ -58,47 +58,21 @@ game game_default(void) {
       S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY,
       S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
       S_EMPTY,          S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO};
-  game g = game_new(s);
+  game g = game_new(s); //créer le jeu par défaut
   return g;
 }
 
 game game_default_solution(void) {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ZERO,
-                                           S_IMMUTABLE_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ONE,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_IMMUTABLE_ONE,
-                                           S_ZERO,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO};
-  game g = game_new(s);
+  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
+    S_ZERO,             S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO,  S_ONE,
+    S_ZERO,             S_ONE,            S_ZERO,            S_ONE,
+    S_ONE,              S_ZERO,           S_ONE,             S_ZERO,
+    S_ONE,              S_IMMUTABLE_ZERO, S_ZERO,            S_ONE,
+    S_IMMUTABLE_ZERO,   S_ONE,            S_ONE,             S_IMMUTABLE_ZERO,
+    S_IMMUTABLE_ONE,    S_ZERO,           S_ZERO,            S_ONE,
+    S_ZERO,             S_ONE,            S_IMMUTABLE_ONE,   S_ZERO,
+    S_ONE,              S_IMMUTABLE_ZERO, S_ONE,             S_ZERO,
+    S_ZERO,             S_ONE,            S_ONE,             S_IMMUTABLE_ZERO};
+  game g = game_new(s); // créer la solution du jeu par défaut
   return g;
 }
