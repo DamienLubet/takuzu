@@ -201,7 +201,8 @@ bool game_is_immutable(cgame g, uint i, uint j) {
 int game_has_error(cgame g, uint i, uint j) {
   assert(g != NULL);
   int n = game_get_number(g, i, j);
-  if (n == 0) {  // pas d'erreur si case vide
+  square ns = game_get_square(g, i, j);
+  if (ns == S_EMPTY) {  // pas d'erreur si case vide
     return 0;
   }
   uint cols_u, rows_u;
@@ -267,62 +268,59 @@ int game_has_error(cgame g, uint i, uint j) {
         n == game_get_next_number(g, i, j, RIGHT, 1)) {
       return 1;
     }
+  } else {
+    // vérifie que tout 3 squares côte à côte ne soient pas identique
+    if (i == 0) {
+      if (n == game_get_next_number(g, i, j, DOWN, 1) &&
+          n == game_get_next_number(g, i, j, DOWN, 2)) {
+        return 1;
+      }
+    }
+    if (i == g->rows - 1) {
+      if (n == game_get_next_number(g, i, j, UP, 1) &&
+          n == game_get_next_number(g, i, j, UP, 2)) {
+        return 1;
+      }
+    }
+    if (j == 0) {
+      if (n == game_get_next_number(g, i, j, RIGHT, 1) &&
+          n == game_get_next_number(g, i, j, RIGHT, 2)) {
+        return 1;
+      }
+    }
+    if (j == g->cols - 1) {
+      if (n == game_get_next_number(g, i, j, LEFT, 1) &&
+          n == game_get_next_number(g, i, j, LEFT, 2)) {
+        return 1;
+      }
+    }
+    if (i > 0 && i < g->rows - 1) {
+      if (n == game_get_next_number(g, i, j, DOWN, 1) &&
+          n == game_get_next_number(g, i, j, UP, 1)) {
+        return 1;
+      }
+    }
+    if (j > 0 && j < g->cols - 1) {
+      if (n == game_get_next_number(g, i, j, LEFT, 1) &&
+          n == game_get_next_number(g, i, j, RIGHT, 1)) {
+        return 1;
+      }
+    }
   }
   // vérifie qu'il y a autant de 1 que de 0
   int cptj = 0, cpti = 0;
   for (int x = 0; x < g->rows; x++) {
-    if (game_get_number(g, x, j) != -1) {
-      if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
-        cpti++;
-      }
+    if (game_get_number(g, x, j) == game_get_number(g, i, j)) {
+      cpti++;
     }
   }
   for (int x = 0; x < g->cols; x++) {
-    if (game_get_number(g, i, x) != -1) {
-      if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
-        cptj++;
-      }
+    if (game_get_number(g, i, x) == game_get_number(g, i, j)) {
+      cptj++;
     }
   }
   if (cptj > g->cols / 2 || cpti > g->rows / 2) {
     return 1;
-  }
-  // vérifie que tout 3 squares côte à côte ne soient pas identique
-  if (i == 0) {
-    if (n == game_get_next_number(g, i, j, DOWN, 1) &&
-        n == game_get_next_number(g, i, j, DOWN, 2)) {
-      return 1;
-    }
-  }
-  if (i == g->rows - 1) {
-    if (n == game_get_next_number(g, i, j, UP, 1) &&
-        n == game_get_next_number(g, i, j, UP, 2)) {
-      return 1;
-    }
-  }
-  if (j == 0) {
-    if (n == game_get_next_number(g, i, j, RIGHT, 1) &&
-        n == game_get_next_number(g, i, j, RIGHT, 2)) {
-      return 1;
-    }
-  }
-  if (j == g->cols - 1) {
-    if (n == game_get_next_number(g, i, j, LEFT, 1) &&
-        n == game_get_next_number(g, i, j, LEFT, 2)) {
-      return 1;
-    }
-  }
-  if (i > 0 && i < g->rows - 1) {
-    if (n == game_get_next_number(g, i, j, DOWN, 1) &&
-        n == game_get_next_number(g, i, j, UP, 1)) {
-      return 1;
-    }
-  }
-  if (j > 0 && j < g->cols - 1) {
-    if (n == game_get_next_number(g, i, j, LEFT, 1) &&
-        n == game_get_next_number(g, i, j, RIGHT, 1)) {
-      return 1;
-    }
   }
   return 0;
 }

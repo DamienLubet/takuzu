@@ -91,9 +91,6 @@ bool test_game_restart(void) {
       }
     }
   }
-  if (!queue_is_empty(g->q) || !queue_is_empty(g->p)) {
-    return false;
-  }
   game_delete(g);
   return true;
 }

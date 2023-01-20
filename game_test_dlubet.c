@@ -8,16 +8,11 @@
 #include "game_aux.h"
 #include "game_ext.h"
 
-game mygame() {
-  game g = game_default();
-  game_set_square(g, 0, 0, S_ZERO);
-  return g;
-}
 
 /**************** PLAY_CHECK_MOVE ***************************/
 
 bool test_game_check_move() {
-  game g = mygame();
+  game g = game_default();
 
   if (game_check_move(g, 0, 0, S_EMPTY) == false &&
       game_check_move(g, 0, 0, S_ONE) == false &&
