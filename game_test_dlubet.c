@@ -54,7 +54,6 @@ bool test_game_has_error() {
     }
   }
   game_delete(g);
-
   // Test + de 3 square identique sur une seule ligne/colonne
   game g2 = game_new_empty();
   game_set_square(g2, 0, 0, S_ONE);
@@ -190,10 +189,12 @@ bool test_game_is_immutable() {
       if ((i == 0 && j == 1) || (i == 0 && j == 2) || (i == 2 && j == 1) ||
           (i == 2 && j == 4) || (i == 3 && j == 1) || (i == 3 && j == 2) ||
           (i == 4 && j == 2) || (i == 4 && j == 5) || (i == 5 && j == 5)) {
+        // vérifie que la fonction retourne bien true pour les IMMUTABLES
         if (game_is_immutable(g, i, j) == true) {
           test = true;
         }
       }
+      // Test qu'une case vide n'est pas immutable
       if (i == 0 && j == 0) {
         if (game_is_immutable(g, i, j) == false) {
           test2 = true;
@@ -212,8 +213,8 @@ bool test_game_is_immutable() {
 
 bool test_game_is_empty() {
   game g = game_default();
-  bool test1 = game_is_empty(g, 0, 0);
-  bool test2 = !game_is_empty(g, 0, 1);
+  bool test1 = game_is_empty(g, 0, 0);   // e 0 0
+  bool test2 = !game_is_empty(g, 0, 1);  // B 1 0
   game_set_square(g, 0, 0, S_ZERO);
   if (game_is_empty(g, 0, 0) != false) {
     game_delete(g);
@@ -397,9 +398,10 @@ bool test_game_get_next_square() {
 /**************** UNDO ***************************/
 bool testv2_game_undo() {
   game g = game_default();
-  game_play_move(g, 0, 0, S_ONE);
-  game_play_move(g, 0, 0, S_ZERO);
-  game_undo(g);
+  game_play_move(g, 0, 0, S_ONE);   // b 0 0
+  game_play_move(g, 0, 0, S_ZERO);  // w 0 0
+  game_undo(g);                     //(annulé) b 0 0
+  // vérifie que les coups sont bien annulé
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
@@ -420,6 +422,7 @@ bool testv2_game_redo() {
   game_undo(g);                     //(annulé) b 0 0
   game_undo(g);                     //(annulé) e 0 0
   game_redo(g);                     //(rejoué) b 0 0
+  // vérifie que les coups sont bien rejoué
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;

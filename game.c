@@ -62,7 +62,7 @@ bool game_equal(cgame g1, cgame g2) {
   return true;
 }
 
-void game_delete(game g) {
+void game_delete(game g) {  // supprime le jeu
   for (uint i = 0; i < g->rows; i++) {
     free(g->array[i]);
   }
@@ -106,6 +106,7 @@ int game_get_number(cgame g, uint i, uint j) {
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
   assert(g != NULL);
   square ns;
+  // option wrapping activé
   if (g->wrapping == true) {
     if (dir == UP) {
       if (i - dist == -1) {
@@ -139,6 +140,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
       }
       ns = game_get_square(g, i, j + dist);
     }
+    // option wrapping désactivé
   } else {
     if (dir == UP) {
       if (i - dist < 0) {
@@ -344,6 +346,7 @@ bool game_check_move(cgame g, uint i, uint j, square s) {
 
 void game_play_move(game g, uint i, uint j, square s) {
   assert(g != NULL);
+  // on ne peut jouer si check_move == false
   if (game_check_move(g, i, j, s) == false) {
     exit(EXIT_FAILURE);
   }
@@ -356,7 +359,9 @@ void game_play_move(game g, uint i, uint j, square s) {
   data->indice_col = j;
   data->last_square = g->array[i][j];
   data->current_square = s;
+  // on stocke les donnée dans la pile undo
   queue_push_tail(g->q, data);
+  // on vide la pile undo si non vide
   if (queue_is_empty(g->p) == false) {
     queue_clear(g->p);
   }
@@ -365,6 +370,7 @@ void game_play_move(game g, uint i, uint j, square s) {
 
 bool game_is_over(cgame g) {
   assert(g != NULL);
+  // ne doit pas avoir de case vide et d'erreur
   for (int i = 0; i < g->rows; i++) {
     for (int j = 0; j < g->cols; j++) {
       if (game_get_square(g, i, j) == S_EMPTY || game_has_error(g, i, j) != 0) {
@@ -377,6 +383,7 @@ bool game_is_over(cgame g) {
 
 void game_restart(game g) {
   assert(g != NULL);
+  // les cases S_ONE et S_ZERO deviennent vides
   for (int i = 0; i < g->rows; i++) {
     for (int j = 0; j < g->cols; j++) {
       if (game_get_square(g, i, j) == S_ONE ||
@@ -385,6 +392,7 @@ void game_restart(game g) {
       }
     }
   }
+  // vide les piles undo/redo
   queue_clear_full(g->q, free);
   queue_clear_full(g->p, free);
 }
