@@ -79,22 +79,10 @@ bool test_game_is_over(void) {
 bool test_game_restart(void) {
   /*Teste si la fonction réinitialise bien le jeu*/
   game g = game_default();
-  game_play(g);   // w 0 0
-  game_play_move(g, 0, 0, S_ONE);   // b 0 0
-  game_play_move(g, 1, 0, S_ONE);   // b 1 0
-  game_undo(g); //(annulé) b 1 0
+  game_play(g);
   game_restart(g);
-  game_redo(g);
-  if(game_get_square(g, 1, 0) == S_ONE) {
-    game_delete(g);
-    return false;
-  }
-  game_undo(g);
-  if(game_get_square(g, 0, 0) == S_ONE) {
-    game_delete(g);
-    return false;
-  }
   square s;
+  // vérifie qu'il n'y a pas de S_ONE ou de S_ZERO
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       s = game_get_square(g, i, j);
@@ -104,6 +92,24 @@ bool test_game_restart(void) {
     }
   }
   game_delete(g);
+  // vérifie que game_restart supprime l'historique
+  game g2 = game_default();
+  game_play(g2);                    // w 0 0
+  game_play_move(g2, 0, 0, S_ONE);  // b 0 0
+  game_play_move(g2, 1, 0, S_ONE);  // b 1 0
+  game_undo(g2);                    //(annulé) b 1 0
+  game_restart(g2);
+  game_redo(g2);
+  if (game_get_square(g2, 1, 0) == S_ONE) {
+    game_delete(g);
+    return false;
+  }
+  game_undo(g2);
+  if (game_get_square(g2, 0, 0) == S_ONE) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
   return true;
 }
 
