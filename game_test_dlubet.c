@@ -8,12 +8,11 @@
 #include "game_aux.h"
 #include "game_ext.h"
 
-
 /**************** PLAY_CHECK_MOVE ***************************/
 
 bool test_game_check_move() {
   game g = game_default();
-
+  game_set_square(g, 0, 0, S_ONE);  // w 0 0
   if (game_check_move(g, 0, 0, S_EMPTY) == false &&
       game_check_move(g, 0, 0, S_ONE) == false &&
       game_check_move(g, 0, 0, S_ZERO) == false) {
@@ -416,27 +415,33 @@ bool testv2_game_undo() {
 
 bool testv2_game_redo() {
   game g = game_default();
-  game_play_move(g, 0, 0, S_ONE);
-  game_play_move(g, 0, 0, S_ZERO);
-  game_undo(g);
-  game_undo(g);
-  game_redo(g);
+  game_play_move(g, 0, 0, S_ONE);   // b 0 0
+  game_play_move(g, 0, 0, S_ZERO);  // w 0 0
+  game_undo(g);                     //(annulé) b 0 0
+  game_undo(g);                     //(annulé) e 0 0
+  game_redo(g);                     //(rejoué) b 0 0
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
   }
-  game_redo(g);
+  game_redo(g);  //(rejoué) w 0 0
   if (game_get_square(g, 0, 0) != S_ZERO) {
     game_delete(g);
     return false;
   }
+  // vérifie que game_redo déplace le coup rejoué dans la pile undo
+  game_undo(g);  //(annulé) b 0 0
+  if (game_get_square(g, 0, 0) != S_ONE) {
+    game_delete(g);
+    return false;
+  }
   game_play_move(g, 0, 0, S_ONE);
+  // vérife que l'historique de redo a été effacé après un move
   game_redo(g);
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
   }
-
   game_delete(g);
   return true;
 }

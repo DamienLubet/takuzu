@@ -7,7 +7,6 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
-#include "game_struct.h"
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
@@ -80,8 +79,21 @@ bool test_game_is_over(void) {
 bool test_game_restart(void) {
   /*Teste si la fonction réinitialise bien le jeu*/
   game g = game_default();
-  game_play(g);
+  game_play(g);   // w 0 0
+  game_play_move(g, 0, 0, S_ONE);   // b 0 0
+  game_play_move(g, 1, 0, S_ONE);   // b 1 0
+  game_undo(g); //(annulé) b 1 0
   game_restart(g);
+  game_redo(g);
+  if(game_get_square(g, 1, 0) == S_ONE) {
+    game_delete(g);
+    return false;
+  }
+  game_undo(g);
+  if(game_get_square(g, 0, 0) == S_ONE) {
+    game_delete(g);
+    return false;
+  }
   square s;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
