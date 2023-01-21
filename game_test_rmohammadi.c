@@ -1,10 +1,11 @@
-#include "game.h"
-#include "game_aux.h"
-#include "game_ext.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "game.h"
+#include "game_aux.h"
+#include "game_ext.h"
 
 /***************** TEST DUMMY *********************/
 bool test_dummy(void) { return true; }
@@ -22,7 +23,7 @@ bool test_game_new(void) {
       S_IMMUTABLE_ONE, S_EMPTY,          S_EMPTY, S_IMMUTABLE_ZERO,
       S_EMPTY,         S_EMPTY,          S_EMPTY, S_EMPTY};
 
-// créer un nouveau jeu non vide et comparer avec un jeu vide
+  // créer un nouveau jeu non vide et comparer avec un jeu vide
   game g = game_new(s);
   game g2 = game_new_empty();
   if (game_equal(g, g2)) {
@@ -37,7 +38,7 @@ bool test_game_new(void) {
 
 bool test_new_empty(void) {
   game g = game_new_empty();
-//Tester tous les case du jeu pour qu'ils soient tous vides
+  // Tester tous les case du jeu pour qu'ils soient tous vides
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       square square = game_get_square(g, i, j);
@@ -55,10 +56,9 @@ bool test_game_copy(void) {
   game c;
   c = game_default();
   game g = game_copy(c);
-  //Tester si game_copy marche bien et deux jeux sont identiques
+  // Tester si game_copy marche bien et deux jeux sont identiques
   bool k = game_equal(c, g);
-  if (!k)
-    return false;
+  if (!k) return false;
   if ((game_is_unique(c) != game_is_unique(g)) ||
       (game_is_wrapping(c) != game_is_wrapping(g))) {
     game_delete(g);
@@ -79,7 +79,7 @@ bool test_game_copy(void) {
   game m = game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, s, true, true);
   game copy_m = game_copy(m);
 
-  //tester si les options du jeu sont bien copiées
+  // tester si les options du jeu sont bien copiées
   if (game_is_wrapping(copy_m) != true || game_is_unique(copy_m) != true) {
     return false;
   }
@@ -93,14 +93,13 @@ bool test_game_copy(void) {
 /*************************** TEST GAME_EQUAL***************************/
 
 bool test_game_equal(void) {
-
   game g1 = game_default();
   game g2 = game_default();
 
-//modifier une case pour que les deux jeux ne soitent pas identique
+  // modifier une case pour que les deux jeux ne soitent pas identique
   game_set_square(g1, 0, 1, S_ONE);
 
-//Vérifier les cases des deux jeux et retourner false si ils sont identiques
+  // Vérifier les cases des deux jeux et retourner false si ils sont identiques
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_square(g1, i, j) != game_get_square(g2, i, j)) {
@@ -126,7 +125,7 @@ bool test_game_delete(void) {
 
 bool test_set_square(void) {
   game g = game_default();
-//Initialiser toutes les cases de tableaux à S_EMPTY
+  // Initialiser toutes les cases de tableaux à S_EMPTY
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       game_set_square(g, i, j, S_EMPTY);
@@ -139,37 +138,32 @@ bool test_set_square(void) {
     return false;
   }
   game_delete(q);
-  //Initialiser des différents  cases avec différents valeurs et puis les tester
+  // Initialiser des différents  cases avec différents valeurs et puis les
+  // tester
 
   uint k = DEFAULT_SIZE / 2 + 1;
   uint f = DEFAULT_SIZE / 2 - 1;
   game_set_square(g, k, f, S_ONE);
-  if (game_get_square(g, k, f) != S_ONE)
-    return false;
+  if (game_get_square(g, k, f) != S_ONE) return false;
 
   game_set_square(g, f, k, S_IMMUTABLE_ONE);
-  if (game_get_square(g, f, k) != S_IMMUTABLE_ONE)
-    return false;
+  if (game_get_square(g, f, k) != S_IMMUTABLE_ONE) return false;
 
   uint i = DEFAULT_SIZE - 2;
   uint j = DEFAULT_SIZE - 1;
 
   game_set_square(g, i, j, S_ZERO);
-  if (game_get_square(g, i, j) != S_ZERO)
-    return false;
+  if (game_get_square(g, i, j) != S_ZERO) return false;
 
   game_set_square(g, j, i, S_ONE);
-  if (game_get_square(g, j, i) != S_ONE)
-    return false;
+  if (game_get_square(g, j, i) != S_ONE) return false;
 
   uint h = DEFAULT_SIZE - 1;
   game_set_square(g, 0, h, S_ONE);
-  if (game_get_square(g, 0, h) != S_ONE)
-    return false;
+  if (game_get_square(g, 0, h) != S_ONE) return false;
 
   game_set_square(g, h, 0, S_ZERO);
-  if (game_get_square(g, h, 0) != S_ZERO)
-    return false;
+  if (game_get_square(g, h, 0) != S_ZERO) return false;
 
   game_delete(g);
   return true;
@@ -179,35 +173,30 @@ bool test_set_square(void) {
 
 bool test_get_square(void) {
   game g = game_new_empty();
-  //tester si get_square marche bien avec un jeu tout vide
+  // tester si get_square marche bien avec un jeu tout vide
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       square square = game_get_square(g, i, j);
-      if (square != S_EMPTY)
-        return false;
+      if (square != S_EMPTY) return false;
     }
   }
   // Tester get_square avec différentes valeurs et différentes cases du tableau
   uint k = DEFAULT_SIZE / 2 - 2;
   uint f = DEFAULT_SIZE / 2 - 1;
   game_set_square(g, k, f, S_ONE);
-  if (game_get_square(g, k, f) != S_ONE)
-    return false;
+  if (game_get_square(g, k, f) != S_ONE) return false;
 
   uint i = DEFAULT_SIZE - 1;
   uint j = DEFAULT_SIZE - 2;
   game_set_square(g, i, j, S_IMMUTABLE_ONE);
-  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE)
-    return false;
+  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE) return false;
 
   uint h = DEFAULT_SIZE - 1;
   game_set_square(g, 0, h, S_IMMUTABLE_ZERO);
-  if (game_get_square(g, 0, h) != S_IMMUTABLE_ZERO)
-    return false;
+  if (game_get_square(g, 0, h) != S_IMMUTABLE_ZERO) return false;
 
   game_set_square(g, h, 0, S_ZERO);
-  if (game_get_square(g, h, 0) != S_ZERO)
-    return false;
+  if (game_get_square(g, h, 0) != S_ZERO) return false;
 
   game_delete(g);
   return true;
@@ -215,12 +204,11 @@ bool test_get_square(void) {
 
 /***************** TEST GAME_NEW_EXT  **************************/
 bool test_game_new_ext(void) {
-
   uint nb_cols = 8;
   uint nb_rows = 6;
   square s[nb_cols * nb_rows];
 
-  //initialiser les cases de tableaux avec S_IMMUTABLE_ONE et S_IMMUTABLE_ZERO
+  // initialiser les cases de tableaux avec S_IMMUTABLE_ONE et S_IMMUTABLE_ZERO
   for (int i = 0; i < nb_cols * nb_rows; i++) {
     if (i % 2 == 0) {
       s[i] = S_IMMUTABLE_ONE;
@@ -230,9 +218,10 @@ bool test_game_new_ext(void) {
   }
   bool wrapping = false;
   bool unique = false;
-  //Créer le jeu avec les paramètres souhaitées
+  // Créer le jeu avec les paramètres souhaitées
   game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
-  // Tester si toutes les cases de jeu sont initialisées avec S_IMMUTABLE_ONE et S_IMMUTABLE_ZERO
+  // Tester si toutes les cases de jeu sont initialisées avec S_IMMUTABLE_ONE et
+  // S_IMMUTABLE_ZERO
   for (uint i = 0; i < nb_rows; i++) {
     for (uint j = 0; j < nb_cols; j++) {
       if (game_get_square(g, i, j) == S_ONE ||
@@ -242,7 +231,7 @@ bool test_game_new_ext(void) {
       }
     }
   }
-  //Tester les paramètres de jeu si ils sont toutes correctes
+  // Tester les paramètres de jeu si ils sont toutes correctes
 
   if (game_is_wrapping(g) == true || game_is_unique(g) == true) {
     return false;
@@ -252,7 +241,6 @@ bool test_game_new_ext(void) {
 }
 /***************** TEST GAME_NEW_EMPTY_EXT ***********************/
 bool test_game_new_empty_ext(void) {
-
   uint nb_cols = 8;
   uint nb_rows = 6;
   bool wrapping = false;
@@ -292,8 +280,7 @@ void usage(int argc, char *argv[]) {
 }
 /**********************************************/
 int main(int argc, char *argv[]) {
-  if (argc != 2)
-    usage(argc, argv);
+  if (argc != 2) usage(argc, argv);
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
   bool ok = false;
   if (strcmp("dummy", argv[1]) == 0) {

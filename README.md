@@ -37,10 +37,6 @@ Ajout d'une extention (game_ext) comprennant :
 ***
 
 Sur Linux (dans le terminal):
-$ git clone git@gitlab.emi.u-bordeaux.fr:pt2/teams/tm05/takuzu-05c.git
-$ cd build
-$ cmake
-$ make
-$ ./game_text
 
+$ git clone git@gitlab.emi.u-bordeaux.fr:pt2/teams/tm05/takuzu-05c.git
 ***
