@@ -8,12 +8,12 @@
 void game_print(cgame g) {
   assert(g != NULL);
   printf("   ");
-  for (int k =0; k < g->cols ; k++){
-    printf("%d",k);
+  for (int k = 0; k < g->cols; k++) {
+    printf("%d", k);
   }
   printf("\n");
   printf("   ");
-  for (int p= 0; p < g->cols ;p++){
+  for (int p = 0; p < g->cols; p++) {
     printf("-");
   }
   printf("\n");
@@ -41,7 +41,7 @@ void game_print(cgame g) {
     printf("|\n");
   }
   printf("   ");
-  for (int p= 0; p < g->cols ;p++){
+  for (int p = 0; p < g->cols; p++) {
     printf("-");
   }
   printf("\n");
@@ -58,7 +58,7 @@ game game_default(void) {
       S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY,
       S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
       S_EMPTY,          S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO};
-  game g = game_new(s);
+  game g = game_new(s);  // créer le jeu par défaut
   return g;
 }
 
@@ -99,6 +99,7 @@ game game_default_solution(void) {
                                            S_ONE,
                                            S_ONE,
                                            S_IMMUTABLE_ZERO};
-  game g = game_new(s);
+  game g = game_new(s);  // créer la solution du jeu par défaut
   return g;
 }
+

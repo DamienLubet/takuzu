@@ -7,7 +7,6 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
-#include "game_struct.h"
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
@@ -83,6 +82,7 @@ bool test_game_restart(void) {
   game_play(g);
   game_restart(g);
   square s;
+  // vérifie qu'il n'y a pas de S_ONE ou de S_ZERO
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       s = game_get_square(g, i, j);
@@ -91,10 +91,25 @@ bool test_game_restart(void) {
       }
     }
   }
-  if (!queue_is_empty(g->q) || !queue_is_empty(g->p)) {
+  game_delete(g);
+  // vérifie que game_restart supprime l'historique
+  game g2 = game_default();
+  game_play(g2);                    // w 0 0
+  game_play_move(g2, 0, 0, S_ONE);  // b 0 0
+  game_play_move(g2, 1, 0, S_ONE);  // b 1 0
+  game_undo(g2);                    //(annulé) b 1 0
+  game_restart(g2);
+  game_redo(g2);
+  if (game_get_square(g2, 1, 0) == S_ONE) {
+    game_delete(g);
     return false;
   }
-  game_delete(g);
+  game_undo(g2);
+  if (game_get_square(g2, 0, 0) == S_ONE) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
   return true;
 }
 

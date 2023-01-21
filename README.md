@@ -12,10 +12,12 @@
 
 ### General Info
 ***
-C'est un jeu Takuzu sur terminal. C'est un jeu contenant un tableau de taille 6x6 pouvant contenir des 0 et des 1.
-Voilà les règles du jeu:
+C'est un jeu Takuzu sur terminal. C'est un jeu contenant un tableau de taille 6x6 (par défaut) pouvant contenir des 0 et des 1.
+Voici les règles du jeu:
  - il faut autant de 0 et de 1 sur chaque ligne / colonne
  - pas plus de 2 chiffres identiques côte à côte
+Pour terminer le jeu, il suffit de remplir la grille en respectant ces règles.
+Pour plus d'informations sur les commandes du jeu, tapez 'h' à son lancement.
 
 
 
@@ -26,6 +28,9 @@ Ajout d'une extention (game_ext) comprennant :
  - une règle wrapping :
      - la colonne la plus à gauche est adjacente à la colonne de droite
      - la ligne la plus en haut est adjacente à la ligne du bas
+ - 2 nouvelles fonctionnalités:
+     - annuler un coup joué
+     - rejouer un coup annulé précedemment
 ***
 
 ### Installation
