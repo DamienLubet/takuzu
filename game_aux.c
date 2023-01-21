@@ -102,4 +102,3 @@ game game_default_solution(void) {
   game g = game_new(s);  // créer la solution du jeu par défaut
   return g;
 }
-
