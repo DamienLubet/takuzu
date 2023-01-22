@@ -44,7 +44,7 @@ Sur Linux (dans le terminal):
 
 
 $ git clone git@gitlab.emi.u-bordeaux.fr:pt2/teams/tm05/takuzu-05c.git  
-$ cd build  
+$ cd takuzu-05c/build  
 $ cmake ..  
 $ make  
 $ ./game_text       (pour jouer au jeu par défaut)  
