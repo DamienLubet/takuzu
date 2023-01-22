@@ -92,24 +92,28 @@ bool test_game_restart(void) {
     }
   }
   game_delete(g);
-  // vérifie que game_restart supprime l'historique
-  game g2 = game_default();
-  game_play(g2);                    // w 0 0
-  game_play_move(g2, 0, 0, S_ONE);  // b 0 0
-  game_play_move(g2, 1, 0, S_ONE);  // b 1 0
-  game_undo(g2);                    //(annulé) b 1 0
-  game_restart(g2);
-  game_redo(g2);
-  if (game_get_square(g2, 1, 0) == S_ONE) {
+  return true;
+}
+
+// vérifie que game_restart supprime l'historique
+bool testv2_game_restart_historique() {
+  game g = game_default();
+  game_play(g);                    // w 0 0
+  game_play_move(g, 0, 0, S_ONE);  // b 0 0
+  game_play_move(g, 1, 0, S_ONE);  // b 1 0
+  game_undo(g);                    //(annulé) b 1 0
+  game_restart(g);
+  game_redo(g);
+  if (game_get_square(g, 1, 0) == S_ONE) {
     game_delete(g);
     return false;
   }
-  game_undo(g2);
-  if (game_get_square(g2, 0, 0) == S_ONE) {
-    game_delete(g2);
+  game_undo(g);
+  if (game_get_square(g, 0, 0) == S_ONE) {
+    game_delete(g);
     return false;
   }
-  game_delete(g2);
+  game_delete(g);
   return true;
 }
 
@@ -361,7 +365,8 @@ int main(int argc, char *argv[]) {
     ok = testv2_is_over_unique();
   } else if (strcmp(argv[1], "testv2_is_over_wrapping") == 0) {
     ok = testv2_is_over_wrapping();
-
+  } else if (strcmp(argv[1], "testv2_game_restart_historique") == 0) {
+    ok = testv2_game_restart_historique();
   } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);

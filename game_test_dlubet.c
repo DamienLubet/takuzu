@@ -59,10 +59,10 @@ bool test_game_has_error() {
   game_delete(g);
   // Test + de 3 square identique sur une seule ligne/colonne
   game g2 = game_new_empty();
-  game_set_square(g2, 0, 0, S_ONE);   // b 0 0
-  game_set_square(g2, 0, 1, S_ONE);   // b 0 1
-  game_set_square(g2, 0, 3, S_ONE);   // b 0 3
-  game_set_square(g2, 0, 5, S_ONE);   // b 0 5
+  game_set_square(g2, 0, 0, S_ONE);  // b 0 0
+  game_set_square(g2, 0, 1, S_ONE);  // b 0 1
+  game_set_square(g2, 0, 3, S_ONE);  // b 0 3
+  game_set_square(g2, 0, 5, S_ONE);  // b 0 5
   int cj = 0, ci = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -89,9 +89,9 @@ bool test_game_has_error() {
   game_delete(g2);
   // Test si il y a 3 squares identique côte à côte
   game g3 = game_new_empty();
-  game_set_square(g3, 0, 0, S_ONE);   // b 0 0
-  game_set_square(g3, 0, 1, S_ONE);   // b 0 1
-  game_set_square(g3, 0, 2, S_ONE);   // b 0 2
+  game_set_square(g3, 0, 0, S_ONE);  // b 0 0
+  game_set_square(g3, 0, 1, S_ONE);  // b 0 1
+  game_set_square(g3, 0, 2, S_ONE);  // b 0 2
   for (int i = 0; i < DEFAULT_SIZE - 2; i++) {
     for (int j = 0; j < DEFAULT_SIZE - 2; j++) {
       if (game_get_number(g3, i, j) == 0 &&
@@ -143,12 +143,12 @@ bool testv2_game_has_error_unique() {
   game g = game_new_empty_ext(rows, cols, false, true);
   game_set_square(g, 0, 0, S_ONE);   // b 0 0
   game_set_square(g, 0, 2, S_ONE);   // b 0 2
-  game_set_square(g, 0, 1, S_ZERO);   // w 0 1
-  game_set_square(g, 0, 3, S_ZERO);   // w 0 3
+  game_set_square(g, 0, 1, S_ZERO);  // w 0 1
+  game_set_square(g, 0, 3, S_ZERO);  // w 0 3
   game_set_square(g, 2, 0, S_ONE);   // b 2 0
   game_set_square(g, 2, 2, S_ONE);   // b 2 2
-  game_set_square(g, 2, 1, S_ZERO);   // w 2 1
-  game_set_square(g, 2, 3, S_ZERO);   // w 2 3
+  game_set_square(g, 2, 1, S_ZERO);  // w 2 1
+  game_set_square(g, 2, 3, S_ZERO);  // w 2 3
   for (int j = 0; j < cols; j++) {
     if (game_has_error(g, 2, j) == 0 && game_has_error(g, 0, j)) {
       return false;
@@ -159,12 +159,12 @@ bool testv2_game_has_error_unique() {
   game g2 = game_new_empty_ext(rows, cols, false, true);
   game_set_square(g2, 0, 0, S_ONE);   // b 0 0
   game_set_square(g2, 2, 0, S_ONE);   // b 2 0
-  game_set_square(g2, 1, 0, S_ZERO);   // w 1 0
-  game_set_square(g2, 3, 0, S_ZERO);   // w 3 0
+  game_set_square(g2, 1, 0, S_ZERO);  // w 1 0
+  game_set_square(g2, 3, 0, S_ZERO);  // w 3 0
   game_set_square(g2, 0, 1, S_ONE);   // b 0 1
   game_set_square(g2, 2, 1, S_ONE);   // b 2 1
-  game_set_square(g2, 1, 1, S_ZERO);   // w 1 1
-  game_set_square(g2, 3, 1, S_ZERO);   // w 3 1
+  game_set_square(g2, 1, 1, S_ZERO);  // w 1 1
+  game_set_square(g2, 3, 1, S_ZERO);  // w 3 1
   for (int i = 0; i < rows; i++) {
     for (int j = 0; j < 2; j++) {
       if (game_has_error(g2, i, j) == 0) {
@@ -180,9 +180,9 @@ bool testv2_game_has_error_unique() {
 bool testv2_game_has_error_wrapping() {
   uint rows = 4, cols = 4;
   game g = game_new_empty_ext(rows, cols, true, false);
-  game_set_square(g, 0, 0, S_ONE);    // b 0 0
-  game_set_square(g, 0, 1, S_ONE);    // b 0 1
-  game_set_square(g, 0, cols - 1, S_ONE);   // b 0 3
+  game_set_square(g, 0, 0, S_ONE);         // b 0 0
+  game_set_square(g, 0, 1, S_ONE);         // b 0 1
+  game_set_square(g, 0, cols - 1, S_ONE);  // b 0 3
   if (game_has_error(g, 0, 0) == 0 && game_has_error(g, 0, 1) == 0 &&
       game_has_error(g, 0, cols - 1) == 0) {
     return false;
@@ -266,7 +266,8 @@ bool test_game_get_next_number() {
       }
     }
   }
-  //Tester get_next_number avec différentes valeurs et différentes cases du tableau
+  // Tester get_next_number avec différentes valeurs et différentes cases du
+  // tableau
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);
@@ -323,7 +324,7 @@ bool test_game_get_number() {
       }
     }
   }
-  //Tester get_number avec différentes valeurs et différentes cases du tableau
+  // Tester get_number avec différentes valeurs et différentes cases du tableau
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);  // b 3 3
@@ -353,7 +354,7 @@ bool test_game_get_number() {
 
 bool test_game_get_next_square() {
   game g = game_new_empty();
-  //Test game_get_next_square pour un jeu vide
+  // Test game_get_next_square pour un jeu vide
   for (uint i = 0; i < DEFAULT_SIZE - 1; i++) {
     for (uint j = 0; j < DEFAULT_SIZE - 1; j++) {
       square square1 = game_get_next_square(g, i, j, RIGHT, 1);
@@ -375,7 +376,8 @@ bool test_game_get_next_square() {
       }
     }
   }
-  //Tester get_next_square avec différentes valeurs et différentes cases du tableau
+  // Tester get_next_square avec différentes valeurs et différentes cases du
+  // tableau
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);
@@ -403,7 +405,8 @@ bool test_game_get_next_square() {
   return true;
 }
 
-// Test game_get_next_square avec option wrapping activé// Test game_get_next_square avec option wrapping activé
+// Test game_get_next_square avec option wrapping activé// Test
+// game_get_next_square avec option wrapping activé
 bool testv2_game_get_next_square_wrapping() {
   uint cols = 8, rows = 4;
   game g = game_new_empty_ext(rows, cols, true, false);

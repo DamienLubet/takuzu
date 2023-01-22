@@ -63,7 +63,7 @@ bool game_equal(cgame g1, cgame g2) {
 }
 
 // Supprime le jeu
-void game_delete(game g) {  
+void game_delete(game g) {
   for (uint i = 0; i < g->rows; i++) {
     free(g->array[i]);
   }
@@ -358,8 +358,8 @@ void game_play_move(game g, uint i, uint j, square s) {
   }
   data->indice_row = i;
   data->indice_col = j;
-  data->last_square = g->array[i][j];  //case avant avoir joué
-  data->current_square = s;   //case après avoir joué
+  data->last_square = g->array[i][j];  // case avant avoir joué
+  data->current_square = s;            // case après avoir joué
   // on stocke les donnée dans la pile undo
   queue_push_tail(g->q, data);
   // on vide la pile undo si non vide
