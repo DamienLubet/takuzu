@@ -31,6 +31,10 @@ Ajout d'une extention (game_ext) comprennant :
  - 2 nouvelles fonctionnalités:
      - annuler un coup joué
      - rejouer un coup annulé précedemment
+
+
+Utilisation d'une structure double-ended_queue :
+    https://github.com/orel33/queue
 ***
 
 ### Installation
@@ -39,4 +43,8 @@ Ajout d'une extention (game_ext) comprennant :
 Sur Linux (dans le terminal):
 
 $ git clone git@gitlab.emi.u-bordeaux.fr:pt2/teams/tm05/takuzu-05c.git
+$ cd build
+$ cmake .. 
+$ make
+$ ./game_text       (pour jouer au jeu par défaut)
 ***

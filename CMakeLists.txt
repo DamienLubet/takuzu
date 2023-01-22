@@ -56,3 +56,7 @@ add_test(test_dlubet_test_game_get_next_number ./game_test_dlubet game_get_next_
 add_test(test_dlubet_test_game_get_next_square ./game_test_dlubet game_get_next_square)
 add_test(test_dlubet_testv2_game_redo ./game_test_dlubet game_redo)
 add_test(test_dlubet_testv2_game_undo ./game_test_dlubet game_undo)
+add_test(test_dlubet_testv2_game_has_error_wrapping ./game_test_dlubet game_has_error_wrapping)
+add_test(test_dlubet_testv2_game_has_error_unique ./game_test_dlubet game_has_error_unique)
+add_test(test_dlubet_testv2_game_get_next_square_wrapping ./game_test_dlubet game_get_next_square_wrapping)
+add_test(test_dlubet_testv2_game_get_next_number_wrapping ./game_test_dlubet game_get_next_number_wrapping)
