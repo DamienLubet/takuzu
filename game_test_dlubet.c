@@ -7,37 +7,33 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
-#include "game_struct.h"
-
-game mygame() {
-  game g = game_default();
-  game_set_square(g, 0, 0, S_ZERO);
-  return g;
-}
 
 /**************** PLAY_CHECK_MOVE ***************************/
 
 bool test_game_check_move() {
-  game g = mygame();
-
+  game g = game_default();
+  game_set_square(g, 0, 0, S_ONE);  // w 0 0
+  // Test check_move sur une case non vide et non immutable
   if (game_check_move(g, 0, 0, S_EMPTY) == false &&
       game_check_move(g, 0, 0, S_ONE) == false &&
       game_check_move(g, 0, 0, S_ZERO) == false) {
     game_delete(g);
     return false;
   }
+  // Test check_move sur un immutable
   if (game_check_move(g, 0, 1, S_EMPTY) != false &&
       game_check_move(g, 0, 1, S_ONE) != false &&
       game_check_move(g, 0, 1, S_ZERO) != false) {
     game_delete(g);
     return false;
   }
-  if (game_check_move(g, 0, 0, S_EMPTY) == false &&
-      game_check_move(g, 0, 0, S_IMMUTABLE_ONE) != false &&
+  // Test check_move si on joue un immutable
+  if (game_check_move(g, 0, 0, S_IMMUTABLE_ONE) != false &&
       game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) != false) {
     game_delete(g);
     return false;
   }
+  // Test check_move sur une case vide
   if (game_check_move(g, 0, 5, S_EMPTY) == false &&
       game_check_move(g, 0, 5, S_ONE) == false &&
       game_check_move(g, 0, 5, S_ZERO) == false) {
@@ -51,22 +47,23 @@ bool test_game_check_move() {
 /**************** HAS_ERROR ***************************/
 
 bool test_game_has_error() {
-  game g = mygame();
+  // Test si il y a pas d'erreur dans game_default
+  game g = game_default();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_has_error(g, i, j) != false) {
+      if (game_has_error(g, i, j) != 0) {
         return false;
       }
     }
   }
   game_delete(g);
+  // Test + de 3 square identique sur une seule ligne/colonne
   game g2 = game_new_empty();
-  game_set_square(g2, 0, 0, S_ONE);
-  game_set_square(g2, 0, 1, S_ONE);
-  game_set_square(g2, 0, 3, S_ONE);
-  game_set_square(g2, 0, 5, S_ONE);
-  int cj = 0;
-  int ci = 0;
+  game_set_square(g2, 0, 0, S_ONE);  // b 0 0
+  game_set_square(g2, 0, 1, S_ONE);  // b 0 1
+  game_set_square(g2, 0, 3, S_ONE);  // b 0 3
+  game_set_square(g2, 0, 5, S_ONE);  // b 0 5
+  int cj = 0, ci = 0;
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_number(g2, i, j) == 1) {
@@ -90,10 +87,11 @@ bool test_game_has_error() {
     }
   }
   game_delete(g2);
+  // Test si il y a 3 squares identique côte à côte
   game g3 = game_new_empty();
-  game_set_square(g3, 0, 0, S_ONE);
-  game_set_square(g3, 0, 1, S_ONE);
-  game_set_square(g3, 0, 2, S_ONE);
+  game_set_square(g3, 0, 0, S_ONE);  // b 0 0
+  game_set_square(g3, 0, 1, S_ONE);  // b 0 1
+  game_set_square(g3, 0, 2, S_ONE);  // b 0 2
   for (int i = 0; i < DEFAULT_SIZE - 2; i++) {
     for (int j = 0; j < DEFAULT_SIZE - 2; j++) {
       if (game_get_number(g3, i, j) == 0 &&
@@ -135,50 +133,61 @@ bool test_game_has_error() {
     }
   }
   game_delete(g3);
-  uint rows = 4;
-  uint cols = 4;
-  game g4 = game_new_empty_ext(rows, cols, false, true);
-  game_set_square(g4, 0, 0, S_ONE);
-  game_set_square(g4, 0, 2, S_ONE);
-  game_set_square(g4, 0, 1, S_ZERO);
-  game_set_square(g4, 0, 3, S_ZERO);
-  game_set_square(g4, 2, 0, S_ONE);
-  game_set_square(g4, 2, 2, S_ONE);
-  game_set_square(g4, 2, 1, S_ZERO);
-  game_set_square(g4, 2, 3, S_ZERO);
+  return true;
+}
+
+// Test has_error avec option unique activé
+bool testv2_game_has_error_unique() {
+  uint rows = 4, cols = 4;
+  // Test has_error avec option unique activé sur ligne
+  game g = game_new_empty_ext(rows, cols, false, true);
+  game_set_square(g, 0, 0, S_ONE);   // b 0 0
+  game_set_square(g, 0, 2, S_ONE);   // b 0 2
+  game_set_square(g, 0, 1, S_ZERO);  // w 0 1
+  game_set_square(g, 0, 3, S_ZERO);  // w 0 3
+  game_set_square(g, 2, 0, S_ONE);   // b 2 0
+  game_set_square(g, 2, 2, S_ONE);   // b 2 2
+  game_set_square(g, 2, 1, S_ZERO);  // w 2 1
+  game_set_square(g, 2, 3, S_ZERO);  // w 2 3
   for (int j = 0; j < cols; j++) {
-    int i = 2;
-    if (game_has_error(g4, i, j) == 0) {
+    if (game_has_error(g, 2, j) == 0 && game_has_error(g, 0, j)) {
       return false;
     }
   }
-  game_delete(g4);
-  game g5 = game_new_empty_ext(rows, cols, false, true);
-  game_set_square(g5, 0, 0, S_ONE);
-  game_set_square(g5, 2, 0, S_ONE);
-  game_set_square(g5, 1, 0, S_ZERO);
-  game_set_square(g5, 3, 0, S_ZERO);
-  game_set_square(g5, 0, 1, S_ONE);
-  game_set_square(g5, 2, 1, S_ONE);
-  game_set_square(g5, 1, 1, S_ZERO);
-  game_set_square(g5, 3, 1, S_ZERO);
+  game_delete(g);
+  // Test has_error avec option unique activé sur colonne
+  game g2 = game_new_empty_ext(rows, cols, false, true);
+  game_set_square(g2, 0, 0, S_ONE);   // b 0 0
+  game_set_square(g2, 2, 0, S_ONE);   // b 2 0
+  game_set_square(g2, 1, 0, S_ZERO);  // w 1 0
+  game_set_square(g2, 3, 0, S_ZERO);  // w 3 0
+  game_set_square(g2, 0, 1, S_ONE);   // b 0 1
+  game_set_square(g2, 2, 1, S_ONE);   // b 2 1
+  game_set_square(g2, 1, 1, S_ZERO);  // w 1 1
+  game_set_square(g2, 3, 1, S_ZERO);  // w 3 1
   for (int i = 0; i < rows; i++) {
     for (int j = 0; j < 2; j++) {
-      if (game_has_error(g5, i, j) == 0) {
+      if (game_has_error(g2, i, j) == 0) {
         return false;
       }
     }
   }
-  game_delete(g5);
-  game g6 = game_new_empty_ext(rows, cols, true, false);
-  game_set_square(g6, 0, 0, S_ONE);
-  game_set_square(g6, 0, 1, S_ONE);
-  game_set_square(g6, 0, cols - 1, S_ONE);
-  if (game_has_error(g6, 0, 0) == 0 && game_has_error(g6, 0, 1) == 0 &&
-      game_has_error(g6, 0, cols - 1) == 0) {
+  game_delete(g2);
+  return true;
+}
+
+// Test has_error avec option wrapping activé
+bool testv2_game_has_error_wrapping() {
+  uint rows = 4, cols = 4;
+  game g = game_new_empty_ext(rows, cols, true, false);
+  game_set_square(g, 0, 0, S_ONE);         // b 0 0
+  game_set_square(g, 0, 1, S_ONE);         // b 0 1
+  game_set_square(g, 0, cols - 1, S_ONE);  // b 0 3
+  if (game_has_error(g, 0, 0) == 0 && game_has_error(g, 0, 1) == 0 &&
+      game_has_error(g, 0, cols - 1) == 0) {
     return false;
   }
-  game_delete(g6);
+  game_delete(g);
   return true;
 }
 
@@ -193,10 +202,12 @@ bool test_game_is_immutable() {
       if ((i == 0 && j == 1) || (i == 0 && j == 2) || (i == 2 && j == 1) ||
           (i == 2 && j == 4) || (i == 3 && j == 1) || (i == 3 && j == 2) ||
           (i == 4 && j == 2) || (i == 4 && j == 5) || (i == 5 && j == 5)) {
+        // vérifie que la fonction retourne bien true pour les IMMUTABLES
         if (game_is_immutable(g, i, j) == true) {
           test = true;
         }
       }
+      // Test qu'une case vide n'est pas immutable
       if (i == 0 && j == 0) {
         if (game_is_immutable(g, i, j) == false) {
           test2 = true;
@@ -215,10 +226,11 @@ bool test_game_is_immutable() {
 
 bool test_game_is_empty() {
   game g = game_default();
-  bool test1 = game_is_empty(g, 0, 0);
-  bool test2 = !game_is_empty(g, 0, 1);
+  bool test1 = game_is_empty(g, 0, 0);   // e 0 0
+  bool test2 = !game_is_empty(g, 0, 1);  // B 1 0
   game_set_square(g, 0, 0, S_ZERO);
   if (game_is_empty(g, 0, 0) != false) {
+    game_delete(g);
     return false;
   }
   game_delete(g);
@@ -232,10 +244,7 @@ bool test_game_is_empty() {
 
 bool test_game_get_next_number() {
   game g = game_new_empty();
-  if (!g) {
-    fprintf(stderr, "invalid pointer in the get square !\n");
-    return false;
-  }
+  // Test game_get_next_number dans un jeu vide
   for (uint i = 0; i < DEFAULT_SIZE - 1; i++) {
     for (uint j = 0; j < DEFAULT_SIZE - 1; j++) {
       int number1 = game_get_next_number(g, i, j, RIGHT, 1);
@@ -257,6 +266,8 @@ bool test_game_get_next_number() {
       }
     }
   }
+  // Tester get_next_number avec différentes valeurs et différentes cases du
+  // tableau
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);
@@ -281,17 +292,21 @@ bool test_game_get_next_number() {
     return false;
   }
   game_delete(g);
-  uint cols = 8;
-  uint rows = 4;
-  game g1 = game_new_empty_ext(rows, cols, true, false);
-  game_set_square(g1, 0, 0, S_ONE);
-  game_set_square(g1, 0, 1, S_ONE);
-  game_set_square(g1, 0, cols - 1, S_ONE);
-  int x = game_get_next_number(g1, 0, cols - 2, RIGHT, 2);
+  return true;
+}
+
+// Test game_get_next_number avec option wrapping activé
+bool testv2_game_get_next_number_wrapping() {
+  uint cols = 8, rows = 4;
+  game g = game_new_empty_ext(rows, cols, true, false);
+  game_set_square(g, 0, 0, S_ONE);
+  game_set_square(g, 0, 1, S_ONE);
+  game_set_square(g, 0, cols - 1, S_ONE);
+  int x = game_get_next_number(g, 0, cols - 2, RIGHT, 2);
   if (x != 1) {
     return false;
   }
-  game_delete(g1);
+  game_delete(g);
   return true;
 }
 
@@ -299,36 +314,35 @@ bool test_game_get_next_number() {
 
 bool test_game_get_number() {
   game g = game_new_empty();
-  if (!g) {
-    fprintf(stderr, "invalid pointer in the get square !\n");
-    return false;
-  }
+  // Test game_get_number dans un jeu vide
   for (uint i = 0; i < DEFAULT_SIZE; i++) {
     for (uint j = 0; j < DEFAULT_SIZE; j++) {
       int number = game_get_number(g, i, j);
       if (number != -1) {
+        game_delete(g);
         return false;
       }
     }
   }
+  // Tester get_number avec différentes valeurs et différentes cases du tableau
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
-  game_set_square(g, k, f, S_ONE);
+  game_set_square(g, k, f, S_ONE);  // b 3 3
   if (game_get_number(g, k, f) != 1) {
     return false;
   }
   uint i = DEFAULT_SIZE - 1;
   uint j = DEFAULT_SIZE - 1;
-  game_set_square(g, i, j, S_IMMUTABLE_ONE);
+  game_set_square(g, i, j, S_IMMUTABLE_ONE);  // B 5 5
   if (game_get_number(g, i, j) != 1) {
     return false;
   }
   uint h = DEFAULT_SIZE - 1;
-  game_set_square(g, 0, h, S_IMMUTABLE_ZERO);
+  game_set_square(g, 0, h, S_IMMUTABLE_ZERO);  // W 0 5
   if (game_get_number(g, 0, h) != 0) {
     return false;
   }
-  game_set_square(g, h, 0, S_ZERO);
+  game_set_square(g, h, 0, S_ZERO);  // w 5 0
   if (game_get_number(g, h, 0) != 0) {
     return false;
   }
@@ -340,10 +354,7 @@ bool test_game_get_number() {
 
 bool test_game_get_next_square() {
   game g = game_new_empty();
-  if (!g) {
-    fprintf(stderr, "invalid pointer in the get square !\n");
-    return false;
-  }
+  // Test game_get_next_square pour un jeu vide
   for (uint i = 0; i < DEFAULT_SIZE - 1; i++) {
     for (uint j = 0; j < DEFAULT_SIZE - 1; j++) {
       square square1 = game_get_next_square(g, i, j, RIGHT, 1);
@@ -365,6 +376,8 @@ bool test_game_get_next_square() {
       }
     }
   }
+  // Tester get_next_square avec différentes valeurs et différentes cases du
+  // tableau
   uint k = DEFAULT_SIZE / 2;
   uint f = DEFAULT_SIZE / 2;
   game_set_square(g, k, f, S_ONE);
@@ -389,26 +402,32 @@ bool test_game_get_next_square() {
     return false;
   }
   game_delete(g);
-  uint cols = 8;
-  uint rows = 4;
-  game g1 = game_new_empty_ext(rows, cols, true, false);
-  game_set_square(g1, 0, 0, S_ONE);
-  game_set_square(g1, 0, 1, S_ONE);
-  game_set_square(g1, 0, cols - 1, S_ONE);
-  square x = game_get_next_square(g1, rows - 1, 0, DOWN, 1);
+  return true;
+}
+
+// Test game_get_next_square avec option wrapping activé// Test
+// game_get_next_square avec option wrapping activé
+bool testv2_game_get_next_square_wrapping() {
+  uint cols = 8, rows = 4;
+  game g = game_new_empty_ext(rows, cols, true, false);
+  game_set_square(g, 0, 0, S_ONE);         // w 0 0
+  game_set_square(g, 0, 1, S_ONE);         // w 0 1
+  game_set_square(g, 0, cols - 1, S_ONE);  // w 0 7
+  square x = game_get_next_square(g, rows - 1, 0, DOWN, 1);
   if (x != S_ONE) {
     return false;
   }
-  game_delete(g1);
+  game_delete(g);
   return true;
 }
 
 /**************** UNDO ***************************/
 bool testv2_game_undo() {
   game g = game_default();
-  game_play_move(g, 0, 0, S_ONE);
-  game_play_move(g, 0, 0, S_ZERO);
-  game_undo(g);
+  game_play_move(g, 0, 0, S_ONE);   // b 0 0
+  game_play_move(g, 0, 0, S_ZERO);  // w 0 0
+  game_undo(g);                     //(annulé) b 0 0
+  // vérifie que les coups sont bien annulé
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
@@ -424,45 +443,47 @@ bool testv2_game_undo() {
 
 bool testv2_game_redo() {
   game g = game_default();
-  game_play_move(g, 0, 0, S_ONE);
-  game_play_move(g, 0, 0, S_ZERO);
-  int k = queue_length(g->q);
-  game_undo(g);
-  game_undo(g);
-  game_redo(g);
+  game_play_move(g, 0, 0, S_ONE);   // b 0 0
+  game_play_move(g, 0, 0, S_ZERO);  // w 0 0
+  game_undo(g);                     //(annulé) b 0 0
+  game_undo(g);                     //(annulé) e 0 0
+  game_redo(g);                     //(rejoué) b 0 0
+  // vérifie que les coups sont bien rejoué
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
   }
-  game_redo(g);
-  int j = queue_length(g->q);
-  if (j != k) {
-    return false;
-  }
+  game_redo(g);  //(rejoué) w 0 0
   if (game_get_square(g, 0, 0) != S_ZERO) {
     game_delete(g);
     return false;
   }
+  // vérifie que game_redo déplace le coup rejoué dans la pile undo
+  game_undo(g);  //(annulé) b 0 0
+  if (game_get_square(g, 0, 0) != S_ONE) {
+    game_delete(g);
+    return false;
+  }
   game_play_move(g, 0, 0, S_ONE);
+  // vérife que l'historique de redo a été effacé après un move
   game_redo(g);
   if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
   }
-
   game_delete(g);
   return true;
 }
 /**************** USAGE ***************************/
 
-void usage(int argc, char* argv[]) {
+void usage(int argc, char *argv[]) {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
 
 /************************************************/
 
-bool test_dummy(char* c) {
+bool test_dummy(char *c) {
   if (c[0] == 'd') {
     if (c[1] == 'u') {
       if (c[2] == 'm') {
@@ -479,7 +500,7 @@ bool test_dummy(char* c) {
 
 /******************main**************************/
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
   if (argc == 1) {
     usage(argc, argv);
   }
@@ -493,14 +514,22 @@ int main(int argc, char* argv[]) {
     ok = test_game_is_immutable();
   } else if (strcmp("game_has_error", argv[1]) == 0) {
     ok = test_game_has_error();
+  } else if (strcmp("game_has_error_unique", argv[1]) == 0) {
+    ok = testv2_game_has_error_unique();
+  } else if (strcmp("game_has_error_wrapping", argv[1]) == 0) {
+    ok = testv2_game_has_error_wrapping();
   } else if (strcmp("game_check_move", argv[1]) == 0) {
     ok = test_game_check_move();
   } else if (strcmp("game_get_number", argv[1]) == 0) {
     ok = test_game_get_number();
   } else if (strcmp("game_get_next_number", argv[1]) == 0) {
     ok = test_game_get_next_number();
+  } else if (strcmp("game_get_next_number_wrapping", argv[1]) == 0) {
+    ok = testv2_game_get_next_number_wrapping();
   } else if (strcmp("game_get_next_square", argv[1]) == 0) {
     ok = test_game_get_next_square();
+  } else if (strcmp("game_get_next_square_wrapping", argv[1]) == 0) {
+    ok = testv2_game_get_next_square_wrapping();
   } else if (strcmp("game_undo", argv[1]) == 0) {
     ok = testv2_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {

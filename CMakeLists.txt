@@ -29,6 +29,7 @@ add_test(test_dboujnane_test_game_is_wrapping ./game_test_dboujnane test_game_is
 add_test(test_dboujnane_test_game_is_unique ./game_test_dboujnane test_game_is_unique)
 add_test(test_dboujnane_testv2_is_over_unique ./game_test_dboujnane testv2_is_over_unique)
 add_test(test_dboujnane_testv2_is_over_wrapping ./game_test_dboujnane testv2_is_over_wrapping)
+add_test(test_dboujnane_testv2_game_restart_historique ./game_test_dboujnane testv2_game_restart_historique)
 
 
 add_test(test_rmohammadi_dummy ./game_test_rmohammadi dummy)
@@ -46,6 +47,7 @@ add_test(test_rmohammadi_game_nb_rows ./game_test_rmohammadi game_nb_rows)
 
 
 
+
 add_test(test_dlubet_dummy ./game_test_dlubet dummy)
 add_test(test_dlubet_test_game_is_empty ./game_test_dlubet game_is_empty)
 add_test(test_dlubet_test_game_is_immutable ./game_test_dlubet game_is_immutable)
@@ -56,3 +58,7 @@ add_test(test_dlubet_test_game_get_next_number ./game_test_dlubet game_get_next_
 add_test(test_dlubet_test_game_get_next_square ./game_test_dlubet game_get_next_square)
 add_test(test_dlubet_testv2_game_redo ./game_test_dlubet game_redo)
 add_test(test_dlubet_testv2_game_undo ./game_test_dlubet game_undo)
+add_test(test_dlubet_testv2_game_has_error_wrapping ./game_test_dlubet game_has_error_wrapping)
+add_test(test_dlubet_testv2_game_has_error_unique ./game_test_dlubet game_has_error_unique)
+add_test(test_dlubet_testv2_game_get_next_square_wrapping ./game_test_dlubet game_get_next_square_wrapping)
+add_test(test_dlubet_testv2_game_get_next_number_wrapping ./game_test_dlubet game_get_next_number_wrapping)
