@@ -3,11 +3,16 @@
 #include "game_ext.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 
 
 game game_load(char *filename){
+    FILE *f = fopen(filename, "w");
+    if(f == NULL){
+        exit(EXIT_FAILURE);
+    }
     uint nb_rows, nb_cols, wrapping_int, unique_int;
-    fscanf(filename, "%u %u %u %u\n", nb_rows, nb_cols, wrapping_int, unique_int);
+    fscanf(f, "%u %u %u %u\n", nb_rows, nb_cols, wrapping_int, unique_int);
     /*initialisation de wrapping et unique*/
     if(wrapping_int == 0){
         bool wrapping = false;
@@ -23,7 +28,7 @@ game game_load(char *filename){
     char c;
     square s[nb_rows*nb_cols];
     for(uint i=0; i<nb_rows*nb_cols; i++){
-        fscanf(filename, "%s", c);
+        fscanf(f, "%s", c);
         if(c == 'e'){
             s[i] = S_EMPTY;
         }
