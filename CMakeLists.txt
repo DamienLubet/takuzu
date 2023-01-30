@@ -18,6 +18,11 @@ target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
 target_link_libraries(game_test_dlubet game)
 
+# file copy
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/yourFile DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+# folder copy
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/yourFolder/ DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/yourFolder/)
+
 add_test(test_dboujnane_test_game_play_move ./game_test_dboujnane test_game_play_move)
 add_test(test_dboujnane_test_game_default ./game_test_dboujnane test_game_default)
 add_test(test_dboujnane_test_game_default_solution ./game_test_dboujnane test_game_default_solution)

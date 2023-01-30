@@ -330,7 +330,7 @@ int game_has_error(cgame g, uint i, uint j) {
 
 bool game_check_move(cgame g, uint i, uint j, square s) {
   assert(g != NULL);
-  if (i < 0 || i > g->rows || j < 0 || j > g->cols) {
+  if (i < 0 || i >= g->rows || j < 0 || j >= g->cols) {
     return false;
   }
   // on ne peut jouer un immutable
@@ -364,7 +364,7 @@ void game_play_move(game g, uint i, uint j, square s) {
   queue_push_tail(g->q, data);
   // on vide la pile undo si non vide
   if (queue_is_empty(g->p) == false) {
-    queue_clear(g->p);
+    queue_clear_full(g->p, free);
   }
   g->array[i][j] = s;
 }
