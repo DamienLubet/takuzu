@@ -5,17 +5,24 @@
 #include "game_aux.h"
 #include "game_ext.h"
 
-int main(void) {
-  game game_g = game_default();
+int main(int argc, char *argv[]) {
+  game game_g = NULL;
+  if (argc == 2) {
+    char *file = argv[1];
+    game_g = game_load(file);
+  } else {
+    game_g = game_default();
+  }
   bool res = game_is_over(game_g);
   char c;
+  char string[50];
   unsigned int i = 0, j = 0;
   bool check;
   while (res == false) {
     game_print(game_g);
     printf("> ? [h for help]\n");
     scanf(" %c", &c);
-    if (c == 'h' || c == 'r' || c == 'q' || c == 'z' || c == 'y') {
+    if (c == 'h' || c == 'r' || c == 'q' || c == 'z' || c == 'y' || c == 's') {
       if (c == 'h') {
         printf("> action: help\n");
         printf("- press 'w <i> <j>' to put a zero/white at square (i, j)\n");
@@ -25,6 +32,7 @@ int main(void) {
         printf("- press 'q' to quit\n");
         printf("- press 'z' to cancel last move\n");
         printf("- press 'y' to replay last move cancel\n");
+        printf("- press 's <filename>' to save current game state");
       }
       if (c == 'r') {
         printf("> action: restart\n");
@@ -44,6 +52,15 @@ int main(void) {
         printf("> action: replay last move cancel\n");
         game_redo(game_g);
       }
+      if (c == 's') {
+        if (scanf("%s", string)) {
+          char *filename_to_save = string;
+          game_save(game_g, filename_to_save);
+        } else {
+          printf(" Enter <filename>");
+        }
+      }
+
     } else {
       scanf("%d %d", &i, &j);
       if (c == 'w' || c == 'b' || c == 'e') {
