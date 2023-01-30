@@ -14,6 +14,13 @@ game game_load(char *filename) {
   uint nb_rows, nb_cols, wrapping_int, unique_int;
   fscanf(f, "%u %u %u %u\n", nb_rows, nb_cols, wrapping_int, unique_int);
 
+  if (nb_rows <= 0 || nb_cols <= 0 || wrapping_int != 0 || wrapping_int != 1 || unique_int != 0 || unique_int !=  1) {
+    printf("invalid game parameters in the file !");
+    printf("you start the default game !");
+    game game_g = game_default();
+    return game_g;
+  }
+
   /*initialisation de la grille du jeu*/
   char c;
   square s[nb_rows * nb_cols];
