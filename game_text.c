@@ -58,7 +58,7 @@ int main(int argc, char *argv[]) {
           char *filename_to_save = string;
           game_save(game_g, filename_to_save);
         } else {
-          printf(" Enter <filename>");
+          printf(" Enter:  s <filename> \n");
         }
       }
 

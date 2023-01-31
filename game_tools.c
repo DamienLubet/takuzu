@@ -8,16 +8,16 @@
 #include <stdlib.h>
 
 game game_load(char *filename) {
-  FILE *f = fopen(filename, "w");
+  FILE *f = fopen(filename, "r");
   if (f == NULL) {
     exit(EXIT_FAILURE);
   }
   uint nb_rows, nb_cols, wrapping_int, unique_int;
-  fscanf(f, "%u %u %u %u\n", nb_rows, nb_cols, wrapping_int, unique_int);
+  fscanf(f, "%u %u %u %u\n", &nb_rows, &nb_cols, &wrapping_int, &unique_int);
 
-  if (nb_rows <= 0 || nb_cols <= 0 || wrapping_int != 0 || wrapping_int != 1 || unique_int != 0 || unique_int !=  1) {
-    printf("invalid game parameters in the file !");
-    printf("you start the default game !");
+  if (nb_rows <= 0 || nb_cols <= 0 ) {
+    printf("invalid game parameters in the file !\n");
+    printf("you start the default game !\n");
     game game_g = game_default();
     return game_g;
   }
@@ -26,26 +26,24 @@ game game_load(char *filename) {
   char c;
   square s[nb_rows * nb_cols];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
-    fscanf(f, "%s", c);
+    fscanf(f, "%c", &c);
     if (c == 'e') {
       s[i] = S_EMPTY;
-    }
-    if (c == 'w') {
+    }else if (c == 'w') {
       s[i] = S_ZERO;
-    }
-    if (c == 'b') {
+    }else if (c == 'b') {
       s[i] = S_ONE;
-    }
-    if (c == 'W') {
+    }else if (c == 'W') {
       s[i] = S_IMMUTABLE_ZERO;
-    }
-    if (c == 'B') {
+    }else if (c == 'B') {
       s[i] = S_IMMUTABLE_ONE;
+    }else{
+      printf("Error in the Square %d !\n" , i);
     }
   }
   /*initialise le jeu*/
-  game g = game_new_ext(nb_rows, nb_cols, s, wrapping_int, unique_int);
-  return g;
+  game game_g= game_new_ext(nb_rows, nb_cols, s, wrapping_int, unique_int);
+  return game_g;
 }
 
 void game_save(cgame g, char *filename){
