@@ -13,8 +13,11 @@ game game_load(char *filename) {
     exit(EXIT_FAILURE);
   }
   uint nb_rows, nb_cols, wrapping_int, unique_int;
+
+  /*récoupérer les détails de jeu qui sont dans la première ligne */
   fscanf(f, "%u %u %u %u\n", &nb_rows, &nb_cols, &wrapping_int, &unique_int);
 
+/* si les paramètres ne sont pas valides on commence le jeu par default*/
   if (nb_rows <= 0 || nb_cols <= 0 ) {
     printf("invalid game parameters in the file !\n");
     printf("you start the default game !\n");
@@ -27,6 +30,7 @@ game game_load(char *filename) {
   uint k = 0 ;
   square s[nb_rows * nb_cols];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
+    /* Pour sauter de ligne dans le file  */
     k++;
     if (k == nb_rows){
       fscanf(f, "%c\n", &c);
