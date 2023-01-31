@@ -24,9 +24,16 @@ game game_load(char *filename) {
 
   /*initialisation de la grille du jeu*/
   char c;
+  uint k = 0 ;
   square s[nb_rows * nb_cols];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
-    fscanf(f, "%c", &c);
+    k++;
+    if (k == nb_rows){
+      fscanf(f, "%c\n", &c);
+      k= 0;
+    }else{
+      fscanf(f, "%c", &c);
+    }
     if (c == 'e') {
       s[i] = S_EMPTY;
     }else if (c == 'w') {
