@@ -64,3 +64,4 @@ add_test(test_dlubet_testv2_game_has_error_wrapping ./game_test_dlubet game_has_
 add_test(test_dlubet_testv2_game_has_error_unique ./game_test_dlubet game_has_error_unique)
 add_test(test_dlubet_testv2_game_get_next_square_wrapping ./game_test_dlubet game_get_next_square_wrapping)
 add_test(test_dlubet_testv2_game_get_next_number_wrapping ./game_test_dlubet game_get_next_number_wrapping)
+add_test(test_dlubet_test_game_save ./game_test_dlubet game_save)

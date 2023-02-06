@@ -7,6 +7,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_tools.h"
 
 /**************** PLAY_CHECK_MOVE ***************************/
 
@@ -474,6 +475,37 @@ bool testv2_game_redo() {
   game_delete(g);
   return true;
 }
+
+/**************** SAVE ***************************/
+
+bool test_game_save(){
+  // Sauvegarde avec jeu par défaut
+  game gdefault = game_default();
+  game_save(gdefault, "default_save.txt");
+  game default_save = game_load("default_save.txt");
+
+  // Sauvegarde avec solution du jeu par défaut
+  game default_solution = game_default_solution();
+  game_save(default_solution, "default_solution_save.txt");
+  game default_solution_save = game_load("default_solution_save.txt");
+
+  if( !game_equal(gdefault, default_save) || !game_equal(default_solution, default_solution_save)){
+    game_delete(default_save);
+    game_delete(gdefault);
+    game_delete(default_solution);
+    game_delete(default_solution_save);
+  
+    return false;
+  }
+  game_delete(default_save);
+  game_delete(gdefault);
+  game_delete(default_solution);
+  game_delete(default_solution_save);
+  return true;
+}
+
+
+
 /**************** USAGE ***************************/
 
 void usage(int argc, char *argv[]) {
@@ -534,7 +566,10 @@ int main(int argc, char *argv[]) {
     ok = testv2_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {
     ok = testv2_game_redo();
-  } else {
+  } 
+  else if (strcmp("game_save", argv[1]) == 0) {
+    ok = test_game_save();
+  }  else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }
