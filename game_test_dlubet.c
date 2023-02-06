@@ -478,7 +478,7 @@ bool testv2_game_redo() {
 
 /**************** SAVE ***************************/
 
-bool test_game_save(){
+bool test_game_save() {
   // Sauvegarde avec jeu par défaut
   game gdefault = game_default();
   game_save(gdefault, "default_save.txt");
@@ -489,12 +489,13 @@ bool test_game_save(){
   game_save(default_solution, "default_solution_save.txt");
   game default_solution_save = game_load("default_solution_save.txt");
 
-  if( !game_equal(gdefault, default_save) || !game_equal(default_solution, default_solution_save)){
+  if (!game_equal(gdefault, default_save) ||
+      !game_equal(default_solution, default_solution_save)) {
     game_delete(default_save);
     game_delete(gdefault);
     game_delete(default_solution);
     game_delete(default_solution_save);
-  
+
     return false;
   }
   game_delete(default_save);
@@ -503,8 +504,6 @@ bool test_game_save(){
   game_delete(default_solution_save);
   return true;
 }
-
-
 
 /**************** USAGE ***************************/
 
@@ -566,10 +565,9 @@ int main(int argc, char *argv[]) {
     ok = testv2_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {
     ok = testv2_game_redo();
-  } 
-  else if (strcmp("game_save", argv[1]) == 0) {
+  } else if (strcmp("game_save", argv[1]) == 0) {
     ok = test_game_save();
-  }  else {
+  } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }

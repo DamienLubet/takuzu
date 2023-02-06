@@ -55,7 +55,8 @@ int main(int argc, char *argv[]) {
         game_redo(game_g);
       }
       if (c == 's') {
-        /* la command s avec le nom de fichier dans laquelle on va souvegarder le jeu sionon le message d'erreur */
+        /* la command s avec le nom de fichier dans laquelle on va souvegarder
+         * le jeu sionon le message d'erreur */
         if (scanf("%s", string)) {
           char *filename_to_save = string;
           game_save(game_g, filename_to_save);
