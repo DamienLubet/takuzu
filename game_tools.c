@@ -1,11 +1,12 @@
 #include "game_tools.h"
-#include "game_aux.h"
-#include "game_ext.h"
-#include "game.h"
-#include "game_struct.h"
 
 #include <stdio.h>
 #include <stdlib.h>
+
+#include "game.h"
+#include "game_aux.h"
+#include "game_ext.h"
+#include "game_struct.h"
 
 game game_load(char *filename) {
   FILE *f = fopen(filename, "r");
@@ -54,37 +55,38 @@ game game_load(char *filename) {
   }
   /*initialise le jeu*/
   game game_g= game_new_ext(nb_rows, nb_cols, s, wrapping_int, unique_int);
+  fclose(f);
   return game_g;
 }
 
-void game_save(cgame g, char *filename){
-    FILE* f = fopen(filename, "w");
-    if (f == NULL) {
-        exit(EXIT_FAILURE);
+void game_save(cgame g, char *filename) {
+  FILE *f = fopen(filename, "w");
+  if (f == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  int wrapping = (int)g->wrapping;
+  int unique = (int)g->unique;
+  fprintf(f, "%d %d %d %d\n", g->rows, g->cols, wrapping, unique);
+  for (int i = 0; i < g->rows; i++) {
+    for (int j = 0; j < g->cols; j++) {
+      square square = game_get_square(g, i, j);
+      if (square == S_EMPTY) {
+        fprintf(f, "e");
+      }
+      if (square == S_ONE) {
+        fprintf(f, "b");
+      }
+      if (square == S_ZERO) {
+        fprintf(f, "w");
+      }
+      if (square == S_IMMUTABLE_ONE) {
+        fprintf(f, "B");
+      }
+      if (square == S_IMMUTABLE_ZERO) {
+        fprintf(f, "W");
+      }
     }
-    int wrapping = (int) g->wrapping;
-    int unique = (int) g->unique;
-    fprintf(f, "%d %d %d %d\n", g->rows, g->cols, wrapping, unique);
-    for(int i = 0; i < g->rows; i++){
-        for(int j = 0; j < g-> cols; j++){
-            square square = game_get_square(g, i, j);
-            if (square == S_EMPTY){
-                fprintf(f, "e");
-            }
-            if (square == S_ONE){
-                fprintf(f, "b");
-            }
-            if (square == S_ZERO){
-                fprintf(f, "w");
-            }
-            if (square == S_IMMUTABLE_ONE) {
-                fprintf(f, "B");
-            }
-            if (square == S_IMMUTABLE_ZERO) {
-                fprintf(f, "W");
-            }
-        }
-        fprintf(f, "\n");
-    }
-    fclose(f);
+    fprintf(f, "\n");
+  }
+  fclose(f);
 }
