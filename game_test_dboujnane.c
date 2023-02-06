@@ -7,6 +7,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_tools.h"
 
 void game_play(game g) { game_play_move(g, 0, 0, S_ZERO); }
 
@@ -337,6 +338,45 @@ bool testv2_is_over_wrapping(void) { /*Teste si la fonction game_is_over prend
   return true;
 }
 
+bool test_game_load_default(void){
+  game g = game_default();
+  game_save(g, "default.txt");
+  game defaut = game_load("default.txt");
+    if(game_nb_rows(g) != game_nb_rows(defaut) || game_nb_cols(g) != game_nb_cols(defaut) || game_is_wrapping(g) != game_is_wrapping(defaut) || game_is_unique(g) != game_is_unique(defaut)){
+    return false;
+  }
+  for(uint i=0; i<game_nb_rows(g); i++){
+    for(uint j=0; j<game_nb_cols(g); j++){
+      if(game_get_square(g, i, j) != game_get_square(defaut, i, j)){
+        return false;
+      }
+    }
+  }
+  game_delete(defaut);
+  game_delete(g);
+  return true;
+}
+
+/*Teste si le jeu a bien chargé le fichier*/
+bool test_game_load_solution(void){
+  game solve = game_default_solution();
+  game_save(solve, "solution.txt");
+  game g = game_load("solution.txt");
+  if(game_nb_rows(g) != game_nb_rows(solve) || game_nb_cols(g) != game_nb_cols(solve) || game_is_wrapping(g) != game_is_wrapping(solve) || game_is_unique(g) != game_is_unique(solve)){
+    return false;
+  }
+  for(uint i=0; i<game_nb_rows(g); i++){
+    for(uint j=0; j<game_nb_cols(g); j++){
+      if(game_get_square(g, i, j) != game_get_square(solve, i, j)){
+        return false;
+      }
+    }
+  }
+  game_delete(solve);
+  game_delete(g);
+  return true;
+}
+
 int main(int argc, char *argv[]) {
   if (argc < 2) {
     fprintf(stderr, "Invalid parameters\n");
@@ -367,6 +407,10 @@ int main(int argc, char *argv[]) {
     ok = testv2_is_over_wrapping();
   } else if (strcmp(argv[1], "testv2_game_restart_historique") == 0) {
     ok = testv2_game_restart_historique();
+  } else if (strcmp(argv[1], "test_game_load_default") == 0){
+    ok = test_game_load_default();
+  }  else if (strcmp(argv[1], "test_game_load_solution") == 0){
+    ok = test_game_load_solution();
   } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);

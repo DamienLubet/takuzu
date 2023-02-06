@@ -18,11 +18,6 @@ target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
 target_link_libraries(game_test_dlubet game)
 
-# file copy
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/yourFile DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-# folder copy
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/yourFolder/ DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/yourFolder/)
-
 add_test(test_dboujnane_test_game_play_move ./game_test_dboujnane test_game_play_move)
 add_test(test_dboujnane_test_game_default ./game_test_dboujnane test_game_default)
 add_test(test_dboujnane_test_game_default_solution ./game_test_dboujnane test_game_default_solution)
@@ -35,6 +30,8 @@ add_test(test_dboujnane_test_game_is_unique ./game_test_dboujnane test_game_is_u
 add_test(test_dboujnane_testv2_is_over_unique ./game_test_dboujnane testv2_is_over_unique)
 add_test(test_dboujnane_testv2_is_over_wrapping ./game_test_dboujnane testv2_is_over_wrapping)
 add_test(test_dboujnane_testv2_game_restart_historique ./game_test_dboujnane testv2_game_restart_historique)
+add_test(test_dboujnane_test_game_load_default ./game_test_dboujnane test_game_load_default)
+add_test(test_dboujnane_test_game_load_solution ./game_test_dboujnane test_game_load_solution)
 
 
 add_test(test_rmohammadi_dummy ./game_test_rmohammadi dummy)
