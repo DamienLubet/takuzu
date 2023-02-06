@@ -18,8 +18,8 @@ game game_load(char *filename) {
   /*récoupérer les détails de jeu qui sont dans la première ligne */
   fscanf(f, "%u %u %u %u\n", &nb_rows, &nb_cols, &wrapping_int, &unique_int);
 
-/* si les paramètres ne sont pas valides on commence le jeu par default*/
-  if (nb_rows <= 0 || nb_cols <= 0 ) {
+  /* si les paramètres ne sont pas valides on commence le jeu par default*/
+  if (nb_rows <= 0 || nb_cols <= 0 || nb_rows >= 10 || nb_cols >= 10) {
     printf("invalid game parameters in the file !\n");
     printf("you start the default game !\n");
     game game_g = game_default();
@@ -28,33 +28,33 @@ game game_load(char *filename) {
 
   /*initialisation de la grille du jeu*/
   char c;
-  uint k = 0 ;
+  uint k = 0;
   square s[nb_rows * nb_cols];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     /* Pour sauter de ligne dans le file  */
     k++;
-    if (k == nb_rows){
+    if (k == nb_rows) {
       fscanf(f, "%c\n", &c);
-      k= 0;
-    }else{
+      k = 0;
+    } else {
       fscanf(f, "%c", &c);
     }
     if (c == 'e') {
       s[i] = S_EMPTY;
-    }else if (c == 'w') {
+    } else if (c == 'w') {
       s[i] = S_ZERO;
-    }else if (c == 'b') {
+    } else if (c == 'b') {
       s[i] = S_ONE;
-    }else if (c == 'W') {
+    } else if (c == 'W') {
       s[i] = S_IMMUTABLE_ZERO;
-    }else if (c == 'B') {
+    } else if (c == 'B') {
       s[i] = S_IMMUTABLE_ONE;
-    }else{
-      printf("Error in the Square %d !\n" , i);
+    } else {
+      printf("Error in the Square %d !\n", i);
     }
   }
   /*initialise le jeu*/
-  game game_g= game_new_ext(nb_rows, nb_cols, s, wrapping_int, unique_int);
+  game game_g = game_new_ext(nb_rows, nb_cols, s, wrapping_int, unique_int);
   fclose(f);
   return game_g;
 }
