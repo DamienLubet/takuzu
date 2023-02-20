@@ -33,7 +33,7 @@ game game_load(char *filename) {
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     /* Pour sauter de ligne dans le file  */
     k++;
-    if (k == nb_rows) {
+    if (k == nb_cols) {
       fscanf(f, "%c\n", &c);
       k = 0;
     } else {
@@ -58,6 +58,7 @@ game game_load(char *filename) {
   fclose(f);
   return game_g;
 }
+
 
 void game_save(cgame g, char *filename) {
   FILE *f = fopen(filename, "w");
