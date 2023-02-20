@@ -92,9 +92,33 @@ void game_save(cgame g, char *filename) {
 }
 
 bool game_solve(game g){
+  game g_solve = game_copy(g);
+  int coup;
+  square s;
+  while(!game_is_over(g_solve)){
+    for(uint i=0; i<g->rows; i++){
+      for(uint j=0; j<g->cols; j++){
+        coup = rand() % 1;
+        if(coup == 0){
+          s = S_ZERO;
+        }else{
+          s = S_ONE;
+        }
+        if(game_check_move(g_solve, i, j, s)){
+          if(game_has_error(g, i, j) == 0){
+            game_set_square(g, i, j, s);
+          }
+        }
+      }
+    }
+  }
   return true;
 }
 
 uint game_nb_solutions(cgame g){
-  return 0;
+  int nb_sol;
+  while(!game_solve(g) == true){
+    nb_sol++;
+  }
+  return nb_sol;
 }
