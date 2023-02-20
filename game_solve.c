@@ -8,7 +8,7 @@
 
 void usage() {
   fprintf(stderr, "veuillez respectez le syntax suivante :\n")
-      : fprintf(stderr, "./game_solve <option> <input> [<output>] \n");
+      fprintf(stderr, "./game_solve <option> <input> [<output>] \n");
 }
 
 int main(int argc, char *argv[]) {
@@ -16,4 +16,14 @@ int main(int argc, char *argv[]) {
     usage();
     exit(EXIT_FAILURE);
   }
+
+
+
+
+
+
+
+
+
+
 }
