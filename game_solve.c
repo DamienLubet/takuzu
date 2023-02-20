@@ -6,4 +6,14 @@
 #include "game_ext.h"
 #include "game_tools.h"
 
-int main(int argc, char *argv[]) {}
+void usage() {
+  fprintf(stderr, "veuillez respectez le syntax suivante :\n")
+      : fprintf(stderr, "./game_solve <option> <input> [<output>] \n");
+}
+
+int main(int argc, char *argv[]) {
+  if (argc < 3) {
+    usage();
+    exit(EXIT_FAILURE);
+  }
+}
