@@ -93,13 +93,15 @@ void game_save(cgame g, char *filename) {
 }
 
 bool game_solve(game g){
+  srand( time( NULL ) );
   game g_solve = game_copy(g);
   int coup;
   square s;
-  while(!game_is_over(g_solve)){
+  /*version itérative*/
+  /*while(true){
     for(uint i=0; i<g->rows; i++){
       for(uint j=0; j<g->cols; j++){
-        coup = rand() % 1;
+        coup = rand() % 2;
         if(coup == 0){
           s = S_ZERO;
         }else{
@@ -112,14 +114,41 @@ bool game_solve(game g){
         }
       }
     }
+    if(game_is_over(g_solve) == true){
+      break;
+    }
   }
-  return true;
+  game_print(g_solve);
+  return true;*/
+
+  /*version récursive*/
+  for(uint i=0; i<g->rows; i++){
+      for(uint j=0; j<g->cols; j++){
+        coup = rand() % 2;
+        if(coup == 0){
+          s = S_ZERO;
+        }else{
+          s = S_ONE;
+        }
+        if(game_check_move(g_solve, i, j, s)){
+            game_set_square(g, i, j, s);
+          }
+      }
+    }
+  if(game_is_over(g_solve) == false){
+    return false || game_solve(g);
+  }else{
+    return true;
+  }
 }
 
 uint game_nb_solutions(cgame g){
   int nb_sol;
-  while(!game_solve(g) == true){
-    nb_sol++;
+  game g_test = game_copy(g);
+  /*si solution trouvé*/
+  if(game_solve(g_test) == true){
+    return 1 + game_nb_solutions(g);
+  }else{
+    return 0;
   }
-  return nb_sol;
 }
