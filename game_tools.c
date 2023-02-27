@@ -243,6 +243,15 @@ void game_save(cgame g, char *filename) {
   fclose(f);
 }
 
+void search_solution(game g) {
+  assert(g);
+
+  for (uint i = 0; i < g->rows; i++) {
+    for (uint j = 0; j < g->cols; j++) {
+    }
+  }
+}
+
 bool game_solve(game g) {
   srand(time(NULL));
   game g_solve = game_copy(g);
