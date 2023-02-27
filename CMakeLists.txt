@@ -65,3 +65,5 @@ add_test(test_dlubet_testv2_game_has_error_unique ./game_test_dlubet game_has_er
 add_test(test_dlubet_testv2_game_get_next_square_wrapping ./game_test_dlubet game_get_next_square_wrapping)
 add_test(test_dlubet_testv2_game_get_next_number_wrapping ./game_test_dlubet game_get_next_number_wrapping)
 add_test(test_dlubet_test_game_save ./game_test_dlubet game_save)
+add_test(test_dlubet_test_game_solve ./game_test_dlubet game_solve)
+add_test(test_dlubet_test_game_nb_solutions ./game_test_dlubet game_nb_solutions)
