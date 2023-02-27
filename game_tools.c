@@ -59,7 +59,6 @@ game game_load(char *filename) {
   return game_g;
 }
 
-
 void game_save(cgame g, char *filename) {
   FILE *f = fopen(filename, "w");
   if (f == NULL) {
@@ -92,21 +91,23 @@ void game_save(cgame g, char *filename) {
   fclose(f);
 }
 
-bool game_solve(game g){
+void search_solution(game g) {}
+
+bool game_solve(game g) {
   game g_solve = game_copy(g);
   int coup;
   square s;
-  while(!game_is_over(g_solve)){
-    for(uint i=0; i<g->rows; i++){
-      for(uint j=0; j<g->cols; j++){
+  while (!game_is_over(g_solve)) {
+    for (uint i = 0; i < g->rows; i++) {
+      for (uint j = 0; j < g->cols; j++) {
         coup = rand() % 1;
-        if(coup == 0){
+        if (coup == 0) {
           s = S_ZERO;
-        }else{
+        } else {
           s = S_ONE;
         }
-        if(game_check_move(g_solve, i, j, s)){
-          if(game_has_error(g, i, j) == 0){
+        if (game_check_move(g_solve, i, j, s)) {
+          if (game_has_error(g, i, j) == 0) {
             game_set_square(g, i, j, s);
           }
         }
@@ -116,9 +117,9 @@ bool game_solve(game g){
   return true;
 }
 
-uint game_nb_solutions(cgame g){
+uint game_nb_solutions(cgame g) {
   int nb_sol;
-  while(!game_solve(g) == true){
+  while (!game_solve(g) == true) {
     nb_sol++;
   }
   return nb_sol;

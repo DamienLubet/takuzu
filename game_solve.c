@@ -10,7 +10,8 @@ void usage() {
   fprintf(stderr, "veuillez respectez le syntax suivante :\n");
   fprintf(stderr, "./game_solve <option> <input> [<output>] \n");
   fprintf(stderr, "<option> : -s ou -c \n");
-  fprintf(stderr, "<input> : nom du fichier \n");
+  fprintf(stderr, "<input> : nom du fichier en entrée\n");
+  fprintf(stderr, "<output> : nom du fichier en sortie\n");
 }
 
 int main(int argc, char *argv[]) {
@@ -25,13 +26,22 @@ int main(int argc, char *argv[]) {
   char *option;  // récoupérer l'option choisi par utilisateur
   if (strcmp("-s", argv[1]) == 0) {
     option = argv[1];
-
-    // A faire
+    if (!argv[3]) {
+      usage();
+      exit(EXIT_FAILURE);
+    }
+    if (game_solve(g)) {
+      search_solution(g);
+      game_save(g, argv[3]);
+    } else {
+      fprintf(stderr, "Désolée pas du solution pour ce jeu !\n");
+      exit(EXIT_FAILURE);
+    }
 
   } else if (strcmp("-c", argv[1]) == 0) {
     option = argv[1];
-
-    // A faire
+    int nb_solution = game_nb_solutions(g);
+    game_save(g, argv[3]);
 
   } else {
     usage();
