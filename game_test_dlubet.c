@@ -559,7 +559,8 @@ bool test_game_solve() {
                   S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,
                   S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
                   S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,
-                  S_EMPTY} game g1 = game_new_ext(4, 4, s, 0, 0);
+                  S_EMPTY};
+  game g1 = game_new_ext(4, 4, s, 0, 0);
   if (game_solve(g1) != true) {
     game_delete(g1);
     return false;
