@@ -91,6 +91,33 @@ void game_save(cgame g, char *filename) {
   fclose(f);
 }
 
+void printWord(int *word, int len) {
+  for (int i = 0; i < len; i++) printf("%d", word[i]);
+  printf("\n");
+}
+
+void search_solution(game g, int pos, int len, int *word,
+                     unsigned long *count) {
+  if (pos == len) {
+    (*count)++;
+    printWord(word, len);
+    return;
+  }
+  assert(g);
+  int *word[g->rows * g->cols];
+  int pos;
+  int len = g->rows * g->cols;
+
+  if (word[pos] != S_EMPTY) {
+    pos++;
+  }
+
+  word[pos] = 0;
+  search_solution(g, pos + 1, len, word, count);
+  word[pos] = 1;
+  search_solution(g, pos + 1, len, word, count);
+}
+
 bool game_solve(game g) {
   srand(time(NULL));
   game g_solve = game_copy(g);
@@ -111,7 +138,8 @@ bool game_solve(game g) {
             game_set_square(g, i, j, s);
           }
         }
-      }
+      } for (uint i = 0; i < g->rows; i++) {
+    for (uint j = 0; j < g->cols; j++) {
     }
     if(game_is_over(g_solve) == true){
       break;
