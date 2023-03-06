@@ -1,5 +1,6 @@
 #include "game_tools.h"
 
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
@@ -118,6 +119,7 @@ void search_solution(game g, int pos, int len, int *word,
 
 
 
+
 bool game_solve(game g) {
   game g_solve = game_copy(g);
   square s;
@@ -148,7 +150,6 @@ bool game_solve(game g) {
   }
   return true;
 }
-
 
 uint game_nb_solutions(cgame g) {
   int nb_sol;
