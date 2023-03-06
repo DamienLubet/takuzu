@@ -6,7 +6,8 @@ enable_testing()
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall --coverage" )
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
-
+add_executable(game_solve game_solve.c)
+target_link_libraries(game_solve game)
 
 add_executable(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )

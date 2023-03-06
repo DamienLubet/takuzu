@@ -1,5 +1,6 @@
 #include "game_tools.h"
 
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -104,9 +105,6 @@ void search_solution(game g, int pos, int len, int *word,
     return;
   }
   assert(g);
-  int *word[g->rows * g->cols];
-  int pos;
-  int len = g->rows * g->cols;
 
   if (word[pos] != S_EMPTY) {
     pos++;
