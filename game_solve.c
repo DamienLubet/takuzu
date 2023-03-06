@@ -30,8 +30,12 @@ int main(int argc, char *argv[]) {
       usage();
       exit(EXIT_FAILURE);
     }
+
+    int len = g->rows * g->cols;
+    int word[len];
+    unsigned long nbwords = 0;
     if (game_solve(g)) {
-      search_solution(g);
+      search_solution(g, 0, len, word, &nbwords);
       game_save(g, argv[3]);
     } else {
       fprintf(stderr, "Désolée pas du solution pour ce jeu !\n");
