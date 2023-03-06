@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <assert.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -59,7 +60,6 @@ game game_load(char *filename) {
   return game_g;
 }
 
-
 void game_save(cgame g, char *filename) {
   FILE *f = fopen(filename, "w");
   if (f == NULL) {
@@ -92,63 +92,71 @@ void game_save(cgame g, char *filename) {
   fclose(f);
 }
 
-bool game_solve(game g){
-  srand( time( NULL ) );
-  game g_solve = game_copy(g);
-  int coup;
-  square s;
-  /*version itérative*/
-  /*while(true){
-    for(uint i=0; i<g->rows; i++){
-      for(uint j=0; j<g->cols; j++){
-        coup = rand() % 2;
-        if(coup == 0){
-          s = S_ZERO;
-        }else{
-          s = S_ONE;
-        }
-        if(game_check_move(g_solve, i, j, s)){
-          if(game_has_error(g, i, j) == 0){
-            game_set_square(g, i, j, s);
-          }
-        }
-      }
-    }
-    if(game_is_over(g_solve) == true){
-      break;
-    }
-  }
-  game_print(g_solve);
-  return true;*/
-
-  /*version récursive*/
-  for(uint i=0; i<g->rows; i++){
-      for(uint j=0; j<g->cols; j++){
-        coup = rand() % 2;
-        if(coup == 0){
-          s = S_ZERO;
-        }else{
-          s = S_ONE;
-        }
-        if(game_check_move(g_solve, i, j, s)){
-            game_set_square(g, i, j, s);
-          }
-      }
-    }
-  if(game_is_over(g_solve) == false){
-    return false || game_solve(g);
-  }else{
-    return true;
-  }
+void printWord(int *word, int len) {
+  for (int i = 0; i < len; i++) printf("%d", word[i]);
+  printf("\n");
 }
 
-uint game_nb_solutions(cgame g){
+void search_solution(game g, int pos, int len, int *word,
+                     unsigned long *count) {
+  if (pos == len) {
+    (*count)++;
+    printWord(word, len);
+    return;
+  }
+  assert(g);
+
+  if (word[pos] != S_EMPTY) {
+    pos++;
+  }
+
+  word[pos] = 0;
+  search_solution(g, pos + 1, len, word, count);
+  word[pos] = 1;
+  search_solution(g, pos + 1, len, word, count);
+}
+
+
+
+bool game_solve(game g) {
+  game g_solve = game_copy(g);
+  square s;
+  int x;
+  while(game_is_over(g_solve) == false){ /*tant que solution non trouvé*/
+    /*appel de search_solution*/
+    int *word;
+    int pos=0;
+    int len = g->rows * g->cols;
+    long unsigned int *count = 0;
+    search_solution(g, pos, len, &word, &count);
+    x = 0;
+    for(uint i=0; i<g->rows; i++){
+      for(uint j=0; j<g->cols; j++){
+        /*initialisation du tableau de square*/
+        if(word[x] == 0){
+          s = S_ZERO;
+        }else{
+          s = S_ONE;
+        }
+        if(game_check_move(g_solve, i, j, s)){
+          game_set_square(g_solve, i, j, s);
+        }
+        x++;
+      }
+    }
+    game_print(g_solve);
+  }
+  return true;
+}
+
+
+uint game_nb_solutions(cgame g) {
   int nb_sol;
   game g_test = game_copy(g);
   /*si solution trouvé*/
-  if(game_solve(g_test) == true){
+  if (game_solve(g_test) == true) {
     return 1 + game_nb_solutions(g);
-  }else{
+  } else {
     return 0;
   }
 }

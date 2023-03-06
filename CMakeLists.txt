@@ -11,6 +11,7 @@ target_link_libraries(game_text game)
 add_executable(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 add_executable(game_test_dlubet game_test_dlubet.c )
+add_executable(game_solve game_solve.c)
 
 add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)
 
