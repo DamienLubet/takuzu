@@ -10,6 +10,7 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
+
 game game_load(char *filename) {
   FILE *f = fopen(filename, "r");
   if (f == NULL) {
@@ -93,71 +94,82 @@ void game_save(cgame g, char *filename) {
   fclose(f);
 }
 
-void printWord(int *word, int len) {
-  for (int i = 0; i < len; i++) printf("%d", word[i]);
-  printf("\n");
-}
-
-void search_solution(game g, int pos, int len, int *word,
-                     unsigned long *count) {
-  if (pos == len) {
-    (*count)++;
-    printWord(word, len);
-    return;
-  }
-  assert(g);
-
-  if (word[pos] != S_EMPTY) {
-    pos++;
-  }
-
-  word[pos] = 0;
-  search_solution(g, pos + 1, len, word, count);
-  word[pos] = 1;
-  search_solution(g, pos + 1, len, word, count);
-}
-
-
-
-
-bool game_solve(game g) {
-  game g_solve = game_copy(g);
+/*
+void printWord(square *word, int len) {
   square s;
-  int x;
-  while(game_is_over(g_solve) == false){ /*tant que solution non trouvé*/
-    /*appel de search_solution*/
-    int *word;
-    int pos=0;
-    int len = g->rows * g->cols;
-    long unsigned int *count = 0;
-    search_solution(g, pos, len, &word, &count);
-    x = 0;
-    for(uint i=0; i<g->rows; i++){
-      for(uint j=0; j<g->cols; j++){
-        /*initialisation du tableau de square*/
-        if(word[x] == 0){
-          s = S_ZERO;
-        }else{
-          s = S_ONE;
-        }
-        if(game_check_move(g_solve, i, j, s)){
-          game_set_square(g_solve, i, j, s);
-        }
-        x++;
+  for (int i = 0; i < len; i++){
+    s = word[i];
+    if(s == S_ONE || s == S_IMMUTABLE_ONE){
+      printf("1");
+    }
+    if(s == S_ZERO || s == S_IMMUTABLE_ZERO){
+      printf("0");
+    }
+  }
+}
+
+
+void game_checked(game g, square *word){
+  int x = 0;
+  square s;
+  for (int i = 0; i < g->rows; i++){
+    for(int j = 0; j < g->rows; j++){
+      s = word[x];
+      game_set_square(g, i, j, s);
+    }
+  }
+}
+*/
+
+void search_solution(int pos, int len, game g, game *solution,
+                     unsigned long *count, bool stop) {
+
+
+  if (pos >= len) {
+    if(game_is_over(g)){
+      game_print(g);
+      (*count) ++;
+      if (stop){
+        (*solution) = game_copy(g);
       }
     }
-    game_print(g_solve);
+    return;
+  }
+
+  uint i = pos % g->cols;
+  uint j = pos / g->cols;
+
+  while(game_is_immutable(g, i, j) && pos < len - 1){
+    pos++;
+    i = pos % g->cols;
+    j = pos / g->cols;
+  }
+
+  game_set_square(g, i, j, S_ZERO);
+  search_solution(pos+1, len, g, solution, count, stop);
+
+  
+  game_set_square(g,i , j, S_ONE);
+  search_solution(pos+1, len, g, solution, count, stop);
+}
+
+bool game_solve(game g) {
+  bool stop = true;
+  game solution = game_copy(g);
+  long unsigned int count = 0;
+  uint size = g->cols * g-> rows;
+  search_solution(0, size, g, &solution, &count, stop);
+  if(count == 0){
+    return false;
   }
   return true;
 }
 
 uint game_nb_solutions(cgame g) {
-  int nb_sol;
   game g_test = game_copy(g);
-  /*si solution trouvé*/
-  if (game_solve(g_test) == true) {
-    return 1 + game_nb_solutions(g);
-  } else {
-    return 0;
-  }
+  long unsigned int count = 0;
+  uint size = g->cols * g-> rows;
+  search_solution(0, size, g_test, NULL, &count, false);
+  game_delete(g_test);
+  return count;
 }

@@ -193,11 +193,10 @@ bool game_is_empty(cgame g, uint i, uint j) {
 
 bool game_is_immutable(cgame g, uint i, uint j) {
   assert(g != NULL);
-  assert(i >= 0 && i < DEFAULT_SIZE);
-  assert(j >= 0 && j < DEFAULT_SIZE);
-  square my_square = game_get_square(g, i, j);
-  if (my_square == S_IMMUTABLE_ZERO || my_square == S_IMMUTABLE_ONE)
-    return true;
+  assert(i < g->rows);
+  assert(j < g->cols);
+  square s = game_get_square(g, i, j);
+  if ((s == S_IMMUTABLE_ZERO) || (s == S_IMMUTABLE_ONE)) return true;
   return false;
 }
 

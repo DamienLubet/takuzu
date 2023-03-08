@@ -9,6 +9,7 @@
 #include "game_ext.h"
 #include "game_tools.h"
 
+
 /**************** PLAY_CHECK_MOVE ***************************/
 
 bool test_game_check_move() {
