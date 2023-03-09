@@ -18,7 +18,7 @@ void usage() {
 
 
 int main(int argc, char *argv[]) {
-  if (argc < 3 || argc > 4) {
+  if (argc < 1 || argc > 4) {
     usage();
     exit(EXIT_FAILURE);
   }
@@ -28,15 +28,16 @@ int main(int argc, char *argv[]) {
   char *option = argv[1];
   if (strcmp(option, "-s") == 0) {
     bool solve = game_solve(g);
-    if (solve) {
-      if (!argv[3]) {
-        printf("Solution of the game :\n");
-        game_print(g);
-      }
-        game_save(g, argv[3]);
-      } else {
-        fprintf(stderr, "Désolée pas du solution pour ce jeu !\n");
-        exit(EXIT_FAILURE);
+    if (!solve) {
+      fprintf(stderr, "Désolée pas du solution pour ce jeu !\n");
+      exit(EXIT_FAILURE);
+    } else {
+        if (!argv[3]) {
+          printf("Solution of the game :\n");
+          game_print(g);
+        } else {
+          game_save(g, argv[3]);
+        }
       }
 
     } else if (strcmp(option, "-c") == 0) {
