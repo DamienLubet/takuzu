@@ -122,19 +122,21 @@ void game_checked(game g, square *word){
 */
 
 void search_solution(int pos, int len, game g, game solution,
-                     unsigned long *count, bool stop) {
-
-
+                     unsigned long *count, int *stop) {
+  if((*stop) == -1){
+    return;
+  }
+  
   if (pos == len) {
     if(game_is_over(g)){
       (*count) ++;
-      if (stop == true){
+      if ((*stop) == 1){
+        (*stop) = -1;
         for(int i = 0; i < g->rows; i++){
           for(int j = 0; j < g->cols; j++){
             game_set_square(solution, i, j, game_get_square(g, i, j));
           }
         }
-        stop = false;
       }
     }
     return;
@@ -149,20 +151,31 @@ void search_solution(int pos, int len, game g, game solution,
     j = pos / g->cols;
   }
 
+  if (pos == len - 1 && game_is_immutable(g, i, j)) {
+    search_solution(pos+1, len, g, solution, count, stop);
+    return;
+  }
+
   game_set_square(g, i, j, S_ZERO);
   search_solution(pos+1, len, g, solution, count, stop);
+  if((*stop) == -1){
+    return;
+  }
 
-  
-  game_set_square(g,i , j, S_ONE);
+  game_set_square(g, i, j, S_ONE);
   search_solution(pos+1, len, g, solution, count, stop);
+  if( (*stop) == -1){
+    return;
+  }
 }
 
 bool game_solve(game g) {
-  bool stop = true;
+  int stop = 1;
   game solution = game_copy(g);
   long unsigned int count = 0;
   uint size = g->cols * g-> rows;
-  search_solution(0, size, solution, g, &count, stop);
+  search_solution(0, size, solution, g, &count, &stop);
+  game_delete(solution);
   if(count == 0){
     return false;
   }
@@ -170,10 +183,11 @@ bool game_solve(game g) {
 }
 
 uint game_nb_solutions(cgame g) {
+  int stop = 0;
   game g_test = game_copy(g);
   long unsigned int count = 0;
   uint size = g->cols * g-> rows;
-  search_solution(0, size, g_test, NULL, &count, false);
+  search_solution(0, size, g_test, NULL, &count, &stop);
   game_delete(g_test);
   return count;
 }
