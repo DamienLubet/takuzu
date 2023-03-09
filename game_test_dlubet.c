@@ -9,7 +9,6 @@
 #include "game_ext.h"
 #include "game_tools.h"
 
-
 /**************** PLAY_CHECK_MOVE ***************************/
 
 bool test_game_check_move() {
@@ -508,21 +507,20 @@ bool test_game_save() {
 
 /**************** SOLVE ***************************/
 
-//test le nombre de solution possible pour un jeu
-bool test_game_nb_solutions(){
+// test le nombre de solution possible pour un jeu
+bool test_game_nb_solutions() {
   game g = game_default();
-  //test pour game_default
-  if (game_nb_solutions(g) != 1){
+  // test pour game_default
+  if (game_nb_solutions(g) != 1) {
     game_delete(g);
     return false;
   }
   game_delete(g);
   square s[16] = {
-    S_IMMUTABLE_ONE, S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,
-    S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE, S_EMPTY, S_EMPTY,
-    S_IMMUTABLE_ONE, S_IMMUTABLE_ONE, S_EMPTY, S_EMPTY,
-    S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY, S_EMPTY
-  };
+      S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,
+      S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
+      S_IMMUTABLE_ONE,  S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
+      S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY};
   game g1 = game_new_ext(4, 4, s, 0, 0);
   // test avec un jeu 4x4
   if (game_nb_solutions(g1) != 1) {
@@ -546,21 +544,20 @@ bool test_game_nb_solutions(){
   return true;
 }
 
-//test si un jeu a une solution possible ou non
-bool test_game_solve() { 
+// test si un jeu a une solution possible ou non
+bool test_game_solve() {
   game g = game_default();
-  //test pour game_default
-  if(game_solve(g) != true){
+  // test pour game_default
+  if (game_solve(g) != true) {
     game_delete(g);
     return false;
   }
   game_delete(g);
-  square s[16] = {S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO,
-                  S_EMPTY,          S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,
-                  S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,
-                  S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
-                  S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,
-                  S_EMPTY};
+  square s[16] = {
+      S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,
+      S_IMMUTABLE_ZERO, S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
+      S_IMMUTABLE_ONE,  S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
+      S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY};
   game g1 = game_new_ext(4, 4, s, 0, 0);
   if (game_solve(g1) != true) {
     game_delete(g1);
@@ -573,7 +570,7 @@ bool test_game_solve() {
       S_IMMUTABLE_ONE,  S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,
       S_IMMUTABLE_ZERO, S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY};
   game g2 = game_new_ext(4, 4, s1, 0, 0);
-  //retest avec un autre jeu 4x4
+  // retest avec un autre jeu 4x4
   if (game_nb_solutions(g2) != 0) {
     game_delete(g2);
     return false;
