@@ -44,13 +44,13 @@ int main(int argc, char *argv[]) {
       int nb_solution = game_nb_solutions(g);
       
       if (!argv[3]) {
-        printf("Le nombre solution pour ce jeu est : %d\n", nb_solution);
+        printf("Le nombre de solution pour ce jeu est : %d\n", nb_solution);
       }
       FILE *f = fopen(argv[3], "w");
       if (f == NULL) {
         exit(EXIT_FAILURE);
       }
-      fprintf(f, "Le nombre solution pour ce jeu est : %d\n", nb_solution);
+      fprintf(f, "Le nombre de solution pour ce jeu est : %d\n", nb_solution);
       fclose(f);
 
       } else {

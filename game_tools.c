@@ -52,6 +52,8 @@ game game_load(char *filename) {
       s[i] = S_IMMUTABLE_ZERO;
     } else if (c == 'B') {
       s[i] = S_IMMUTABLE_ONE;
+    } else if (!c){
+      s[i] = S_EMPTY;
     } else {
       printf("Error in the Square %d !\n", i);
     }
