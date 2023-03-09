@@ -34,7 +34,7 @@ game game_load(char *filename) {
   uint k = 0;
   square s[nb_rows * nb_cols];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
-    /* Pour sauter de ligne dans le file  */
+    /* Pour sauter de ligne dargv[ans le file  */
     k++;
     if (k == nb_cols) {
       fscanf(f, "%c\n", &c);
@@ -94,33 +94,6 @@ void game_save(cgame g, char *filename) {
   fclose(f);
 }
 
-/*
-void printWord(square *word, int len) {
-  square s;
-  for (int i = 0; i < len; i++){
-    s = word[i];
-    if(s == S_ONE || s == S_IMMUTABLE_ONE){
-      printf("1");
-    }
-    if(s == S_ZERO || s == S_IMMUTABLE_ZERO){
-      printf("0");
-    }
-  }
-}
-
-
-void game_checked(game g, square *word){
-  int x = 0;
-  square s;
-  for (int i = 0; i < g->rows; i++){
-    for(int j = 0; j < g->rows; j++){
-      s = word[x];
-      game_set_square(g, i, j, s);
-    }
-  }
-}
-*/
-
 void search_solution(int pos, int len, game g, game solution,
                      unsigned long *count, int *stop) {
   if((*stop) == -1){
@@ -129,9 +102,10 @@ void search_solution(int pos, int len, game g, game solution,
   
   if (pos == len) {
     if(game_is_over(g)){
-      (*count) ++;
-      if ((*stop) == 1){
-        (*stop) = -1;
+      (*count) ++; // nb solution + 1
+      if ((*stop) == 1){ // si stop actif
+        (*stop) = -1;   // arrêt du programme
+        // copie g dans solution
         for(int i = 0; i < g->rows; i++){
           for(int j = 0; j < g->cols; j++){
             game_set_square(solution, i, j, game_get_square(g, i, j));
@@ -142,6 +116,7 @@ void search_solution(int pos, int len, game g, game solution,
     return;
   }
 
+
   uint i = pos % g->cols;
   uint j = pos / g->cols;
 
@@ -151,39 +126,41 @@ void search_solution(int pos, int len, game g, game solution,
     j = pos / g->cols;
   }
 
+  //vérifie si le jeu est gagné si derniere case immutable
   if (pos == len - 1 && game_is_immutable(g, i, j)) {
     search_solution(pos+1, len, g, solution, count, stop);
     return;
   }
 
+  //met S_ZERO
   game_set_square(g, i, j, S_ZERO);
   search_solution(pos+1, len, g, solution, count, stop);
+  //arret prog
   if((*stop) == -1){
     return;
   }
 
+  //met S_ONE
   game_set_square(g, i, j, S_ONE);
   search_solution(pos+1, len, g, solution, count, stop);
+  //arret prog
   if( (*stop) == -1){
     return;
   }
 }
 
 bool game_solve(game g) {
-  int stop = 1;
+  int stop = 1; //t'arrête à la 1ere sol
   game solution = game_copy(g);
   long unsigned int count = 0;
   uint size = g->cols * g-> rows;
   search_solution(0, size, solution, g, &count, &stop);
   game_delete(solution);
-  if(count == 0){
-    return false;
-  }
-  return true;
+  return (count > 0);
 }
 
 uint game_nb_solutions(cgame g) {
-  int stop = 0;
+  int stop = 0; // t'arrête pas
   game g_test = game_copy(g);
   long unsigned int count = 0;
   uint size = g->cols * g-> rows;

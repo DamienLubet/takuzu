@@ -33,7 +33,7 @@ int main(int argc, char *argv[]) {
       exit(EXIT_FAILURE);
     } else {
         if (!argv[3]) {
-          printf("Solution of the game :\n");
+          printf("Voici la solution du jeu :\n");
           game_print(g);
         } else {
           game_save(g, argv[3]);
@@ -42,14 +42,15 @@ int main(int argc, char *argv[]) {
 
     } else if (strcmp(option, "-c") == 0) {
       int nb_solution = game_nb_solutions(g);
+      
       if (!argv[3]) {
-        printf("%d\n", nb_solution);
+        printf("Le nombre solution pour ce jeu est : %d\n", nb_solution);
       }
       FILE *f = fopen(argv[3], "w");
       if (f == NULL) {
         exit(EXIT_FAILURE);
       }
-      fprintf(f, "%d\n", nb_solution);
+      fprintf(f, "Le nombre solution pour ce jeu est : %d\n", nb_solution);
       fclose(f);
 
       } else {
