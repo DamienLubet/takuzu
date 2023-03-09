@@ -41,6 +41,7 @@ int main(int argc, char *argv[]) {
 
   } else if (strcmp(option, "-c") == 0) {
     int nb_solution = game_nb_solutions(g);
+
     if (!argv[3]) {
       printf("Le nombre de solution pour ce jeu est : %d\n", nb_solution);
     }
