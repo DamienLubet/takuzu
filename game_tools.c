@@ -50,7 +50,9 @@ game game_load(char *filename) {
       s[i] = S_IMMUTABLE_ZERO;
     } else if (c == 'B') {
       s[i] = S_IMMUTABLE_ONE;
-    } else {
+    } else if (!c) {
+      s[i] = S_EMPTY;
+    }else {
       printf("Error in the Square %d !\n", i);
     }
   }
@@ -147,12 +149,6 @@ void search_solution(int pos, int len, game g, game solution,
 }
 
 bool game_solve(game g) {
-  //si le jeu est égale à jeu par default alors on a déjà la solution !
-  game defaul = game_default();
-  if (game_equal(g, defaul)){
-    game_default_solution();
-    return true;
-  }
   int stop = 1;  // t'arrête à la 1ere sol
   game solution = game_copy(g);
   long unsigned int count = 0;
@@ -163,13 +159,7 @@ bool game_solve(game g) {
 }
 
 uint game_nb_solutions(cgame g) {
-  // si le jeu est le jeu par default alors on sait il y a une seule solution
-  game defaul = game_default();
-  if (game_equal(g, defaul)){
-    game_delete(defaul);
-    return 1;
-  }
-
+  if((g->rows == 6 && g->cols == 6)||(g->rows == 8 && g->cols == 8)){
   game empty_6 = game_new_empty_ext(6, 6, false,false);
   if (game_equal(g,empty_6)){
     game_delete(empty_6);
@@ -179,7 +169,7 @@ uint game_nb_solutions(cgame g) {
   if (game_equal(g,empty_8)){
     game_delete(empty_8);
     return 12413918;
-  }
+  }}
  
   int stop = 0;  // t'arrête pas
   game g_test = game_copy(g);
