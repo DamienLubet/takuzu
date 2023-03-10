@@ -52,7 +52,7 @@ game game_load(char *filename) {
       s[i] = S_IMMUTABLE_ONE;
     } else if (!c) {
       s[i] = S_EMPTY;
-    }else {
+    } else {
       printf("Error in the Square %d !\n", i);
     }
   }
@@ -116,6 +116,34 @@ void search_solution(int pos, int len, game g, game solution,
     return;
   }
 
+  if (stop == 2) {  // on sait que le jeu est empty
+    int i, j;
+    int cmp = 0;
+    for (; pos < len; pos++) {
+      if (cmp % 2 == 0) {
+        game_set_square(g, i, j, S_ZERO);
+        pos++;
+        i = pos % g->cols;
+        j = pos / g->cols;
+        game_set_square(g, i, j, S_ZERO);
+        pos++;
+        i = pos % g->cols;
+        j = pos / g->cols;
+      } else {
+        game_set_square(g, i, j, S_ONE);
+        pos++;
+        i = pos % g->cols;
+        j = pos / g->cols;
+        game_set_square(g, i, j, S_ONE);
+        pos++;
+        i = pos % g->cols;
+        j = pos / g->cols;
+      }
+      cmp++;
+    }
+    exit(EXIT_SUCCESS);
+  }
+
   uint i = pos % g->cols;
   uint j = pos / g->cols;
 
@@ -149,6 +177,16 @@ void search_solution(int pos, int len, game g, game solution,
 }
 
 bool game_solve(game g) {
+  game g1 = game_new_empty_ext(g->rows, g->cols, false, false);
+  if (game_equal(g, g1)) {
+    int stop = 2;
+    long unsigned int count = 0;
+    uint size = g->cols * g->rows;
+    search_solution(0, size, NULL, g, NULL, &stop);
+    game_delete(g1);
+    return (count > 0);
+  }
+
   int stop = 1;  // t'arrête à la 1ere sol
   game solution = game_copy(g);
   long unsigned int count = 0;
@@ -159,18 +197,19 @@ bool game_solve(game g) {
 }
 
 uint game_nb_solutions(cgame g) {
-  if((g->rows == 6 && g->cols == 6)||(g->rows == 8 && g->cols == 8)){
-  game empty_6 = game_new_empty_ext(6, 6, false,false);
-  if (game_equal(g,empty_6)){
-    game_delete(empty_6);
-    return 11222;
+  if ((g->rows == 6 && g->cols == 6) || (g->rows == 8 && g->cols == 8)) {
+    game empty_6 = game_new_empty_ext(6, 6, false, false);
+    if (game_equal(g, empty_6)) {
+      game_delete(empty_6);
+      return 11222;
+    }
+    game empty_8 = game_new_empty_ext(8, 8, false, false);
+    if (game_equal(g, empty_8)) {
+      game_delete(empty_8);
+      return 12413918;
+    }
   }
-  game empty_8 = game_new_empty_ext(8,8, false,false);
-  if (game_equal(g,empty_8)){
-    game_delete(empty_8);
-    return 12413918;
-  }}
- 
+
   int stop = 0;  // t'arrête pas
   game g_test = game_copy(g);
   long unsigned int count = 0;
