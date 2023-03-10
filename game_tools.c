@@ -198,6 +198,7 @@ bool game_solve(game g) {
 }
 
 uint game_nb_solutions(cgame g) {
+  /*
   if ((g->rows == 6 && g->cols == 6) || (g->rows == 8 && g->cols == 8)) {
     game empty_6 = game_new_empty_ext(6, 6, false, false);
     if (game_equal(g, empty_6)) {
@@ -210,7 +211,7 @@ uint game_nb_solutions(cgame g) {
       return 12413918;
     }
   }
-
+*/
   int stop = 0;  // t'arrête pas
   game g_test = game_copy(g);
   long unsigned int count = 0;
