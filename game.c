@@ -141,10 +141,10 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
       }
       ns = game_get_square(g, i, j + dist);
     }
-    
-   return ns;
-   // option wrapping désactivé
-   } else {
+
+    return ns;
+    // option wrapping désactivé
+  } else {
     if (dir == UP) {
       if (i - dist < 0) {
         return -1;

@@ -8,12 +8,6 @@
 #define __GAME_STRUCT_H__
 
 #include <stdbool.h>
-
-#include "game.h"
-#include "queue.h"
-
-
-
 #include <stdio.h>
 #include <stdlib.h>
 

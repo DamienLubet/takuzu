@@ -114,7 +114,7 @@ void search_solution(int pos, int len, game g, game solution,
   uint i = pos % g->cols;
   uint j = pos / g->cols;
 
-  //vérifie si la case est un immutable
+  // vérifie si la case est un immutable
   while (game_is_immutable(g, i, j) && pos < len - 1) {
     pos++;
     i = pos % g->cols;
@@ -123,20 +123,20 @@ void search_solution(int pos, int len, game g, game solution,
 
   // vérifie si le jeu est gagné si derniere case immutable
   if (pos == len - 1 && game_is_immutable(g, i, j)) {
-      search_solution(pos + 1, len, g, solution, count, stop);
-      return;
-    }
+    search_solution(pos + 1, len, g, solution, count, stop);
+    return;
+  }
 
-  for(square k = S_ZERO; k<= S_ONE; k++){
+  for (square k = S_ZERO; k <= S_ONE; k++) {
     game_set_square(g, i, j, k);
-    if(game_has_error(g, i, j) == 0){ //vérifie qu'il n'y a pas d'erreur
+    if (game_has_error(g, i, j) == 0) {  // vérifie qu'il n'y a pas d'erreur
       search_solution(pos + 1, len, g, solution, count, stop);
       if ((*stop) == -1) {
         return;
       }
     }
   }
-  game_set_square(g,i, j, S_EMPTY);
+  game_set_square(g, i, j, S_EMPTY);
 }
 
 bool game_solve(game g) {
