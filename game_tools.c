@@ -115,35 +115,35 @@ void search_solution(int pos, int len, game g, game solution,
     }
     return;
   }
-
-  if (stop == 2) {  // on sait que le jeu est empty
-    int i, j;
-    int cmp = 0;
-    for (; pos < len; pos++) {
-      if (cmp % 2 == 0) {
-        game_set_square(g, i, j, S_ZERO);
-        pos++;
-        i = pos % g->cols;
-        j = pos / g->cols;
-        game_set_square(g, i, j, S_ZERO);
-        pos++;
-        i = pos % g->cols;
-        j = pos / g->cols;
-      } else {
-        game_set_square(g, i, j, S_ONE);
-        pos++;
-        i = pos % g->cols;
-        j = pos / g->cols;
-        game_set_square(g, i, j, S_ONE);
-        pos++;
-        i = pos % g->cols;
-        j = pos / g->cols;
+  /*
+    if (stop == 2) {  // on sait que le jeu est empty
+      int i, j;
+      int cmp = 0;
+      for (; pos < len; pos++) {
+        if (cmp % 2 == 0) {
+          game_set_square(g, i, j, S_ZERO);
+          pos++;
+          i = pos % g->cols;
+          j = pos / g->cols;
+          game_set_square(g, i, j, S_ZERO);
+          pos++;
+          i = pos % g->cols;
+          j = pos / g->cols;
+        } else {
+          game_set_square(g, i, j, S_ONE);
+          pos++;
+          i = pos % g->cols;
+          j = pos / g->cols;
+          game_set_square(g, i, j, S_ONE);
+          pos++;
+          i = pos % g->cols;
+          j = pos / g->cols;
+        }
+        cmp++;
       }
-      cmp++;
+      exit(EXIT_SUCCESS);
     }
-    exit(EXIT_SUCCESS);
-  }
-
+  */
   uint i = pos % g->cols;
   uint j = pos / g->cols;
 
@@ -177,6 +177,7 @@ void search_solution(int pos, int len, game g, game solution,
 }
 
 bool game_solve(game g) {
+  /*
   game g1 = game_new_empty_ext(g->rows, g->cols, false, false);
   if (game_equal(g, g1)) {
     int stop = 2;
@@ -186,7 +187,7 @@ bool game_solve(game g) {
     game_delete(g1);
     return (count > 0);
   }
-
+*/
   int stop = 1;  // t'arrête à la 1ere sol
   game solution = game_copy(g);
   long unsigned int count = 0;
