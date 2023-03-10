@@ -1,3 +1,18 @@
+/**
+ * @file game_struct.h
+ * @brief Private Game Structure.
+ * @copyright University of Bordeaux. All rights reserved, 2022.
+ **/
+
+#ifndef __GAME_STRUCT_H__
+#define __GAME_STRUCT_H__
+
+#include <stdbool.h>
+
+#include "game.h"
+#include "queue.h"
+
+
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,3 +38,5 @@ struct moves {
 };
 
 typedef struct moves* move;
+
+#endif  // __GAME_STRUCT_H__
