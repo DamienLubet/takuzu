@@ -17,7 +17,11 @@ game game_load(char *filename) {
   uint nb_rows, nb_cols, wrapping_int, unique_int;
 
   /*récoupérer les détails de jeu qui sont dans la première ligne */
-  fscanf(f, "%u %u %u %u\n", &nb_rows, &nb_cols, &wrapping_int, &unique_int);
+  if (!fscanf(f, "%u %u %u %u\n", &nb_rows, &nb_cols, &wrapping_int,
+              &unique_int)) {
+    printf("Failed to read integer.\n");
+    exit(EXIT_FAILURE);
+  }
 
   /* si les paramètres ne sont pas valides on commence le jeu par default*/
   if (nb_rows <= 0 || nb_cols <= 0) {
@@ -35,10 +39,16 @@ game game_load(char *filename) {
     /* Pour sauter de ligne dargv[ans le file  */
     k++;
     if (k == nb_cols) {
-      fscanf(f, "%c\n", &c);
+      if (!fscanf(f, "%c\n", &c)) {
+        printf("Failed to read integer.\n");
+        exit(EXIT_FAILURE);
+      }
       k = 0;
     } else {
-      fscanf(f, "%c", &c);
+      if (!fscanf(f, "%c", &c)) {
+        printf("Failed to read integer.\n");
+        exit(EXIT_FAILURE);
+      }
     }
     if (c == 'e') {
       s[i] = S_EMPTY;
