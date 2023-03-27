@@ -19,11 +19,13 @@ int main(int argc, char *argv[]) {
   char c;
   char string[50];
   unsigned int i = 0, j = 0;
-  bool check;
+  bool check = false;
   while (res == false) {
     game_print(game_g);
     printf("> ? [h for help]\n");
-    scanf(" %c", &c);
+    if (!scanf(" %c", &c)) {
+      printf("press nothing\n");
+    }
     if (c == 'h' || c == 'r' || c == 'q' || c == 'z' || c == 'y' || c == 's') {
       if (c == 'h') {
         printf("> action: help\n");
@@ -66,7 +68,9 @@ int main(int argc, char *argv[]) {
       }
 
     } else {
-      scanf("%d %d", &i, &j);
+      if (!scanf("%d %d", &i, &j)) {
+        printf("press position i j\n");
+      }
       if (c == 'w' || c == 'b' || c == 'e') {
         if (c == 'w') {
           check = game_check_move(game_g, i, j, S_ZERO);
