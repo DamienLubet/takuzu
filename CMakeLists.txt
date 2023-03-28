@@ -2,13 +2,21 @@ cmake_minimum_required(VERSION 2.6)
 project(game_text C)
 include(CTest)
 enable_testing()
+## find SDL2
+include(SDL2.cmake)
+message(STATUS "SDL2 include dir: ${SDL2_ALL_INC}")
+message(STATUS "SDL2 all libraries: ${SDL2_ALL_LIBS}")
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall" )
-
 set(CMAKE_C_FLAGS "-Wall -std=c99")            # options de compilation génériques
 set(CMAKE_C_FLAGS_DEBUG "-g -O0 --coverage")   # options de compilation en mode Debug
 set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode Release
 
+
+## compilation rules
+include_directories(${SDL2_ALL_INC})
+add_executable(model main.c model.c)
+target_link_libraries(model ${SDL2_ALL_LIBS} m)
 
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
@@ -74,3 +82,9 @@ add_test(test_dlubet_testv2_game_get_next_number_wrapping ./game_test_dlubet gam
 add_test(test_dlubet_test_game_save ./game_test_dlubet game_save)
 add_test(test_dlubet_test_game_solve ./game_test_dlubet game_solve)
 add_test(test_dlubet_test_game_nb_solutions ./game_test_dlubet game_nb_solutions)
+
+
+## copy useful data files in build dir
+foreach(file "2.png" "4.png" "3.png"  "1.png" "arial.ttf")
+  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+endforeach(file)

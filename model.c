@@ -1,6 +1,7 @@
 // SDL2 Demo by aurelien.esnard@u-bordeaux.fr
 
 #include "model.h"
+
 #include <SDL.h>
 #include <SDL_image.h>  // required to load transparent texture from PNG
 #include <SDL_ttf.h>    // required to use TTF fonts
@@ -21,13 +22,12 @@
 
 struct Env_t {
   SDL_Texture *background;
-  SDL_Texture *g;
   SDL_Texture *text;
   SDL_Texture *zero;
   SDL_Texture *one;
   SDL_Texture *immutable_zero;
   SDL_Texture *immutable_one;
-
+  game g;
   int g_x, g_y;
   int zero_x, zero_y;
   int one_x, one_y;
@@ -45,16 +45,18 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   SDL_GetWindowSize(win, &w, &h);
 
   /* init positions */
-  env->g_x = w / 8;
+  env->g_x = w / 10;
   env->g_y = h / 8;
 
   /* init text texture using Arial font */
   SDL_Color color = {0, 0, 0, 0}; /* blue color in RGBA */
   TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
-  TTF_SetFontStyle(font, TTF_STYLE_BOLD);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
+  TTF_SetFontStyle(font,
+                   TTF_STYLE_BOLD);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
   SDL_Surface *surf =
-      TTF_RenderText_Blended(font, "Bienvenue au jeu Takuzu!", color);  // blended rendering for ultra nice text
+      TTF_RenderText_Blended(font, "Bienvenue au jeu Takuzu!",
+                             color);  // blended rendering for ultra nice text
   env->text = SDL_CreateTextureFromSurface(ren, surf);
   SDL_FreeSurface(surf);
   TTF_CloseFont(font);
@@ -113,9 +115,9 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     SDL_SetRenderDrawColor(ren, 0, 0, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderDrawRect(ren, &rect2);
   }
-
-  /* render cols */
-  int k;
+  &rect
+      /* render cols */
+      int k;
   for (int i = 0; i < 6; i++) {
     SDL_Rect rect3;
 
@@ -129,6 +131,10 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     SDL_SetRenderDrawColor(ren, 0, 0, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderDrawRect(ren, &rect3);
   }
+  /* render game texture */
+
+  SDL_QueryTexture(env->g, NULL, NULL, &rect1.w, &rect1.h);
+  SDL_RenderCopy(ren, env->g, NULL, &rect1);
 }
 
 /* **************************************************************** */
