@@ -16,7 +16,7 @@ set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode 
 ## compilation rules
 include_directories(${SDL2_ALL_INC})
 add_executable(model main.c model.c)
-target_link_libraries(model ${SDL2_ALL_LIBS} m)
+target_link_libraries(model ${SDL2_ALL_LIBS} m game) 
 
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
@@ -27,7 +27,8 @@ add_executable(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 add_executable(game_test_dlubet game_test_dlubet.c )
 
-add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c )
+add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c  )
+
 
 target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
