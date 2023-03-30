@@ -36,6 +36,20 @@ struct Env_t {
 
 /* **************************************************************** */
 
+char* help_message(){
+  char* help = "- press 'w <i> <j>' to put a zero/white at square (i, j)\n"
+                  "- press 'b <i> <j>' to put a one/black at square (i, j)\n"
+                  "- press 'e <i> <j>' to empty square (i, j)\n"
+                  "- press 'r' to restart\n"
+                  "- press 'q' to quit\n"
+                  "- press 'z' to cancel last move\n"
+                  "- press 'y' to replay last move cancel\n"
+                  "- press 's <filename>' to save current game state";
+  return help;
+}
+
+/* **************************************************************** */
+
 Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   Env *env = malloc(sizeof(struct Env_t));
 
@@ -57,7 +71,10 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   SDL_FreeSurface(surf);
   TTF_CloseFont(font);
 
-  env->g = game_default();
+  if(argc == 2){
+    env->g = game_load(argv[1]);
+  }else{
+  env->g = game_default();}
 
   /* init bomb texture from PNG image */
   env->zero = IMG_LoadTexture(ren, ZERO);
@@ -169,6 +186,13 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
       rect5.w = ((rect1.w) / game_nb_cols(env->g));
       rect5.h = ((rect1.h) / game_nb_rows(env->g));
 
+
+      SDL_Rect error;
+      error.x = rect5.x ;
+      error.y = rect5.y ;
+      error.h = rect5.h ;
+      error.w = rect5.w ;
+
       if (game_get_square(env->g, i, j) == S_ONE) {
         SDL_QueryTexture(env->one, NULL, NULL, &rect4.w, &rect4.h);
         SDL_RenderCopy(ren, env->one, NULL, &rect5);
@@ -182,31 +206,29 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
         SDL_QueryTexture(env->immutable_zero, NULL, NULL, &rect4.w, &rect4.h);
         SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect5);
       } 
-      SDL_Rect error;
-      error.x = rect5.x ;
-      error.y = rect5.y ;
-      error.h = rect5.h ;
-      error.w = rect5.w ;
-
-      if(game_has_error(env->g,i,j) != 0 ){
-        SDL_SetRenderDrawColor(ren, 255, 0, 0,0);
-        SDL_RenderClear(ren);
-         SDL_RenderPresent(ren);
-
-        SDL_RenderFillRect(ren,&error);
+      
+      if(game_has_error(env->g, i, j) != 0 ){
+          SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
+          SDL_SetRenderDrawColor(ren, 255, 0, 0, 60); // Rouge
+          // Dessin du rectangle rempli avec la couleur de fond
+          SDL_RenderFillRect(ren, &error);
       }
       
-      else {
-      }
     }
   }
 
 }
 /*************************************************************************/
+
+
+
 /* PUT YOUR CODE HERE TO PROCESS EVENTS */
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int w, h;
-  
+
+  if (e->type == SDL_QUIT) {
+    return true;
+  }
   if(game_is_over(env->g) == true){
       /* init text texture using Arial font */
     SDL_Color color = {0, 0, 255, 0}; /* blue color in RGBA */
@@ -243,19 +265,17 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int width_case = (game_width / game_nb_cols(env->g));
   int height_case = (game_height/ game_nb_rows(env->g));
 
-  if (e->type == SDL_QUIT) {
-    return true;
-  }
+  
   /* Android events */
 #ifdef __ANDROID__
-  else if (e->type == SDL_FINGERDOWN) {
+  if (e->type == SDL_FINGERDOWN) {
     //env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
     //env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
   }
   /* other events */
 #else
 
-  else if ( e->type == SDL_MOUSEBUTTONDOWN){
+  if ( e->type == SDL_MOUSEBUTTONDOWN){
     SDL_Point mouse;
     SDL_GetMouseState(&mouse.x, &mouse.y);
 
@@ -290,6 +310,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   }else if (e->type == SDL_KEYDOWN) {
     switch (e->key.keysym.sym) {
       case SDLK_h:
+        // affiche une fenêtre pop-up contenant les messages d'aide
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Help", help_message(), NULL);
         break;
       case SDLK_y:
         game_redo(env->g);
