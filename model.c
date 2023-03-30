@@ -182,7 +182,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
         SDL_QueryTexture(env->immutable_zero, NULL, NULL, &rect4.w, &rect4.h);
         SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect5);
       } 
-      /*SDL_Rect error;
+      SDL_Rect error;
       error.x = rect5.x ;
       error.y = rect5.y ;
       error.h = rect5.h ;
@@ -190,8 +190,11 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
       if(game_has_error(env->g,i,j) != 0 ){
         SDL_SetRenderDrawColor(ren, 255, 0, 0,0);
+        SDL_RenderClear(ren);
+         SDL_RenderPresent(ren);
+
         SDL_RenderFillRect(ren,&error);
-      }*/
+      }
       
       else {
       }
@@ -203,22 +206,32 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 /* PUT YOUR CODE HERE TO PROCESS EVENTS */
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int w, h;
+  
   if(game_is_over(env->g) == true){
-    /* init text texture using Arial font */
-  SDL_Color color = {0, 0, 255, 0}; /* blue color in RGBA */
-  TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
+      /* init text texture using Arial font */
+    SDL_Color color = {0, 0, 255, 0}; /* blue color in RGBA */
+    TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
 
-  if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
-  TTF_SetFontStyle(font,
-                   TTF_STYLE_BOLD);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
-  SDL_Surface *surf =
-  TTF_RenderText_Blended(font, "VICTORY!",
-                             color);  // blended rendering for ultra nice text
-  env->text = SDL_CreateTextureFromSurface(ren, surf);
-  SDL_FreeSurface(surf);
-  TTF_CloseFont(font);
-  return true ;
-
+    if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
+    TTF_SetFontStyle(font,
+                    TTF_STYLE_BOLD);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
+    SDL_Surface *surf =
+    TTF_RenderText_Blended(font, "VICTORY!",
+                              color);  // blended rendering for ultra nice text
+    env->text = SDL_CreateTextureFromSurface(ren, surf);
+    SDL_FreeSurface(surf);
+    TTF_CloseFont(font);
+    if (e->type == SDL_KEYDOWN) {
+      switch (e->key.keysym.sym) {
+        case SDLK_r:
+          game_restart(env->g);
+          break;
+        case SDLK_ESCAPE:
+          return true;
+          break;
+      } 
+    }
+    return false;
   }
   SDL_GetWindowSize(win, &w, &h);
   const int merge_width = (w / 10);
@@ -276,6 +289,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
     }
   }else if (e->type == SDL_KEYDOWN) {
     switch (e->key.keysym.sym) {
+      case SDLK_h:
+        break;
       case SDLK_y:
         game_redo(env->g);
         break;
@@ -293,6 +308,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
         break;
     }
   }
+  
   #endif
  return false; 
 }
