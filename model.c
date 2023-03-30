@@ -182,7 +182,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
         SDL_QueryTexture(env->immutable_zero, NULL, NULL, &rect4.w, &rect4.h);
         SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect5);
       } 
-      SDL_Rect error;
+      /*SDL_Rect error;
       error.x = rect5.x ;
       error.y = rect5.y ;
       error.h = rect5.h ;
@@ -191,7 +191,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
       if(game_has_error(env->g,i,j) != 0 ){
         SDL_SetRenderDrawColor(ren, 255, 0, 0,0);
         SDL_RenderFillRect(ren,&error);
-      }
+      }*/
       
       else {
       }
@@ -236,8 +236,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   /* Android events */
 #ifdef __ANDROID__
   else if (e->type == SDL_FINGERDOWN) {
-    env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
-    env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
+    //env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
+    //env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
   }
   /* other events */
 #else
@@ -249,36 +249,54 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
     int x = mouse.x;
     int y = mouse.y;
 
-  for (int i = 0; i < game_nb_cols(env->g);i++){
-    int x1 = (cord_x + (i * width_case));
-    int x2 = (cord_x + ((i+1) * width_case));
-      
+    for (int i = 0; i < game_nb_cols(env->g);i++){
+      int x1 = (cord_x + (i * width_case));
+      int x2 = (cord_x + ((i+1) * width_case));
         
-    if ((x > x1)&&(x < x2)){
-      for (int j = 0; j < game_nb_rows(env->g);j++){
-        int y1 = (cord_y + (j * height_case));
-        int y2 = (cord_y + ((j +1) * height_case));
-        if ((y > y1)&&(y < y2)){
-          if (game_get_square(env->g ,j,i) == S_EMPTY){
-            game_play_move(env->g , j ,i ,S_ZERO);
-          }else if (game_get_square(env->g ,j,i) == S_ZERO){
-            game_play_move(env->g , j ,i ,S_ONE);
-          }else if (game_get_square(env->g ,i,j) == S_ONE){
-            game_play_move(env->g , j ,i ,S_EMPTY);
+          
+      if ((x > x1)&&(x < x2)){
+        for (int j = 0; j < game_nb_rows(env->g);j++){
+          int y1 = (cord_y + (j * height_case));
+          int y2 = (cord_y + ((j +1) * height_case));
+          if ((y > y1)&&(y < y2)){
+            if (game_get_square(env->g , j, i) == S_EMPTY){
+              game_play_move(env->g , j, i, S_ZERO);
+            }else if (game_get_square(env->g , j, i) == S_ZERO){
+              game_play_move(env->g , j, i, S_ONE);
+            }else if (game_get_square(env->g, j, i) == S_ONE){
+              game_play_move(env->g , j, i, S_EMPTY);
+            }
+            else {
+              return false;
+            }
+
           }
-          else {
-            return false;
-          }
+        }
+      }
+    }
+  }else if (e->type == SDL_KEYDOWN) {
+    switch (e->key.keysym.sym) {
+      case SDLK_y:
+        game_redo(env->g);
+        break;
+      case SDLK_z:
+        game_undo(env->g);
+        break;
+      case SDLK_r:
+        game_restart(env->g);
+        break;
+      case SDLK_s:
+        game_solve(env->g);
+        break;
+      case SDLK_ESCAPE:
+        return true;
+        break;
     }
   }
-}
-
-}
-  
-}
-#endif
+  #endif
  return false; 
 }
+
 /* **************************************************************** */
 
 void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
