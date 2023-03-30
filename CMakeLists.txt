@@ -15,8 +15,8 @@ set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode 
 
 ## compilation rules
 include_directories(${SDL2_ALL_INC})
-add_executable(model main.c model.c)
-target_link_libraries(model ${SDL2_ALL_LIBS} m game) 
+add_executable(game_sdl main.c model.c)
+target_link_libraries(game_sdl ${SDL2_ALL_LIBS} m game) 
 
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
