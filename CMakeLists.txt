@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 2.6)
 project(game_text C)
 include(CTest)
 enable_testing()
+
 ## find SDL2
 include(SDL2.cmake)
 message(STATUS "SDL2 include dir: ${SDL2_ALL_INC}")
@@ -86,6 +87,5 @@ add_test(test_dlubet_test_game_nb_solutions ./game_test_dlubet game_nb_solutions
 
 
 ## copy useful data files in build dir
-foreach(file "2.png" "4.png" "3.png"  "1.png" "arial.ttf")
-  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-endforeach(file)
+file(COPY res DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+

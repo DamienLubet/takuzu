@@ -15,12 +15,12 @@
 
 /* **************************************************************** */
 
-#define FONT "arial.ttf"
+#define FONT "res/arial.ttf"
 #define FONTSIZE 20
-#define IMMUTABLE_ONE "2.png"
-#define IMMUTABLE_ZERO "4.png"
-#define ZERO "3.png"
-#define ONE "1.png"
+#define IMMUTABLE_ONE "res/2.png"
+#define IMMUTABLE_ZERO "res/4.png"
+#define ZERO "res/3.png"
+#define ONE "res/1.png"
 
 /* **************************************************************** */
 
