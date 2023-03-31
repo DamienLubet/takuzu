@@ -16,6 +16,8 @@
 /* **************************************************************** */
 
 #define FONT "res/arial.ttf"
+#define BACKGROUND "res/background.png"
+#define GRILLE "res/grille.png"
 #define FONTSIZE 20
 #define IMMUTABLE_ONE "res/immutable_one.png"
 #define IMMUTABLE_ZERO "res/immutable_zero.png"
@@ -27,6 +29,7 @@
 struct Env_t {
   SDL_Texture *background;
   game g;
+  SDL_Texture *grille;
   SDL_Texture *text;
   SDL_Texture *zero;
   SDL_Texture *one;
@@ -56,6 +59,9 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   /* get current window size */
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
+
+  env->background = IMG_LoadTexture(ren, BACKGROUND);
+  if (!env->background) ERROR("IMG_LoadTexture: %s\n", BACKGROUND);
 
   /* init text texture using Arial font */
   SDL_Color color = {0, 0, 0, 0}; /* blue color in RGBA */
@@ -87,6 +93,10 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 
   env->immutable_one = IMG_LoadTexture(ren, IMMUTABLE_ONE);
   if (!env->immutable_one) ERROR("IMG_LoadTexture: %s\n", IMMUTABLE_ONE);
+
+  env->grille = IMG_LoadTexture(ren, GRILLE);
+  if (!env->immutable_one) ERROR("IMG_LoadTexture: %s\n", GRILLE);
+
   return env;
 }
 /* **************************************************************** */
@@ -95,7 +105,6 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_Rect rect;
-  
 
   /* get current window size */
   int w, h;
@@ -112,12 +121,13 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
   /* render rectangle border merge texture */
   SDL_Rect rect5;
-  rect5.x = w / 11 - 20;
-  rect5.y = h / 9 - 20;
-  rect5.w = w - 2 * (w / 11 - 20);
-  rect5.h = h - 2 * (h / 9 - 20);
-  SDL_SetRenderDrawColor(ren, 0xA0, 0xA0, 0xA0, SDL_ALPHA_OPAQUE);
-  SDL_RenderFillRect(ren, &rect5);
+  SDL_QueryTexture(env->grille, NULL, NULL, &rect5.w, &rect5.h);
+
+  rect5.x = w / 10 +1;
+  rect5.y = h / 8+1;
+  rect5.w = w - 2 * (w / 10);
+  rect5.h = h - 2 * (h / 8);
+  SDL_RenderCopy(ren, env->grille, NULL, &rect5);
 
   /* render rectangle border game texture */
   const int merge_width = (w / 10);
@@ -133,9 +143,9 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   rect1.w = game_width ;
   rect1.h = game_height ;
 
-
+/*
   SDL_SetRenderDrawColor(ren, 0, 0, 0, SDL_ALPHA_OPAQUE);
-  SDL_RenderDrawRect(ren, &rect1);
+  SDL_RenderDrawRect(ren, &rect1);*/
 
   /* render lines */
   int c;
@@ -149,7 +159,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     rect2.w = (w - 2 * cord_x) / game_nb_cols(env->g);
     rect2.h = h - 2 * cord_y;
 
-    SDL_SetRenderDrawColor(ren, 0, 0, 0, SDL_ALPHA_OPAQUE);
+    SDL_SetRenderDrawColor(ren, 255, 255, 255, SDL_ALPHA_OPAQUE);
     SDL_RenderDrawRect(ren, &rect2);
   }
 
@@ -164,7 +174,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     rect3.y = cord_y + j;
     rect3.w = (w - 2 * cord_x);
     rect3.h = (h - 2 * cord_y) / game_nb_rows(env->g);
-    SDL_SetRenderDrawColor(ren, 0, 0, 0, SDL_ALPHA_OPAQUE);
+    SDL_SetRenderDrawColor(ren, 255, 255, 255, SDL_ALPHA_OPAQUE);
     SDL_RenderDrawRect(ren, &rect3);
   }
 

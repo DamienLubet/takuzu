@@ -42,10 +42,6 @@ int main(int argc, char* argv[]) {
     }
   
 
-    /* background in gray */
-    SDL_SetRenderDrawColor(ren, 238, 238, 238, 0xFF);
-    SDL_RenderClear(ren);
-
     /* render all what you want */
     render(win, ren, env);
     SDL_RenderPresent(ren);
