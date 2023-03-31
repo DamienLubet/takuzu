@@ -255,7 +255,9 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
     SDL_Point mouse;
     SDL_GetMouseState(&mouse.x, &mouse.y);
 
-    /*Retrieve the coordinates of the square.*/
+    /* Retrieve the coordinates of the square if inside the grid */
+  if (mouse.x >= grid_x && mouse.x <= grid_x + grid_width &&
+      mouse.y >= grid_y && mouse.y <= grid_y + grid_height) {
     int y = (mouse.x - grid_x) / size;
     int x = (mouse.y - grid_y) / size;
 
@@ -267,7 +269,7 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
     } else if (game_get_square(env->g, x, y) == S_ONE) {
       game_play_move(env->g, x, y, S_EMPTY);
     }
-
+  }
     /*the event is a key pressed*/
   } else if (e->type == SDL_KEYDOWN) {
     switch (e->key.keysym.sym) {
