@@ -88,5 +88,3 @@ add_test(test_dlubet_test_game_nb_solutions ./game_test_dlubet game_nb_solutions
 
 ## copy useful data files in build dir
 file(COPY res DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
-
-

@@ -14,12 +14,14 @@
 #include "game_tools.h"
 
 /* **************************************************************** */
+
 #define FONT "res/arial.ttf"
 #define FONTSIZE 20
 #define IMMUTABLE_ONE "res/immutable_one.png"
 #define IMMUTABLE_ZERO "res/immutable_zero.png"
 #define ZERO "res/zero.png"
 #define ONE "res/one.png"
+
 /* **************************************************************** */
 
 struct Env_t {
