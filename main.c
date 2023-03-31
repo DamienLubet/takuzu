@@ -5,6 +5,7 @@
 #include <SDL_ttf.h>    // required to use TTF fonts
 #include <stdbool.h>
 #include <stdio.h>
+
 #include "model.h"
 
 /* **************************************************************** */
@@ -19,8 +20,8 @@ int main(int argc, char* argv[]) {
 
   /* create window and renderer */
   SDL_Window* win = SDL_CreateWindow(
-      "Takuzu 05C", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH,
-      SCREEN_HEIGHT, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
+      "Takuzu 05C", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+      SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
   if (!win) ERROR("Error: SDL_CreateWindow (%s)", SDL_GetError());
   SDL_Renderer* ren = SDL_CreateRenderer(
       win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
@@ -40,7 +41,6 @@ int main(int argc, char* argv[]) {
       quit = process(win, ren, env, &e);
       if (quit) break;
     }
-  
 
     /* render all what you want */
     render(win, ren, env);

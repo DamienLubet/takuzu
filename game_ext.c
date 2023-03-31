@@ -1,139 +1,94 @@
+/**
+ * @file game_ext.c
+ * @copyright University of Bordeaux. All rights reserved, 2022.
+ **/
+
 #include "game_ext.h"
 
+#include <assert.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "game.h"
+#include "game_private.h"
 #include "game_struct.h"
+#include "queue.h"
 
-game game_new_ext(uint nb_rows, uint nb_cols, square *squares, bool wrapping,
+/* ************************************************************************** */
+/*                                 GAME EXT                                   */
+/* ************************************************************************** */
+
+game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
                   bool unique) {
-  if (nb_rows % 2 != 0 || nb_cols % 2 != 0 || squares == NULL) {
-    fprintf(stderr, "you must enter un even number for rows and column!\n");
-    exit(EXIT_FAILURE);
-  }
-  struct game_s *g = malloc(sizeof(struct game_s));
-  if (g == NULL) {
-    fprintf(stderr, "Not enough memory!\n");
-    exit(EXIT_FAILURE);
-  }
-  g->array = malloc(nb_rows * sizeof(square *));
-  if (g->array == NULL) {
-    fprintf(stderr, "Not enough memory!\n");
-    exit(EXIT_FAILURE);
-  }
-  // initialiser les cases du jeu
-  uint k = 0;
-  for (uint i = 0; i < nb_rows; i++) {
-    g->array[i] = calloc(nb_cols, sizeof(square));
-    for (uint j = 0; j < nb_cols; j++) {
-      g->array[i][j] = squares[k];
-      k++;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  assert(g);
+  // set squares
+  for (uint i = 0; i < g->nb_rows; i++)
+    for (uint j = 0; j < g->nb_cols; j++) {
+      square s = squares[i * nb_cols + j];
+      SQUARE(g, i, j) = s;
     }
-  }
-  /*Créer la pile pour la fonction undo et redo et initialiser  tous les
-   * paramètres*/
-  queue *q = queue_new();
-  queue *p = queue_new();
-  g->rows = nb_rows;
-  g->cols = nb_cols;
-  g->wrapping = wrapping;
-  g->unique = unique;
-  g->p = p;
-  g->q = q;
   return g;
 }
+
+/* ************************************************************************** */
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         bool unique) {
-  square s[nb_cols * nb_rows];
-  for (uint i = 0; i < nb_rows * nb_cols; i++) {
-    s[i] = S_EMPTY;
-  }
-  // On appelle game_new_ext et on initialise tous nos paramèteres
-  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
+  game g = (game)malloc(sizeof(struct game_s));
+  assert(g);
+  assert(nb_cols % 2 == 0);
+  assert(nb_rows % 2 == 0);
+  g->nb_rows = nb_rows;
+  g->nb_cols = nb_cols;
+  g->wrapping = wrapping;
+  g->unique = unique;
+  g->squares = (square*)calloc(g->nb_rows * g->nb_cols, sizeof(uint));
+  assert(g->squares);
+
+  // initialize history
+  g->undo_stack = queue_new();
+  assert(g->undo_stack);
+  g->redo_stack = queue_new();
+  assert(g->redo_stack);
   return g;
 }
 
-uint game_nb_rows(cgame g) {
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  return g->rows;
-}
+/* ************************************************************************** */
 
-uint game_nb_cols(cgame g) {
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  return g->cols;
-}
+uint game_nb_rows(cgame g) { return g->nb_rows; }
 
-bool game_is_wrapping(cgame g) {
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  return g->wrapping;
-}
+/* ************************************************************************** */
 
-bool game_is_unique(cgame g) {
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  return g->unique;
-}
+uint game_nb_cols(cgame g) { return g->nb_cols; }
 
-// annuler les derniers coups joués
+/* ************************************************************************** */
+
+bool game_is_wrapping(cgame g) { return g->wrapping; }
+
+/* ************************************************************************** */
+
+bool game_is_unique(cgame g) { return g->unique; }
+
+/* ************************************************************************** */
+
 void game_undo(game g) {
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  if (g->q == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  move data;
-  // Si la pile est vide la fonction ne fait rien
-  if (queue_is_empty(g->q) == true) {
-    return;
-  } else if (queue_length(g->q) == 1) {
-    data = queue_pop_head(g->q);
-  } else {
-    data = queue_pop_tail(g->q);
-  }
-  // game_undo déplace le coup annulé dans la pile redo
-  if (queue_is_empty(g->p)) {
-    queue_push_head(g->p, data);
-  } else {
-    queue_push_tail(g->p, data);
-  }
-
-  g->array[data->indice_row][data->indice_col] = data->last_square;
+  assert(g);
+  if (_stack_is_empty(g->undo_stack)) return;
+  move m = _stack_pop_move(g->undo_stack);
+  game_set_square(g, m.i, m.j, m.old);
+  _stack_push_move(g->redo_stack, m);
 }
 
-/*game_redo ne déplace pas le coup rejoué dans la pile undo
-rejouer les derniers coups annulés*/
+/* ************************************************************************** */
 
-// rejouer les derniers coups annulés
 void game_redo(game g) {
-  if (g == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  if (g->p == NULL) {
-    exit(EXIT_FAILURE);
-  }
-  move data;
-  // Si la pile est vide la fonction ne fait rien
-  if (queue_is_empty(g->p) == true) {
-    return;
-  } else if (queue_length(g->p) == 1) {
-    data = queue_pop_head(g->p);
-  } else {
-    data = queue_pop_tail(g->p);
-  }
-  // game_redo deplace le coup rejoué dans la pile undo
-  if (queue_is_empty(g->q)) {
-    queue_push_head(g->q, data);
-  } else {
-    queue_push_tail(g->q, data);
-  }
-  g->array[data->indice_row][data->indice_col] = data->current_square;
+  assert(g);
+  if (_stack_is_empty(g->redo_stack)) return;
+  move m = _stack_pop_move(g->redo_stack);
+  game_set_square(g, m.i, m.j, m.new);
+  _stack_push_move(g->undo_stack, m);
 }
+
+/* ************************************************************************** */

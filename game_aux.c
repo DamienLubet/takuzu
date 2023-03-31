@@ -1,104 +1,80 @@
+/**
+ * @file game_aux.c
+ * @copyright University of Bordeaux. All rights reserved, 2022.
+ **/
+
+#include "game_aux.h"
+
 #include <assert.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "game.h"
+#include "game_ext.h"
+#include "game_private.h"
 #include "game_struct.h"
 
+/* ************************************************************************** */
+
+#define SE S_EMPTY
+#define S0 S_ZERO
+#define S1 S_ONE
+#define SI0 S_IMMUTABLE_ZERO
+#define SI1 S_IMMUTABLE_ONE
+
+/* ************************************************************************** */
+
+static square grid_default[] = {
+    SE, SI1, SI0, SE, SE,  SE,  /* row 0 */
+    SE, SE,  SE,  SE, SE,  SE,  /* row 1 */
+    SE, SI0, SE,  SE, SI0, SE,  /* row 2 */
+    SE, SI0, SI1, SE, SE,  SE,  /* row 3 */
+    SE, SE,  SI1, SE, SE,  SI0, /* row 4 */
+    SE, SE,  SE,  SE, SE,  SI0, /* row 5 */
+};
+
+/* ************************************************************************** */
+
+static square grid_default_sol[] = {
+    S0, SI1, SI0, S1, S0,  S1,  /* row 0 */
+    S0, S1,  S1,  S0, S1,  S0,  /* row 1 */
+    S1, SI0, S0,  S1, SI0, S1,  /* row 2 */
+    S1, SI0, SI1, S0, S0,  S1,  /* row 3 */
+    S0, S1,  SI1, S0, S1,  SI0, /* row 4 */
+    S1, S0,  S0,  S1, S1,  SI0, /* row 5 */
+};
+
+/* ************************************************************************** */
+
+game game_default(void) { return game_new(grid_default); }
+
+/* ************************************************************************** */
+
+game game_default_solution(void) { return game_new(grid_default_sol); }
+
+/* ************************************************************************** */
+
 void game_print(cgame g) {
-  assert(g != NULL);
+  assert(g);
   printf("   ");
-  for (int k = 0; k < g->cols; k++) {
-    printf("%d", k);
-  }
+  for (uint j = 0; j < game_nb_cols(g); j++) printf("%d", j);
   printf("\n");
   printf("   ");
-  for (int p = 0; p < g->cols; p++) {
-    printf("-");
-  }
+  for (uint j = 0; j < game_nb_cols(g); j++) printf("-");
   printf("\n");
-  for (uint i = 0; i < g->rows; i++) {
+  for (uint i = 0; i < game_nb_rows(g); i++) {
     printf("%d |", i);
-    for (uint j = 0; j < g->cols; j++) {
-      switch (game_get_square(g, i, j)) {
-        case S_EMPTY:
-          printf(" ");
-          break;
-        case S_ZERO:
-          printf("w");
-          break;
-        case S_ONE:
-          printf("b");
-          break;
-        case S_IMMUTABLE_ZERO:
-          printf("W");
-          break;
-        case S_IMMUTABLE_ONE:
-          printf("B");
-          break;
-      }
+    for (uint j = 0; j < game_nb_cols(g); j++) {
+      square s = game_get_square(g, i, j);
+      char c = _square2str(s);
+      printf("%c", c);
     }
     printf("|\n");
   }
   printf("   ");
-  for (int p = 0; p < g->cols; p++) {
-    printf("-");
-  }
+  for (uint j = 0; j < game_nb_cols(g); j++) printf("-");
   printf("\n");
 }
 
-game game_default(void) {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {
-      S_EMPTY,          S_IMMUTABLE_ONE,  S_IMMUTABLE_ZERO, S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
-      S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO,
-      S_IMMUTABLE_ONE,  S_EMPTY,          S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ONE,  S_EMPTY,
-      S_EMPTY,          S_IMMUTABLE_ZERO, S_EMPTY,          S_EMPTY,
-      S_EMPTY,          S_EMPTY,          S_EMPTY,          S_IMMUTABLE_ZERO};
-  game g = game_new(s);  // créer le jeu par défaut
-  return g;
-}
-
-game game_default_solution(void) {
-  square s[DEFAULT_SIZE * DEFAULT_SIZE] = {S_ZERO,
-                                           S_IMMUTABLE_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ONE,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_IMMUTABLE_ONE,
-                                           S_ZERO,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ONE,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO,
-                                           S_ONE,
-                                           S_ZERO,
-                                           S_ZERO,
-                                           S_ONE,
-                                           S_ONE,
-                                           S_IMMUTABLE_ZERO};
-  game g = game_new(s);  // créer la solution du jeu par défaut
-  return g;
-}
+/* ************************************************************************** */

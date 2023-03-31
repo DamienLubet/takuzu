@@ -79,9 +79,9 @@ void game_save(cgame g, char *filename) {
   }
   int wrapping = (int)g->wrapping;
   int unique = (int)g->unique;
-  fprintf(f, "%d %d %d %d\n", g->rows, g->cols, wrapping, unique);
-  for (int i = 0; i < g->rows; i++) {
-    for (int j = 0; j < g->cols; j++) {
+  fprintf(f, "%d %d %d %d\n", g->nb_rows, g->nb_cols, wrapping, unique);
+  for (int i = 0; i < g->nb_rows; i++) {
+    for (int j = 0; j < g->nb_cols; j++) {
       square square = game_get_square(g, i, j);
       if (square == S_EMPTY) {
         fprintf(f, "e");
@@ -112,8 +112,8 @@ void search_solution(int pos, int len, game g, game solution,
       if ((*stop) == 1) {  // si stop actif
         (*stop) = -1;      // arrêt du programme
         // copie g dans solution
-        for (int i = 0; i < g->rows; i++) {
-          for (int j = 0; j < g->cols; j++) {
+        for (int i = 0; i < g->nb_rows; i++) {
+          for (int j = 0; j < g->nb_cols; j++) {
             game_set_square(solution, i, j, game_get_square(g, i, j));
           }
         }
@@ -121,14 +121,14 @@ void search_solution(int pos, int len, game g, game solution,
     }
     return;
   }
-  uint i = pos % g->cols;
-  uint j = pos / g->cols;
+  uint i = pos % g->nb_cols;
+  uint j = pos / g->nb_cols;
 
   // vérifie si la case est un immutable
   while (game_is_immutable(g, i, j) && pos < len - 1) {
     pos++;
-    i = pos % g->cols;
-    j = pos / g->cols;
+    i = pos % g->nb_cols;
+    j = pos / g->nb_cols;
   }
 
   // vérifie si le jeu est gagné si derniere case immutable
@@ -150,10 +150,11 @@ void search_solution(int pos, int len, game g, game solution,
 }
 
 bool game_solve(game g) {
+  game_restart(g);
   int stop = 1;  // arrête search_solution à la 1ere solution trouvé
   game solution = game_copy(g);
   long unsigned int count = 0;
-  uint size = g->cols * g->rows;
+  uint size = g->nb_cols * g->nb_rows;
   search_solution(0, size, solution, g, &count, &stop);
   game_delete(solution);
   return (count > 0);
@@ -163,7 +164,7 @@ uint game_nb_solutions(cgame g) {
   int stop = 0;  // ne s'arrête pas avant d'avoir fait toutes les possibilitées
   game g_test = game_copy(g);
   long unsigned int count = 0;
-  uint size = g->cols * g->rows;
+  uint size = g->nb_cols * g->nb_rows;
   search_solution(0, size, g_test, NULL, &count, &stop);
   game_delete(g_test);
   return count;
