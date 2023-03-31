@@ -23,6 +23,7 @@
 #define IMMUTABLE_ZERO "res/immutable_zero.png"
 #define ZERO "res/zero.png"
 #define ONE "res/one.png"
+#define WIN "res/win.png"
 
 /* **************************************************************** */
 
@@ -35,19 +36,19 @@ struct Env_t {
   SDL_Texture *one;
   SDL_Texture *immutable_zero;
   SDL_Texture *immutable_one;
+  SDL_Texture *win;
 };
 
 /* **************************************************************** */
 
 char* help_message(){
-  char* help = "- press 'w <i> <j>' to put a zero/white at square (i, j)\n"
-                  "- press 'b <i> <j>' to put a one/black at square (i, j)\n"
-                  "- press 'e <i> <j>' to empty square (i, j)\n"
-                  "- press 'r' to restart\n"
-                  "- press 'q' to quit\n"
-                  "- press 'z' to cancel last move\n"
-                  "- press 'y' to replay last move cancel\n"
-                  "- press 's <filename>' to save current game state";
+  char* help = "- click to change square at square (i, j)\n"
+               "- press 'r' to restart\n"
+               "- press 'ESQ' to quit\n"
+               "- press 'z' to cancel last move\n"
+               "- press 'y' to replay last move cancel\n"
+               "- press 's' to save current game state as save.txt\n"
+               "- press 'o' to get the solution of the game\n";
   return help;
 }
 
@@ -96,6 +97,9 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 
   env->grille = IMG_LoadTexture(ren, GRILLE);
   if (!env->immutable_one) ERROR("IMG_LoadTexture: %s\n", GRILLE);
+
+  env->win = IMG_LoadTexture(ren, WIN);
+  if (!env->win) ERROR("IMG_LoadTexture: %s\n", WIN);
 
   return env;
 }
@@ -185,6 +189,12 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
       rect_case.w = width_case ;
       rect_case.h = height_case;
 
+      if(game_has_error(env->g, i, j) != 0 ){
+          SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
+          SDL_SetRenderDrawColor(ren, 255, 0, 0, 170); // Rouge
+          // Dessin du rectangle rempli avec la couleur de fond
+          SDL_RenderFillRect(ren, &rect_case);
+      }
 
       if (game_get_square(env->g, i, j) == S_ONE) {
         SDL_QueryTexture(env->one, NULL, NULL, &rect4.w, &rect4.h);
@@ -199,21 +209,25 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
         SDL_QueryTexture(env->immutable_zero, NULL, NULL, &rect4.w, &rect4.h);
         SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect_case);
       } 
-
-      if(game_has_error(env->g, i, j) != 0 ){
-          SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
-          SDL_SetRenderDrawColor(ren, 255, 0, 0, 60); // Rouge
-          // Dessin du rectangle rempli avec la couleur de fond
-          SDL_RenderFillRect(ren, &rect_case);
-      }
-      
     }
+  }
+
+  if(game_is_over(env->g) == true){
+    /* Get image dimensions */
+    int imgWidth, imgHeight;
+    SDL_QueryTexture(env->win, NULL, NULL, &imgWidth, &imgHeight);
+    /* Center image */
+    SDL_Rect dstRect;
+    dstRect.x = (w - imgWidth) / 2; 
+    dstRect.y = (h - imgHeight) / 2; 
+    dstRect.w = imgWidth;
+    dstRect.h = imgHeight;
+    SDL_RenderCopy(ren, env->win, NULL, &dstRect);
   }
 
 }
 /*************************************************************************/
 
-/* PUT YOUR CODE HERE TO PROCESS EVENTS */
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int w, h;
 
@@ -221,24 +235,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
     return true;
   }
   if(game_is_over(env->g) == true){
-      /* init text texture using Arial font */
-    SDL_Color color = {0, 0, 255, 0}; /* blue color in RGBA */
-    TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
-
-    if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
-    TTF_SetFontStyle(font,
-                    TTF_STYLE_BOLD);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
-    SDL_Surface *surf =
-    TTF_RenderText_Blended(font, "VICTORY!",
-                              color);  // blended rendering for ultra nice text
-    env->text = SDL_CreateTextureFromSurface(ren, surf);
-    SDL_FreeSurface(surf);
-    TTF_CloseFont(font);
     if (e->type == SDL_KEYDOWN) {
       switch (e->key.keysym.sym) {
-        case SDLK_r:
-          game_restart(env->g);
-          break;
         case SDLK_ESCAPE:
           return true;
           break;
@@ -246,7 +244,6 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
     }
     return false;
   }
-  
   SDL_GetWindowSize(win, &w, &h);
   const int merge_width = (w / 10);
   const int merge_height =(h / 8);
@@ -268,7 +265,6 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
       int x1 = (cord_x + (i * width_case));
       int x2 = (cord_x + ((i+1) * width_case));
         
-          
       if ((x > x1)&&(x < x2)){
         for (int j = 0; j < game_nb_rows(env->g);j++){
           int y1 = (cord_y + (j * height_case));
@@ -281,10 +277,6 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
             }else if (game_get_square(env->g, j, i) == S_ONE){
               game_play_move(env->g , j, i, S_EMPTY);
             }
-            else {
-              return false;
-            }
-
           }
         }
       }
@@ -304,12 +296,20 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
       case SDLK_r:
         game_restart(env->g);
         break;
+      case SDLK_o:
+        if(!game_solve(env->g)){
+          // affiche une fenêtre pop_up si le jeu n'a pas de solution
+          char* save = "The game has no solution\n";
+          SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Solution", save, NULL);
+        }
+        break;
       case SDLK_s:
-        game_solve(env->g);
-        break;
-      case SDLK_ESCAPE:
+        game_save(env->g, "save.txt");
+        // affiche une fenêtre pop_up quand le jeu est sauvegardé
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Save", "The game is save", NULL);
+      break;
+        case SDLK_ESCAPE:
         return true;
-        break;
     }
   }
  return false; 
