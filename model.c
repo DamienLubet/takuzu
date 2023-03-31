@@ -131,6 +131,9 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   const int game_height = h - 2 * merge_height;
   const int cord_x = w / 10 ;
   const int cord_y = h / 8 ;
+  const int width_case = (game_width / game_nb_cols(env->g));
+  const int height_case = (game_height/ game_nb_rows(env->g));
+
 
   /* render grill texture */
   SDL_Rect grill;
@@ -141,13 +144,11 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   grill.h = game_height;
   SDL_RenderCopy(ren, env->grille, NULL, &grill);
 
-  /* render rows */
-  int c;
+  /* render rectangle rows */
+
   for (int i = 0; i < game_nb_cols(env->g); i++) {
     SDL_Rect row;
-
-    c = (game_width / game_nb_cols(env->g));
-    int j = i * c;
+    int j = i * width_case ;
     row.x = cord_x + j;
     row.y = cord_y;
     row.w = (w - 2 * cord_x) / game_nb_cols(env->g);
@@ -157,13 +158,11 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     SDL_RenderDrawRect(ren, &row);
   }
 
-  /* render cols */
-  int k;
+  /* render rectangle cols */
+
   for (int i = 0; i < game_nb_rows(env->g); i++) {
     SDL_Rect cols;
-
-    k = (game_height / game_nb_rows(env->g));
-    int j = i * k;
+    int j = i * height_case ;
     cols.x = cord_x;
     cols.y = cord_y + j;
     cols.w = (w - 2 * cord_x);
@@ -176,10 +175,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
   SDL_Rect rect4;
   //get on the first square
-  
-  int width_case = (game_width / game_nb_cols(env->g));
-  int height_case = (game_height/ game_nb_rows(env->g));
-
+ 
   for (int i = 0; i < game_nb_cols(env->g); i++) {
     for (int j = 0; j < game_nb_rows(env->g); j++) {
       //move forward square by square
