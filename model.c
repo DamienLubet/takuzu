@@ -111,7 +111,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_GetWindowSize(win, &w, &h);
 
   /* render background texture */
-  SDL_RenderCopy(ren, env->background, NULL, NULL); /* stretch it */
+  SDL_RenderCopy(ren, env->background, NULL, NULL); 
 
   /* render text texture */
   SDL_QueryTexture(env->text, NULL, NULL, &rect.w, &rect.h);
@@ -119,15 +119,6 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   rect.y = h / 34;
   SDL_RenderCopy(ren, env->text, NULL, &rect);
 
-  /* render rectangle border merge texture */
-  SDL_Rect rect5;
-  SDL_QueryTexture(env->grille, NULL, NULL, &rect5.w, &rect5.h);
-
-  rect5.x = w / 10 +1;
-  rect5.y = h / 8+1;
-  rect5.w = w - 2 * (w / 10);
-  rect5.h = h - 2 * (h / 8);
-  SDL_RenderCopy(ren, env->grille, NULL, &rect5);
 
   /* render rectangle border game texture */
   const int merge_width = (w / 10);
@@ -137,91 +128,83 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   const int cord_x = w / 10 ;
   const int cord_y = h / 8 ;
 
-  SDL_Rect rect1;
-  rect1.x = cord_x;
-  rect1.y = cord_y;
-  rect1.w = game_width ;
-  rect1.h = game_height ;
+  /* render grill texture */
+  SDL_Rect grill;
+  SDL_QueryTexture(env->grille, NULL, NULL, &grill.w, &grill.h);
+  grill.x = cord_x;
+  grill.y = cord_y;
+  grill.w = game_width;
+  grill.h = game_height;
+  SDL_RenderCopy(ren, env->grille, NULL, &grill);
 
-/*
-  SDL_SetRenderDrawColor(ren, 0, 0, 0, SDL_ALPHA_OPAQUE);
-  SDL_RenderDrawRect(ren, &rect1);*/
-
-  /* render lines */
+  /* render rows */
   int c;
   for (int i = 0; i < game_nb_cols(env->g); i++) {
-    SDL_Rect rect2;
+    SDL_Rect row;
 
-    c = (rect1.w / game_nb_cols(env->g));
+    c = (game_width / game_nb_cols(env->g));
     int j = i * c;
-    rect2.x = cord_x + j;
-    rect2.y = cord_y;
-    rect2.w = (w - 2 * cord_x) / game_nb_cols(env->g);
-    rect2.h = h - 2 * cord_y;
+    row.x = cord_x + j;
+    row.y = cord_y;
+    row.w = (w - 2 * cord_x) / game_nb_cols(env->g);
+    row.h = h - 2 * cord_y;
 
     SDL_SetRenderDrawColor(ren, 255, 255, 255, SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawRect(ren, &rect2);
+    SDL_RenderDrawRect(ren, &row);
   }
 
   /* render cols */
   int k;
   for (int i = 0; i < game_nb_rows(env->g); i++) {
-    SDL_Rect rect3;
+    SDL_Rect cols;
 
-    k = (rect1.h / game_nb_rows(env->g));
+    k = (game_height / game_nb_rows(env->g));
     int j = i * k;
-    rect3.x = cord_x;
-    rect3.y = cord_y + j;
-    rect3.w = (w - 2 * cord_x);
-    rect3.h = (h - 2 * cord_y) / game_nb_rows(env->g);
+    cols.x = cord_x;
+    cols.y = cord_y + j;
+    cols.w = (w - 2 * cord_x);
+    cols.h = (h - 2 * cord_y) / game_nb_rows(env->g);
     SDL_SetRenderDrawColor(ren, 255, 255, 255, SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawRect(ren, &rect3);
+    SDL_RenderDrawRect(ren, &cols);
   }
 
-  /* render jeu texture */
+  /* render game texture */
+
   SDL_Rect rect4;
-  rect4.x = cord_x;
-  rect4.y = cord_y;
+  //get on the first square
+  
   int width_case = (game_width / game_nb_cols(env->g));
   int height_case = (game_height/ game_nb_rows(env->g));
 
   for (int i = 0; i < game_nb_cols(env->g); i++) {
     for (int j = 0; j < game_nb_rows(env->g); j++) {
-      rect4.x = (cord_x + (j * width_case));
-      rect4.y = (cord_y + (i * height_case));
-    
-      SDL_Rect rect5;
-      rect5.x = (cord_x + (j * width_case));
-      rect5.y = (cord_y + (i * height_case));
-      rect5.w = ((rect1.w) / game_nb_cols(env->g));
-      rect5.h = ((rect1.h) / game_nb_rows(env->g));
+      //move forward square by square
+      SDL_Rect rect_case;
+      rect_case.x = (cord_x + (j * width_case));
+      rect_case.y = (cord_y + (i * height_case));
+      rect_case.w = width_case ;
+      rect_case.h = height_case;
 
-
-      SDL_Rect error;
-      error.x = rect5.x ;
-      error.y = rect5.y ;
-      error.h = rect5.h ;
-      error.w = rect5.w ;
 
       if (game_get_square(env->g, i, j) == S_ONE) {
         SDL_QueryTexture(env->one, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->one, NULL, &rect5);
+        SDL_RenderCopy(ren, env->one, NULL, &rect_case);
       } else if (game_get_square(env->g, i, j) == S_ZERO) {
         SDL_QueryTexture(env->zero, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->zero, NULL, &rect5);
+        SDL_RenderCopy(ren, env->zero, NULL, &rect_case);
       } else if (game_get_square(env->g, i, j) == S_IMMUTABLE_ONE) {
         SDL_QueryTexture(env->immutable_one, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->immutable_one, NULL, &rect5);
+        SDL_RenderCopy(ren, env->immutable_one, NULL, &rect_case);
       } else if (game_get_square(env->g, i, j) == S_IMMUTABLE_ZERO) {
         SDL_QueryTexture(env->immutable_zero, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect5);
+        SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect_case);
       } 
-      
+
       if(game_has_error(env->g, i, j) != 0 ){
           SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
           SDL_SetRenderDrawColor(ren, 255, 0, 0, 60); // Rouge
           // Dessin du rectangle rempli avec la couleur de fond
-          SDL_RenderFillRect(ren, &error);
+          SDL_RenderFillRect(ren, &rect_case);
       }
       
     }
@@ -229,8 +212,6 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
 }
 /*************************************************************************/
-
-
 
 /* PUT YOUR CODE HERE TO PROCESS EVENTS */
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
@@ -265,6 +246,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
     }
     return false;
   }
+  
   SDL_GetWindowSize(win, &w, &h);
   const int merge_width = (w / 10);
   const int merge_height =(h / 8);
@@ -274,16 +256,6 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   const int cord_y = h / 8 ;
   int width_case = (game_width / game_nb_cols(env->g));
   int height_case = (game_height/ game_nb_rows(env->g));
-
-  
-  /* Android events */
-#ifdef __ANDROID__
-  if (e->type == SDL_FINGERDOWN) {
-    //env->mario_x = e->tfinger.x * w; /* tfinger.x, normalized in [0..1] */
-    //env->mario_y = e->tfinger.y * h; /* tfinger.y, normalized in [0..1] */
-  }
-  /* other events */
-#else
 
   if ( e->type == SDL_MOUSEBUTTONDOWN){
     SDL_Point mouse;
@@ -340,8 +312,6 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
         break;
     }
   }
-  
-  #endif
  return false; 
 }
 
