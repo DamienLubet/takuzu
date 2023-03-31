@@ -304,7 +304,7 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
         game_save(env->g, "save.txt");
         // affiche une fenêtre pop_up quand le jeu est sauvegardé
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Save",
-                                 "The game is save in the save.txt", NULL);
+                                 "The game is save in the file save.txt ", NULL);
         break;
       case SDLK_ESCAPE:
         return true;
