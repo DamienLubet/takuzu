@@ -247,8 +247,8 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   const int game_height = h - 2 * merge_height;
   const int cord_x = w / 10 ;
   const int cord_y = h / 8 ;
-  int width_case = (game_width / game_nb_cols(env->g));
-  int height_case = (game_height/ game_nb_rows(env->g));
+  const int width_case = (game_width / game_nb_cols(env->g));
+  const int height_case = (game_height/ game_nb_rows(env->g));
 
   if ( e->type == SDL_MOUSEBUTTONDOWN){
     SDL_Point mouse;
