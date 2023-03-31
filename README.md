@@ -32,6 +32,17 @@ Ajout d'une extention (game_ext) comprennant :
      - annuler un coup joué
      - rejouer un coup annulé précedemment
 
+Une nouvelle interface graphique est disponible:
+ - Cliquer sur une case changera son contenu
+     - Une case vide contiendra un 0
+     - Une case 0 contiendra une case 1
+     - Une case 1 deviendra vide
+ - Plurieurs raccourcis claviers sont disponibles:
+     - Cliquer sur 'h' pour afficher l'aide
+     - Cliquer sur 'r' pour recommencer le jeu
+     - Cliquer sur 'z' pour annuler les derniers coups joués
+     - Cliquer sur 'y' pour rejouer les derniers coups annulés
+     - Cliquer sur 's' pour afficher la solution du jeu
 
 Utilisation d'une structure double-ended_queue :
     https://github.com/orel33/queue
