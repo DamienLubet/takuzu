@@ -3,12 +3,21 @@ project(game_text C)
 include(CTest)
 enable_testing()
 
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall" )
+## find SDL2
+include(SDL2.cmake)
+message(STATUS "SDL2 include dir: ${SDL2_ALL_INC}")
+message(STATUS "SDL2 all libraries: ${SDL2_ALL_LIBS}")
 
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall" )
 set(CMAKE_C_FLAGS "-Wall -std=c99")            # options de compilation génériques
 set(CMAKE_C_FLAGS_DEBUG "-g -O0 --coverage")   # options de compilation en mode Debug
 set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode Release
 
+
+## compilation rules
+include_directories(${SDL2_ALL_INC})
+add_executable(game_sdl main.c model.c)
+target_link_libraries(game_sdl ${SDL2_ALL_LIBS} m game) 
 
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
@@ -19,7 +28,8 @@ add_executable(game_test_dboujnane game_test_dboujnane.c)
 add_executable(game_test_rmohammadi game_test_rmohammadi.c )
 add_executable(game_test_dlubet game_test_dlubet.c )
 
-add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c )
+add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c  )
+
 
 target_link_libraries(game_test_rmohammadi game)
 target_link_libraries(game_test_dboujnane game)
@@ -74,3 +84,9 @@ add_test(test_dlubet_testv2_game_get_next_number_wrapping ./game_test_dlubet gam
 add_test(test_dlubet_test_game_save ./game_test_dlubet game_save)
 add_test(test_dlubet_test_game_solve ./game_test_dlubet game_solve)
 add_test(test_dlubet_test_game_nb_solutions ./game_test_dlubet game_nb_solutions)
+
+
+## copy useful data files in build dir
+file(COPY res DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+
+
