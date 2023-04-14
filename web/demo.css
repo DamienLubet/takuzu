@@ -1,0 +1,16 @@
+canvas {
+    background: rgb(3, 0, 0);
+    margin-left: auto;
+    margin-right: auto;
+    /* Hint: do not add padding to canvas! */
+}
+
+#resizable {
+    display: block;
+    position: relative;
+    margin: 0 auto;
+}
+
+#center {
+    text-align : center;
+}

@@ -7,11 +7,14 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
 #include "game_tools.h"
+#include "game_random.h"
+
 
 /* **************************************************************** */
 
@@ -44,12 +47,12 @@ struct Env_t {
 char *help_message() {
   char *help =
       "- click to change square at square (i, j)\n"
-      "- press 'r' to restart\n"
-      "- press 'ESQ' to quit\n"
       "- press 'z' to cancel last move\n"
       "- press 'y' to replay last move cancel\n"
       "- press 's' to save current game state as save.txt\n"
-      "- press 'o' to get the solution of the game\n";
+      "- press 'o' to get the solution of the game\n"
+      "- press 'r' to restart\n"
+      "- press 'ESQ' to quit\n";
   return help;
 }
 
@@ -73,7 +76,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   TTF_SetFontStyle(font,
                    TTF_STYLE_BOLD);  // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
   SDL_Surface *surf =
-      TTF_RenderText_Blended(font, "> Press [h for help]",
+      TTF_RenderText_Blended(font, "> Press h for help",
                              color);  // blended rendering for ultra nice text
   env->text = SDL_CreateTextureFromSurface(ren, surf);
   SDL_FreeSurface(surf);
@@ -106,8 +109,6 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   return env;
 }
 /* **************************************************************** */
-/* PUT YOUR CODE HEmodel.c game.c game_aux.c game_ext.c queue.c game_tools.c
- * RE TO RENDER TEXTURES, ... */
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_Rect rect;
@@ -125,89 +126,78 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   rect.y = h / 34;
   SDL_RenderCopy(ren, env->text, NULL, &rect);
 
-  /* render rectangle border game texture */
+  /* calculate new grid position and dimensions based on window size */
   const int merge_width = (w / 10);
-  const int merge_height = (h / 8);
+  const int merge_height = (h / 10);
   const int game_width = w - 2 * merge_width;
   const int game_height = h - 2 * merge_height;
   const int cord_x = w / 10;
-  const int cord_y = h / 8;
-  const int width_case = (game_width / game_nb_cols(env->g));
-  const int height_case = (game_height / game_nb_rows(env->g));
+  const int cord_y = h / 10;
+  const int max_cols_rows = fmax(game_nb_cols(env->g), game_nb_rows(env->g));
+
+  /*size case*/
+  const int width_case = (game_width / max_cols_rows);
+  const int height_case = (game_height / max_cols_rows);
+  const int size = fmin(width_case, height_case);
+
+  /*size grid*/
+  const int grid_width = size * game_nb_cols(env->g);
+  const int grid_height = size * game_nb_rows(env->g);
+  const int grid_x = cord_x + (game_width - grid_width) / 2;
+  const int grid_y = cord_y + (game_height - grid_height) / 2;
 
   /* render grill texture */
   SDL_Rect grill;
   SDL_QueryTexture(env->grille, NULL, NULL, &grill.w, &grill.h);
-  grill.x = cord_x;
-  grill.y = cord_y;
-  grill.w = game_width;
-  grill.h = game_height;
+  grill.x = grid_x;
+  grill.y = grid_y;
+  grill.w = grid_width;
+  grill.h = grid_height;
   SDL_RenderCopy(ren, env->grille, NULL, &grill);
 
-  /* render rectangle rows */
-
-  for (int i = 0; i < game_nb_cols(env->g); i++) {
-    SDL_Rect row;
-    int j = i * width_case;
-    row.x = cord_x + j;
-    row.y = cord_y;
-    row.w = (w - 2 * cord_x) / game_nb_cols(env->g);
-    row.h = h - 2 * cord_y;
-
-    SDL_SetRenderDrawColor(ren, 255, 255, 255, SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawRect(ren, &row);
-  }
-
-  /* render rectangle cols */
-
   for (int i = 0; i < game_nb_rows(env->g); i++) {
-    SDL_Rect cols;
-    int j = i * height_case;
-    cols.x = cord_x;
-    cols.y = cord_y + j;
-    cols.w = (w - 2 * cord_x);
-    cols.h = (h - 2 * cord_y) / game_nb_rows(env->g);
-    SDL_SetRenderDrawColor(ren, 255, 255, 255, SDL_ALPHA_OPAQUE);
-    SDL_RenderDrawRect(ren, &cols);
-  }
+    for (int j = 0; j < game_nb_cols(env->g); j++) {
+      // Calculate the position and dimensions of the current square
+      int x = grid_x + j * size;
+      int y = grid_y + i * size;
 
-  /* render game texture */
-
-  SDL_Rect rect4;
-  // get on the first square
-
-  for (int i = 0; i < game_nb_cols(env->g); i++) {
-    for (int j = 0; j < game_nb_rows(env->g); j++) {
-      // move forward square by square
-      SDL_Rect rect_case;
-      rect_case.x = (cord_x + (j * width_case));
-      rect_case.y = (cord_y + (i * height_case));
-      rect_case.w = width_case;
-      rect_case.h = height_case;
-
-      if (game_has_error(env->g, i, j) != 0) {
-        SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
-        SDL_SetRenderDrawColor(ren, 255, 0, 0, 170);  // Rouge
-        // Dessin du rectangle rempli avec la couleur de fond
-        SDL_RenderFillRect(ren, &rect_case);
+      // Set the texture for the current square based on its value
+      SDL_Texture *texture;
+      switch (game_get_square(env->g, i, j)) {
+        case S_ZERO:
+          texture = env->zero;
+          break;
+        case S_ONE:
+          texture = env->one;
+          break;
+        case S_IMMUTABLE_ZERO:
+          texture = env->immutable_zero;
+          break;
+        case S_IMMUTABLE_ONE:
+          texture = env->immutable_one;
+          break;
+        default:
+          texture = NULL;
+          break;
       }
 
-      if (game_get_square(env->g, i, j) == S_ONE) {
-        SDL_QueryTexture(env->one, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->one, NULL, &rect_case);
-      } else if (game_get_square(env->g, i, j) == S_ZERO) {
-        SDL_QueryTexture(env->zero, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->zero, NULL, &rect_case);
-      } else if (game_get_square(env->g, i, j) == S_IMMUTABLE_ONE) {
-        SDL_QueryTexture(env->immutable_one, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->immutable_one, NULL, &rect_case);
-      } else if (game_get_square(env->g, i, j) == S_IMMUTABLE_ZERO) {
-        SDL_QueryTexture(env->immutable_zero, NULL, NULL, &rect4.w, &rect4.h);
-        SDL_RenderCopy(ren, env->immutable_zero, NULL, &rect_case);
+      SDL_Rect rect = {x, y, size, size};
+      SDL_RenderCopy(ren, texture, NULL, &rect);
+
+      /*Draw white border around the square*/
+      SDL_SetRenderDrawColor(ren, 255, 255, 255, 255);
+      SDL_Rect border = {x, y, size, size};
+      SDL_RenderDrawRect(ren, &border);
+
+      /*If the square has an error, render a red overlay*/
+      if (game_has_error(env->g, i, j)) {
+        SDL_Rect error_rect = {x, y, size, size};
+        SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(ren, 255, 0, 0, 120);
+        SDL_RenderFillRect(ren, &error_rect);
       }
     }
   }
-
   if (game_is_over(env->g) == true) {
     /* Get image dimensions */
     int imgWidth, imgHeight;
@@ -225,10 +215,13 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
 bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
   int w, h;
+  SDL_GetWindowSize(win, &w, &h);
 
   if (e->type == SDL_QUIT) {
     return true;
   }
+
+  /*If the game is won, we can only quit the game*/
   if (game_is_over(env->g) == true) {
     if (e->type == SDL_KEYDOWN) {
       switch (e->key.keysym.sym) {
@@ -239,47 +232,52 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
     }
     return false;
   }
-  SDL_GetWindowSize(win, &w, &h);
+
+  /* get grid position and dimensions based on window size */
   const int merge_width = (w / 10);
-  const int merge_height = (h / 8);
+  const int merge_height = (h / 10);
   const int game_width = w - 2 * merge_width;
   const int game_height = h - 2 * merge_height;
   const int cord_x = w / 10;
-  const int cord_y = h / 8;
-  const int width_case = (game_width / game_nb_cols(env->g));
-  const int height_case = (game_height / game_nb_rows(env->g));
+  const int cord_y = h / 10;
+  const int max_cols_rows = fmax(game_nb_cols(env->g), game_nb_rows(env->g));
 
+  /*size case*/
+  const int width_case = (game_width / max_cols_rows);
+  const int height_case = (game_height / max_cols_rows);
+  const int size = fmin(width_case, height_case);
+
+  /*size grid*/
+  const int grid_width = size * game_nb_cols(env->g);
+  const int grid_height = size * game_nb_rows(env->g);
+  const int grid_x = cord_x + (game_width - grid_width) / 2;
+  const int grid_y = cord_y + (game_height - grid_height) / 2;
+
+  /*the event is a mouse click*/
   if (e->type == SDL_MOUSEBUTTONDOWN) {
     SDL_Point mouse;
     SDL_GetMouseState(&mouse.x, &mouse.y);
 
-    int x = mouse.x;
-    int y = mouse.y;
+    /* Retrieve the coordinates of the square if inside the grid */
+    if (mouse.x >= grid_x && mouse.x <= grid_x + grid_width &&
+        mouse.y >= grid_y && mouse.y <= grid_y + grid_height) {
+      int y = (mouse.x - grid_x) / size;
+      int x = (mouse.y - grid_y) / size;
 
-    for (int i = 0; i < game_nb_cols(env->g); i++) {
-      int x1 = (cord_x + (i * width_case));
-      int x2 = (cord_x + ((i + 1) * width_case));
-
-      if ((x > x1) && (x < x2)) {
-        for (int j = 0; j < game_nb_rows(env->g); j++) {
-          int y1 = (cord_y + (j * height_case));
-          int y2 = (cord_y + ((j + 1) * height_case));
-          if ((y > y1) && (y < y2)) {
-            if (game_get_square(env->g, j, i) == S_EMPTY) {
-              game_play_move(env->g, j, i, S_ZERO);
-            } else if (game_get_square(env->g, j, i) == S_ZERO) {
-              game_play_move(env->g, j, i, S_ONE);
-            } else if (game_get_square(env->g, j, i) == S_ONE) {
-              game_play_move(env->g, j, i, S_EMPTY);
-            }
-          }
-        }
+      /*Modifies the square after a click*/
+      if (game_get_square(env->g, x, y) == S_EMPTY) {
+        game_play_move(env->g, x, y, S_ZERO);
+      } else if (game_get_square(env->g, x, y) == S_ZERO) {
+        game_play_move(env->g, x, y, S_ONE);
+      } else if (game_get_square(env->g, x, y) == S_ONE) {
+        game_play_move(env->g, x, y, S_EMPTY);
       }
     }
+    /*the event is a key pressed*/
   } else if (e->type == SDL_KEYDOWN) {
     switch (e->key.keysym.sym) {
       case SDLK_h:
-        // affiche une fenêtre pop-up contenant les messages d'aide
+        /*Display a pop-up containing help messages*/
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Help",
                                  help_message(), NULL);
         break;
@@ -294,7 +292,7 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
         break;
       case SDLK_o:
         if (!game_solve(env->g)) {
-          // affiche une fenêtre pop_up si le jeu n'a pas de solution
+          /*Display a pop-up if the game has no solution*/
           char *save = "The game has no solution\n";
           SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Solution", save,
                                    NULL);
@@ -302,12 +300,13 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
         break;
       case SDLK_s:
         game_save(env->g, "save.txt");
-        // affiche une fenêtre pop_up quand le jeu est sauvegardé
+        /*Display a pop-up when the game is saved*/
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Save",
                                  "The game is save in the file save.txt ",
                                  NULL);
         break;
       case SDLK_ESCAPE:
+        /*exit the game*/
         return true;
     }
   }
@@ -317,13 +316,13 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
 /* **************************************************************** */
 
 void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
-  /* PUT YOUR CODE HERE TO CLEAN MEMORY */
   SDL_DestroyTexture(env->background);
   SDL_DestroyTexture(env->text);
   SDL_DestroyTexture(env->zero);
   SDL_DestroyTexture(env->one);
   SDL_DestroyTexture(env->immutable_one);
   SDL_DestroyTexture(env->immutable_zero);
+  SDL_DestroyTexture(env->win);
   game_delete(env->g);
   free(env);
 }
