@@ -23,28 +23,36 @@ function printGame(g) {
     var max_cols_rows = 6;
     var width_case = (width / 6);
     var height_case = (height / 6);
-    var nb_rows = Module._nb_rows(g);
-    var nb_cols = Module._nb_cols(g);
+    
 
     ctx.clearRect(0, 0, width, height);
 
     ctx.save();
     ctx.strokeStyle = "white" ;
-   
+
+    var nb_rows = Module._nb_rows(g);
+    var nb_cols = Module._nb_cols(g);
+
     for (i = 0; i < width ; i += width_case){
-        for (j = 0; j < height * 6; j += height_case){
+        for (j = 0; j < height ; j += height_case){
             ctx.strokeRect(i, j, width_case , height_case) ;
-            ctx.drawImage(immutable_one, i , j, width_case, height_case);
-        /*    
-            if (immutable && number == 0){
+            ctx.drawImage(one, i , j, width_case, height_case);
+        /*   
+            var number = Module._get_number(g, row, col);
+            var immutable = Module._is_immutable(g, row, col);
+            var empty = Module._is_empty(g, row, col);
+           
+            if (immutable && number == 0)
                 ctx.drawImage(immutable_zero, i , j, width_case, height_case);
-            }else if (immutable && number == 1){
+            else if (immutable && number == 1)
                 ctx.drawImage(immutable_one, i , j, width_case, height_case);
-            }else if (number == 0){
+            else if (number == 0)
                 ctx.drawImage(zero, i , j, width_case, height_case);
-            }else if (number == 1){
+            else if (number == 1)
                 ctx.drawImage(one, i , j, width_case, height_case);
-            } */   
+            
+         ctx.save();  
+        */      
         }
 
     } 
