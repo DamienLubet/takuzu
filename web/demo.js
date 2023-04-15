@@ -14,33 +14,55 @@ var one = new Image();
 one.src = "one.png"
 
 function printGame(g) {
-    var text = "";
+
+    var canvas = document.getElementById('mycanvas');
+    var ctx = canvas.getContext('2d');
+    var width = canvas.width;
+    var height = canvas.height;
+    var merge_width = width;
+    var merge_height = height;
+    var game_width = width - 2 * merge_width;
+    var game_height = height - 2 * merge_height;
+    var max_cols_rows = 6;
+    var width_case = (width / 6);
+    var height_case = (height / 6);
+    
+
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.strokeStyle = "white" ;
+
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
-    for (var row = 0; row < nb_rows; row++) {
-        for (var col = 0; col < nb_cols; col++) {
+
+    for (i = 0; i < width ; i += width_case){
+        for (j = 0; j < height ; j += height_case){
+            ctx.strokeRect(i, j, width_case , height_case) ;
+            ctx.drawImage(one, i , j, width_case, height_case);
+        /*   
             var number = Module._get_number(g, row, col);
             var immutable = Module._is_immutable(g, row, col);
             var empty = Module._is_empty(g, row, col);
-            // var error = Module._has_error(g, row, col);
-            if (empty)
-                text += " ";
-            else if (immutable && number == 0)
-                text += "W";
+           
+            if (immutable && number == 0)
+                ctx.drawImage(immutable_zero, i , j, width_case, height_case);
             else if (immutable && number == 1)
-                text += "B";
+                ctx.drawImage(immutable_one, i , j, width_case, height_case);
             else if (number == 0)
-                text += "w";
-            else if (nummber == 1)
-                text += "b";
-            else text += "?";
+                ctx.drawImage(zero, i , j, width_case, height_case);
+            else if (number == 1)
+                ctx.drawImage(one, i , j, width_case, height_case);
+            
+         ctx.save();  
+        */      
         }
-        text += "\n";
-    }
 
-    // put this text in <div> element with ID 'result'
-    var elm = document.getElementById('result');
-    elm.innerHTML = text;
+    } 
+    ctx.save();
+    
+	ctx.restore();
+
 }
 
 function start() {
