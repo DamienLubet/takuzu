@@ -1,5 +1,4 @@
 canvas {
-    background: rgb(3, 0, 0);
     margin-left: auto;
     margin-right: auto;
     /* Hint: do not add padding to canvas! */
@@ -13,4 +12,9 @@ canvas {
 
 #center {
     text-align : center;
+}
+
+li{
+    text-align: center;
+
 }
