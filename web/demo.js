@@ -1,7 +1,8 @@
 Module.onRuntimeInitialized = () => { start(); }
 
 // load  image
-
+var g;
+var canvas = document.getElementById('mycanvas');
 var grille = new Image();
 grille.src = "grille.png";
 var immutable_zero = new Image();
@@ -13,63 +14,10 @@ zero.src = "zero.png"
 var one = new Image();
 one.src = "one.png"
 
-function printGame(g) {
-
-    var canvas = document.getElementById('mycanvas');
-    var ctx = canvas.getContext('2d');
-    var width = canvas.width;
-    var height = canvas.height;
-    var merge_width = width;
-    var merge_height = height;
-    var game_width = width - 2 * merge_width;
-    var game_height = height - 2 * merge_height;
-    var max_cols_rows = 6;
-    var width_case = (width / 6);
-    var height_case = (height / 6);
-    
-
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.save();
-    ctx.strokeStyle = "white" ;
-
-    var nb_rows = Module._nb_rows(g);
-    var nb_cols = Module._nb_cols(g);
-
-    for (i = 0; i < width ; i += width_case){
-        for (j = 0; j < height ; j += height_case){
-            ctx.strokeRect(i, j, width_case , height_case) ;
-            ctx.drawImage(one, i , j, width_case, height_case);
-        /*   
-            var number = Module._get_number(g, row, col);
-            var immutable = Module._is_immutable(g, row, col);
-            var empty = Module._is_empty(g, row, col);
-           
-            if (immutable && number == 0)
-                ctx.drawImage(immutable_zero, i , j, width_case, height_case);
-            else if (immutable && number == 1)
-                ctx.drawImage(immutable_one, i , j, width_case, height_case);
-            else if (number == 0)
-                ctx.drawImage(zero, i , j, width_case, height_case);
-            else if (number == 1)
-                ctx.drawImage(one, i , j, width_case, height_case);
-            
-         ctx.save();  
-        */      
-        }
-
-    } 
-    ctx.save();
-    
-	ctx.restore();
-
-}
-
 function start() {
     console.log("call start routine");
-    var g = Module._new_default();
-    drawCanvas(g);
-    Module._delete(g);
+    g = Module._new_default();
+    drawCanvas();
 }
 
 window.addEventListener('load', windowLoad);
@@ -77,28 +25,49 @@ canvas.addEventListener('click', canvasClick);
 
 function windowLoad() {
     console.log("window load");
-    drawCanvas(g);
+    drawCanvas();
 }
 
 function canvasClick(event) {
-    event.preventDefault(); // prevent default context menu to appear...
-    // get relative cursor position in canvas
+    event.preventDefault();
     console.log("left click at position:", event.offsetX, event.offsetY);
-    // update position of mario image used by drawCanvas()
-    /*dans quel case a-t-on cliqué ?*/
-    drawCanvas(g);
+    var nb_rows = Module._nb_rows(g);
+    var nb_cols = Module._nb_cols(g);
+    var width = canvas.width;
+    var height = canvas.height;
+    var x_next=width/nb_rows, y_next=height/nb_cols;
+    var change = false;
+    for(x=0, j=0; x<width; x+=width/nb_rows,x_next+=width/nb_rows, j++){
+        for(y=0, i=0; y<height; y+=height/nb_cols,y_next+=height/nb_cols, i++){
+            if((x<event.offsetX && event.offsetX<x_next) &&(y<event.offsetY && event.offsetY<y_next)){
+                if(Module._get_number(g, i, j) == 1 && !(Module._is_immutable(g, i, j))){
+                    Module._play_move(g, i, j, 0);
+                    change = true;
+                }else if(Module._get_number(g, i, j) == 0 &&!(Module._is_immutable(g, i, j))){
+                    Module._play_move(g, i, j, 2);
+                    change = true;
+                }else {
+                    Module._play_move(g, i, j, 1);
+                    change = true;
+                }
+            }
+            if(change){
+                break;
+            }
+        }
+        if(change){
+            break;
+        }
+    }
+    drawCanvas();
 }
 
-function drawCanvas(g) {
-    var canvas = document.getElementById('mycanvas');
+function drawCanvas() {
     var ctx = canvas.getContext('2d');
     var width = canvas.width;
     var height = canvas.height;
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
-    var merge_width = width;
-    var merge_height = height;
-
     ctx.clearRect(0, 0, width, height);
 
     ctx.save();

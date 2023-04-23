@@ -18,3 +18,12 @@ li{
     text-align: center;
 
 }
+
+.img {
+    width: 1500px;
+    height: 700px;
+    background-image: url("background.png");
+
+    background-size: 1500px 700px;
+  }
+  
