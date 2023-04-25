@@ -35,29 +35,20 @@ function canvasClick(event) {
     var nb_cols = Module._nb_cols(g);
     var width = canvas.width;
     var height = canvas.height;
-    var x_next=width/nb_rows, y_next=height/nb_cols;
-    var change = false;
-    for(x=0, j=0; x<width; x+=width/nb_rows,x_next+=width/nb_rows, j++){
-        for(y=0, i=0; y<height; y+=height/nb_cols,y_next+=height/nb_cols, i++){
-            if((x<event.offsetX && event.offsetX<x_next) &&(y<event.offsetY && event.offsetY<y_next)){
+    for(x=0, x_next=width/nb_rows ,j=0; x<width; x+=width/nb_rows,x_next+=width/nb_rows, j++){
+        for(y=0, y_next=height/nb_cols ,i=0; y<height; y+=height/nb_cols,y_next+=height/nb_cols, i++){
+            if((x<=event.offsetX && event.offsetX<=x_next) &&(y<=event.offsetY && event.offsetY<=y_next)){
                 if(Module._get_number(g, i, j) == 1 && !(Module._is_immutable(g, i, j))){
                     Module._play_move(g, i, j, 0);
-                    change = true;
                 }else if(Module._get_number(g, i, j) == 0 &&!(Module._is_immutable(g, i, j))){
                     Module._play_move(g, i, j, 2);
-                    change = true;
                 }else {
                     Module._play_move(g, i, j, 1);
-                    change = true;
                 }
             }
-            if(change){
-                break;
-            }
+            
         }
-        if(change){
-            break;
-        }
+        
     }
     drawCanvas();
 }
