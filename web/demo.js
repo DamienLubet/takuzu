@@ -1,5 +1,6 @@
 Module.onRuntimeInitialized = () => { start(); }
 
+/* ******************** global variables ******************** */
 // load  image
 var g;
 var canvas = document.getElementById('mycanvas');
@@ -13,15 +14,14 @@ var zero = new Image();
 zero.src = "zero.png"
 var one = new Image();
 one.src = "one.png"
-
-function start() {
-    console.log("call start routine");
-    g = Module._new_default();
-    drawCanvas();
-}
+var win = new Image();
+win.src = "win.png"
+/* ******************** register events ******************** */
 
 window.addEventListener('load', windowLoad);
 canvas.addEventListener('click', canvasClick);
+
+/* ******************** event callback ******************** */
 
 function windowLoad() {
     console.log("window load");
@@ -29,14 +29,18 @@ function windowLoad() {
 }
 
 function canvasClick(event) {
-    event.preventDefault();
+    event.preventDefault();// prevent default context menu to appear...
+     // get relative cursor position in canvas
     console.log("left click at position:", event.offsetX, event.offsetY);
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
     var width = canvas.width;
     var height = canvas.height;
-    for(x=0, x_next=width/nb_rows ,j=0; x<width; x+=width/nb_rows,x_next+=width/nb_rows, j++){
-        for(y=0, y_next=height/nb_cols ,i=0; y<height; y+=height/nb_cols,y_next+=height/nb_cols, i++){
+
+    for(x=0, x_next=width/nb_rows ,j=0; x < width; x +=width/nb_rows,x_next +=width/nb_rows, j++){
+        for(y=0, y_next=height/nb_cols ,i=0; y < height; y +=height/nb_cols,y_next+=height/nb_cols, i++){
+            
+            /*Modifies the square after a click*/
             if((x<=event.offsetX && event.offsetX<=x_next) &&(y<=event.offsetY && event.offsetY<=y_next)){
                 if(Module._get_number(g, i, j) == 1 && !(Module._is_immutable(g, i, j))){
                     Module._play_move(g, i, j, 0);
@@ -52,6 +56,7 @@ function canvasClick(event) {
     }
     drawCanvas();
 }
+/* ******************** canvas drawing ******************** */
 
 function drawCanvas() {
     var ctx = canvas.getContext('2d');
@@ -66,7 +71,10 @@ function drawCanvas() {
     ctx.strokeStyle = "white" ;
     for (i=0, x=0; i<width; i+=width/nb_rows, x++){
         for(j=0, y=0; j<height; j+=height/nb_cols, y++){
+            //Drawing the grill of the game
             ctx.strokeRect(i,j,width/nb_rows,height/nb_cols) ;
+
+            //Put the zero or one in the square and print the game
             if(Module._get_number(g, x, y) == 1 && Module._is_immutable(g, x, y))
                 ctx.drawImage(immutable_one, j , i, width/nb_rows, height/nb_cols);
             if(Module._get_number(g, x, y) == 1 && !(Module._is_immutable(g, x, y)))
@@ -75,7 +83,30 @@ function drawCanvas() {
                 ctx.drawImage(immutable_zero, j , i, width/nb_rows, height/nb_cols);
             if(Module._get_number(g, x, y) == 0 && !(Module._is_immutable(g, x, y)))
                 ctx.drawImage(zero, j , i, width/nb_rows, height/nb_cols);
+
+
+            if(Module._has_error(g,x,y)){
+            // draw a red square if we have error in some square
+                ctx.save();
+                ctx.fillStyle = "rgba(255, 0, 0, .5)";
+                ctx.fillRect(j, i, width / nb_rows, height / nb_cols);
+                ctx.restore();
+            } 
+            if(Module._is_over(g)){
+            ctx.drawImage(win, (width / nb_rows), ((height / nb_cols) *2 ), ((width / nb_rows)* 4 ), ((height / nb_cols)*2));
+
+            }
+           
         }
     }
     ctx.restore();
+}
+
+/*********************************************************************** */
+
+function start() {
+    console.log("call start routine");
+    g = Module._new_default();
+    drawCanvas();
+    
 }
