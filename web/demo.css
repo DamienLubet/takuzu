@@ -14,16 +14,68 @@ canvas {
     text-align : center;
 }
 
-li{
-    text-align: center;
+.img {
+    
+    background-image: url("background.png");
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    /* Préserve le ratio de l'image */
+    min-width: 1024px;
+    min-height: 100%;
 
+  width: 100%;
+  height: auto;
+
+    background-size: 100% auto;
+}
+  
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
 }
 
-.img {
-    width: 1500px;
-    height: 700px;
-    background-image: url("background.png");
+.menu li {
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #333;
+    cursor: pointer;
+}
 
-    background-size: 1500px 700px;
+.deroulant {
+    content: ">";
+    font-size: 12px;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
-  
+  .menu li {
+    position: relative;
+    display: inline-block;
+  }
+  .menu ul ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    display: none;
+  }
+  .menu li:hover > ul {
+    display: block;
+  }
+  .menu li:hover > li{
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #000;
+    background-color: #eee;
+  }

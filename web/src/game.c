@@ -19,24 +19,27 @@
 /*                                 GAME BASIC                                 */
 /* ************************************************************************** */
 
-game game_new(square* squares) { return game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, squares, false, false); }
+game game_new(square* squares) {
+  return game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, squares, false, false);
+}
 
 /* ************************************************************************** */
 
-game game_new_empty(void) { return game_new_empty_ext(DEFAULT_SIZE, DEFAULT_SIZE, false, false); }
+game game_new_empty(void) {
+  return game_new_empty_ext(DEFAULT_SIZE, DEFAULT_SIZE, false, false);
+}
 
 /* ************************************************************************** */
 
-game game_copy(cgame g)
-{
-  game gg = game_new_ext(g->nb_rows, g->nb_cols, g->squares, g->wrapping, g->unique);
+game game_copy(cgame g) {
+  game gg =
+      game_new_ext(g->nb_rows, g->nb_cols, g->squares, g->wrapping, g->unique);
   return gg;
 }
 
 /* ************************************************************************** */
 
-bool game_equal(cgame g1, cgame g2)
-{
+bool game_equal(cgame g1, cgame g2) {
   assert(g1 && g2);
 
   if (g1->nb_rows != g2->nb_rows) return false;
@@ -55,8 +58,7 @@ bool game_equal(cgame g1, cgame g2)
 
 /* ************************************************************************** */
 
-void game_delete(game g)
-{
+void game_delete(game g) {
   free(g->squares);
   queue_free_full(g->undo_stack, free);
   queue_free_full(g->redo_stack, free);
@@ -65,8 +67,7 @@ void game_delete(game g)
 
 /* ************************************************************************** */
 
-void game_set_square(game g, uint i, uint j, square s)
-{
+void game_set_square(game g, uint i, uint j, square s) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -75,8 +76,7 @@ void game_set_square(game g, uint i, uint j, square s)
 
 /* ************************************************************************** */
 
-square game_get_square(cgame g, uint i, uint j)
-{
+square game_get_square(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -89,8 +89,7 @@ square game_get_square(cgame g, uint i, uint j)
 static int i_offset[] = {[UP] = -1, [DOWN] = +1, [LEFT] = 0, [RIGHT] = 0};
 static int j_offset[] = {[UP] = 0, [DOWN] = 0, [LEFT] = -1, [RIGHT] = 1};
 
-int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
-{
+int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -114,8 +113,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
 
 /* ************************************************************************** */
 
-bool game_is_empty(cgame g, uint i, uint j)
-{
+bool game_is_empty(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -126,8 +124,7 @@ bool game_is_empty(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-int game_get_number(cgame g, uint i, uint j)
-{
+int game_get_number(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -139,8 +136,7 @@ int game_get_number(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
-{
+int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -154,8 +150,7 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist)
 
 /* ************************************************************************** */
 
-bool game_is_immutable(cgame g, uint i, uint j)
-{
+bool game_is_immutable(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -166,8 +161,7 @@ bool game_is_immutable(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-int game_has_error(cgame g, uint i, uint j)
-{
+int game_has_error(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -212,8 +206,7 @@ int game_has_error(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-bool game_check_move(cgame g, uint i, uint j, square s)
-{
+bool game_check_move(cgame g, uint i, uint j, square s) {
   assert(g);
   if (i >= g->nb_rows) return false;
   if (j >= g->nb_cols) return false;
@@ -227,8 +220,7 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 /* ************************************************************************** */
 
-void game_play_move(game g, uint i, uint j, square s)
-{
+void game_play_move(game g, uint i, uint j, square s) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -249,8 +241,7 @@ void game_play_move(game g, uint i, uint j, square s)
 
 /* ************************************************************************** */
 
-bool game_is_over(cgame g)
-{
+bool game_is_over(cgame g) {
   assert(g);
 
   // check number of ones and zeros in rows
@@ -297,8 +288,7 @@ bool game_is_over(cgame g)
 
 /* ************************************************************************** */
 
-void game_restart(game g)
-{
+void game_restart(game g) {
   assert(g);
 
   for (uint i = 0; i < g->nb_rows; i++)

@@ -19,8 +19,7 @@
 /*                             STACK ROUTINES                                 */
 /* ************************************************************************** */
 
-void _stack_push_move(queue* q, move m)
-{
+void _stack_push_move(queue* q, move m) {
   assert(q);
   move* pm = malloc(sizeof(move));
   assert(pm);
@@ -30,8 +29,7 @@ void _stack_push_move(queue* q, move m)
 
 /* ************************************************************************** */
 
-move _stack_pop_move(queue* q)
-{
+move _stack_pop_move(queue* q) {
   assert(q);
   move* pm = queue_pop_head(q);
   assert(pm);
@@ -42,16 +40,14 @@ move _stack_pop_move(queue* q)
 
 /* ************************************************************************** */
 
-bool _stack_is_empty(queue* q)
-{
+bool _stack_is_empty(queue* q) {
   assert(q);
   return queue_is_empty(q);
 }
 
 /* ************************************************************************** */
 
-void _stack_clear(queue* q)
-{
+void _stack_clear(queue* q) {
   assert(q);
   queue_clear_full(q, free);
   assert(queue_is_empty(q));
@@ -61,8 +57,7 @@ void _stack_clear(queue* q)
 /*                                  AUXILIARY                                 */
 /* ************************************************************************** */
 
-int _count_in_row(cgame g, int nb, uint i)
-{
+int _count_in_row(cgame g, int nb, uint i) {
   assert(g);
   assert(i < g->nb_rows);
   assert(nb == 0 || nb == 1);
@@ -76,8 +71,7 @@ int _count_in_row(cgame g, int nb, uint i)
 
 /* ************************************************************************** */
 
-int _count_in_col(cgame g, int nb, uint j)
-{
+int _count_in_col(cgame g, int nb, uint j) {
   assert(g);
   assert(j < g->nb_cols);
   assert(nb == 0 || nb == 1);
@@ -91,8 +85,7 @@ int _count_in_col(cgame g, int nb, uint j)
 
 /* ************************************************************************** */
 
-bool _three_consecutive_row(cgame g, uint i, uint j)
-{
+bool _three_consecutive_row(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -114,8 +107,7 @@ bool _three_consecutive_row(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-bool _three_consecutive_col(cgame g, uint i, uint j)
-{
+bool _three_consecutive_col(cgame g, uint i, uint j) {
   assert(g);
   assert(i < g->nb_rows);
   assert(j < g->nb_cols);
@@ -137,8 +129,7 @@ bool _three_consecutive_col(cgame g, uint i, uint j)
 /* ************************************************************************** */
 
 /* compare rows i0 and i1 and return true if they are equal. */
-static bool _cmp_row(cgame g, uint i0, uint i1)
-{
+static bool _cmp_row(cgame g, uint i0, uint i1) {
   assert(g);
   assert(i0 < g->nb_rows);
   assert(i1 < g->nb_rows);
@@ -157,8 +148,7 @@ static bool _cmp_row(cgame g, uint i0, uint i1)
 /* ************************************************************************** */
 
 /* compare cols j0 and j1 and return true if they are equal. */
-static bool _cmp_col(cgame g, uint j0, uint j1)
-{
+static bool _cmp_col(cgame g, uint j0, uint j1) {
   assert(g);
   assert(j0 < g->nb_cols);
   assert(j1 < g->nb_cols);
@@ -176,8 +166,7 @@ static bool _cmp_col(cgame g, uint j0, uint j1)
 
 /* ************************************************************************** */
 
-bool _unique_row(cgame g, uint i, bool forward)
-{
+bool _unique_row(cgame g, uint i, bool forward) {
   assert(g);
   assert(i < g->nb_rows);
 
@@ -196,8 +185,7 @@ bool _unique_row(cgame g, uint i, bool forward)
 
 /* ************************************************************************** */
 
-bool _unique_col(cgame g, uint j, bool forward)
-{
+bool _unique_col(cgame g, uint j, bool forward) {
   assert(g);
   assert(j < g->nb_cols);
 
@@ -218,8 +206,7 @@ bool _unique_col(cgame g, uint j, bool forward)
 /*                                MISC                                        */
 /* ************************************************************************** */
 
-int _str2square(char c)
-{
+int _str2square(char c) {
   if (c == ' ') return S_EMPTY;
   if (c == 'w') return S_ZERO;
   if (c == 'W') return S_IMMUTABLE_ZERO;
@@ -230,18 +217,10 @@ int _str2square(char c)
 
 /* ************************************************************************** */
 
-char image[255] = {[S_EMPTY] = ' ', [S_ZERO] = 'w', [S_ONE] = 'b', [S_IMMUTABLE_ZERO] = 'W', [S_IMMUTABLE_ONE] = 'B'};
+char image[255] = {[S_EMPTY] = ' ',
+                   [S_ZERO] = 'w',
+                   [S_ONE] = 'b',
+                   [S_IMMUTABLE_ZERO] = 'W',
+                   [S_IMMUTABLE_ONE] = 'B'};
 
 char _square2str(square s) { return image[s]; }
-
-/* ************************************************************************** */
-/*                             WATERMARK                                      */
-/* ************************************************************************** */
-
-void __attribute__((constructor)) watermark()
-{
-  fprintf(stderr, "Copyright: Takuzu Game by University of Bordeaux, 2022.\n");
-  system("date >> watermark");
-}
-
-/* ************************************************************************** */

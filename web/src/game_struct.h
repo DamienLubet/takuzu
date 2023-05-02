@@ -21,7 +21,6 @@
  * @details This is an opaque data type.
  */
 struct game_s {
-  char offset[100];  /**< offset to prevent direct access to struct fields */
   uint nb_rows;      /**< number of rows in the game */
   uint nb_cols;      /**< number of columns in the game */
   square* squares;   /**< the grid of squares using row-major storage */

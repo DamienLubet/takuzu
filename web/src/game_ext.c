@@ -19,8 +19,8 @@
 /*                                 GAME EXT                                   */
 /* ************************************************************************** */
 
-game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
-{
+game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping,
+                  bool unique) {
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
   assert(g);
   // set squares
@@ -34,8 +34,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
 /* ************************************************************************** */
 
-game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
-{
+game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
+                        bool unique) {
   game g = (game)malloc(sizeof(struct game_s));
   assert(g);
   assert(nb_cols % 2 == 0);
@@ -73,8 +73,7 @@ bool game_is_unique(cgame g) { return g->unique; }
 
 /* ************************************************************************** */
 
-void game_undo(game g)
-{
+void game_undo(game g) {
   assert(g);
   if (_stack_is_empty(g->undo_stack)) return;
   move m = _stack_pop_move(g->undo_stack);
@@ -84,8 +83,7 @@ void game_undo(game g)
 
 /* ************************************************************************** */
 
-void game_redo(game g)
-{
+void game_redo(game g) {
   assert(g);
   if (_stack_is_empty(g->redo_stack)) return;
   move m = _stack_pop_move(g->redo_stack);

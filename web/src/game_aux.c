@@ -55,8 +55,7 @@ game game_default_solution(void) { return game_new(grid_default_sol); }
 
 /* ************************************************************************** */
 
-void game_print(cgame g)
-{
+void game_print(cgame g) {
   assert(g);
   printf("   ");
   for (uint j = 0; j < game_nb_cols(g); j++) printf("%d", j);
