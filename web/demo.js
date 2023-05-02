@@ -68,6 +68,7 @@ function canvasClick(event) {
     }
     drawCanvas();
 }
+/* ******************** canvas drawing ******************** */
 
 function emptyGame(){
     g = Module._new_empty();
@@ -151,3 +152,4 @@ function start() {
     g = Module._new_default();
     drawCanvas();
 }
+
