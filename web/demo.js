@@ -68,7 +68,6 @@ function canvasClick(event) {
     }
     drawCanvas();
 }
-/* ******************** canvas drawing ******************** */
 
 function emptyGame(){
     g = Module._new_empty();
@@ -76,11 +75,12 @@ function emptyGame(){
 }
 
 function newRandom(){
+    /*
     var nb_rows = Math.floor((Math.random() * 10) + 2);
-    var nb_cols = nb_rows;
+    var nb_cols = nb_rows*/
     var wrapping = Math.random() * 1;
     var unique = Math.random() * 1;
-    g = Module._new_random(nb_rows, nb_cols, wrapping, unique);
+    g = Module._new_random(Module._nb_rows(g), Module._nb_cols(g), wrapping, unique);
     drawCanvas();
 }
 
@@ -113,7 +113,6 @@ function drawCanvas() {
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
     ctx.clearRect(0, 0, width, height);
-
     ctx.save();
     ctx.drawImage(grille, 0 , 0, width, height);
     ctx.strokeStyle = "white" ;
@@ -138,7 +137,7 @@ function drawCanvas() {
                 ctx.restore();
             }
             if(Module._is_over(g)){
-            ctx.drawImage(win, (width / nb_rows), ((height / nb_cols) *2 ), ((width / nb_rows)* 4 ), ((height / nb_cols)*2));
+                ctx.drawImage(win, (width / nb_rows), ((height / nb_cols) *2 ), ((width / nb_rows)* 4 ), ((height / nb_cols)*2));
             }
         }
     }
