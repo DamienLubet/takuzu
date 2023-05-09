@@ -5,12 +5,12 @@ var g;
 var canvas = document.getElementById('mycanvas');
 
 var random = document.getElementById('random');
+var randomsize = document.getElementById('randomsize');
 var undo = document.getElementById('undo');
 var redo = document.getElementById('redo');
 var solve = document.getElementById('solve');
 var restart = document.getElementById('restart');
 var empty = document.getElementById('empty');
-
 // load  image
 var grille = new Image();
 grille.src = "grille.png";
@@ -30,12 +30,12 @@ window.addEventListener('load', windowLoad);
 canvas.addEventListener('click', canvasClick);
 
 random.addEventListener('click', newRandom);
+randomsize.addEventListener('click', newRandomSize);
 undo.addEventListener('click', undoMove);
 redo.addEventListener('click', redoMove);
 solve.addEventListener('click', getSolution);
 empty.addEventListener('click', emptyGame);
 restart.addEventListener('click', restartGame);
-
 /* ******************** event callback ******************** */
 
 function windowLoad() {
@@ -69,15 +69,25 @@ function canvasClick(event) {
     drawCanvas();
 }
 
+function newRandomSize(){
+    var nb_rows = Math.floor((Math.random() * 10) + 2);
+    if(nb_rows % 2 == 1){
+        nb_rows++;
+    }
+    var nb_cols = nb_rows;
+    var wrapping = Math.random() * 1;
+    var unique = Math.random() * 1;
+    g = Module._new_random(nb_rows, nb_cols, wrapping, unique);
+    drawCanvas();
+
+}
+
 function emptyGame(){
     g = Module._new_empty();
     drawCanvas();
 }
 
 function newRandom(){
-    /*
-    var nb_rows = Math.floor((Math.random() * 10) + 2);
-    var nb_cols = nb_rows*/
     var wrapping = Math.random() * 1;
     var unique = Math.random() * 1;
     g = Module._new_random(Module._nb_rows(g), Module._nb_cols(g), wrapping, unique);
@@ -116,8 +126,24 @@ function drawCanvas() {
     ctx.save();
     ctx.drawImage(grille, 0 , 0, width, height);
     ctx.strokeStyle = "white" ;
-    for (i=0, x=0; i<width; i+=width/nb_rows, x++){
-        for(j=0, y=0; j<height; j+=height/nb_cols, y++){
+    var win_x=1, win_y=1, win_w = 1, win_h = 1;
+    if(nb_rows == 10){
+        win_x=3, win_y=3, win_w=4, win_h=3;
+    }
+    if(nb_rows == 8){
+        win_x=2, win_y=2, win_w=4, win_h=3;
+    }
+    if(nb_rows == 6){
+        win_x=1, win_y=1.5, win_w=4, win_h=3;
+    }
+    if(nb_rows == 4){
+        win_x=1, win_y=1.5, win_w=2, win_h=1;
+    }
+    if(nb_rows == 2){
+        win_x=0, win_y=0.5, win_w=2, win_h=1;
+    }
+    for (i=0, x=0; i<width && x<nb_rows; i+=width/nb_rows, x++){
+        for(j=0, y=0; j<height && y<nb_cols; j+=height/nb_cols, y++){
             //Drawing the grill of the game
             ctx.strokeRect(i,j,width/nb_rows,height/nb_cols) ;
             //Put the zero or one in the square and print the game
@@ -137,7 +163,7 @@ function drawCanvas() {
                 ctx.restore();
             }
             if(Module._is_over(g)){
-                ctx.drawImage(win, (width / nb_rows), ((height / nb_cols) *2 ), ((width / nb_rows)* 4 ), ((height / nb_cols)*2));
+                ctx.drawImage(win, (width / nb_rows)*win_x, ((height / nb_cols) *win_y ), ((width / nb_rows)* win_w ), ((height / nb_cols)*win_h));
             }
         }
     }

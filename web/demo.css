@@ -1,7 +1,9 @@
 canvas {
-    margin-left: auto;
-    margin-right: auto;
-    /* Hint: do not add padding to canvas! */
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
 }
 
 #resizable {
@@ -18,6 +20,10 @@ body{
   text-align : center;
 }
 
+#resizetext{
+  font-size: 15pt;
+}
+
 .img {
   background-image: url("background.png");
   position: fixed;
@@ -32,15 +38,15 @@ body{
 
 .glow-on-hover {
   position: fixed;
-	left: 10%;
+	left: 30%;
   width: 220px;
   height: 50px;
   list-style: none;
   margin: auto;
   border: none;
   outline: none;
-  color: #fff;
-  background: #111;
+  color: #ffffff;
+  background: #000000;
   cursor: pointer;
   position: relative;
   z-index: 0;

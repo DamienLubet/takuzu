@@ -13,15 +13,27 @@
         <div id="center">
             <h1>Takuzu 05C</h1>
         </div>
+        <hr>
             <button type="button" id="random" class="glow-on-hover">Random Game</button>
+            <button type="button" id="randomsize" class="glow-on-hover">Random Size Game</button>
             <button type="button" id="empty" class="glow-on-hover">Empty Game</button>
             <button type="button" id="undo" class="glow-on-hover">Undo move</button>
             <button type="button" id="redo" class="glow-on-hover">Redo move</button>
             <button type="button" id="solve" class="glow-on-hover">Solution</button>
             <button type="button" id="restart" class="glow-on-hover">Restart</button>
         <br>
-        <div id="resizable" style=" width: 370px;">
-            <canvas id='mycanvas' width="400px" height="400px"></canvas>
+        <div id="resizable">
+            <canvas id='mycanvas' width="800px" height="800px"></canvas>
+        </div>
+        <hr>
+        <div id="resizetext">
+            <B> Fill every square either red mushroom or blue mushroom, in such a way that:
+                <li>no three consecutive squares, horizontally or vertically, are the same colour</li>
+                <li>each row and column contains the same number of red objects and blue objects squares.</li>
+                Left-click in an empty square to place red mushroom, and other click to turn blue mushroom, click again to empty the square.<br><br>
+                WARNING: if you click on Random Size Game, it may take a long time to load because the number of rows and columns may be large<br>
+                WARNING: if you load the web page, the game can be disappear. If it's happend, quit the web page and come back
+            </B>
         </div>
         <!-- ********************* script ********************* -->
 
