@@ -116,22 +116,7 @@ function drawCanvas() {
     ctx.save();
     ctx.drawImage(grille, 0 , 0, width, height);
     ctx.strokeStyle = "white" ;
-    var win_x=1, win_y=1, win_w = 1, win_h = 1;
-    if(nb_rows == 10){
-        win_x=3, win_y=3, win_w=4, win_h=3;
-    }
-    if(nb_rows == 8){
-        win_x=2, win_y=2, win_w=4, win_h=3;
-    }
-    if(nb_rows == 6){
-        win_x=1, win_y=1.5, win_w=4, win_h=3;
-    }
-    if(nb_rows == 4){
-        win_x=1, win_y=1.5, win_w=2, win_h=1;
-    }
-    if(nb_rows == 2){
-        win_x=0, win_y=0.5, win_w=2, win_h=1;
-    }
+    
     for (i=0, x=0; i<width && x<nb_rows; i+=width/nb_rows, x++){
         for(j=0, y=0; j<height && y<nb_cols; j+=height/nb_cols, y++){
             //Drawing the grill of the game
@@ -152,12 +137,17 @@ function drawCanvas() {
                 ctx.fillRect(j, i, width / nb_rows, height / nb_cols);
                 ctx.restore();
             }
-            if(Module._is_over(g)){
-                var win = new Image();
-                win.src = "win.png"
-                ctx.drawImage(win, (width / nb_rows)*win_x, ((height / nb_cols) *win_y ), ((width / nb_rows)* win_w ), ((height / nb_cols)*win_h));
-            }
+            
         }
+    }
+    if(Module._is_over(g)){
+        var win = new Image();
+        win.src = "win.png";
+        var winWidth = width / 4;
+        var winHeight = height / 5;
+        var winX = (width / 2) - (winWidth / 2);
+        var winY = (height / 2) - (winHeight / 2);
+        ctx.drawImage(win, winX, winY, winWidth, winHeight);
     }
     ctx.restore();
 }
