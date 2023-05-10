@@ -4,8 +4,7 @@ Module.onRuntimeInitialized = () => { start(); }
 var g;
 var canvas = document.getElementById('mycanvas');
 
-var random = document.getElementById('random');
-var randomsize = document.getElementById('randomsize');
+var random = document.getElementById('submit');
 var undo = document.getElementById('undo');
 var redo = document.getElementById('redo');
 var solve = document.getElementById('solve');
@@ -29,8 +28,8 @@ win.src = "win.png"
 window.addEventListener('load', windowLoad);
 canvas.addEventListener('click', canvasClick);
 
-random.addEventListener('click', newRandom);
-randomsize.addEventListener('click', newRandomSize);
+random.addEventListener("click", newRandom);
+
 undo.addEventListener('click', undoMove);
 redo.addEventListener('click', redoMove);
 solve.addEventListener('click', getSolution);
@@ -67,19 +66,7 @@ function canvasClick(event) {
         }
     }
     drawCanvas();
-}
-
-function newRandomSize(){
-    var nb_rows = Math.floor((Math.random() * 10) + 2);
-    if(nb_rows % 2 == 1){
-        nb_rows++;
-    }
-    var nb_cols = nb_rows;
-    var wrapping = Math.random() * 1;
-    var unique = Math.random() * 1;
-    g = Module._new_random(nb_rows, nb_cols, wrapping, unique);
-    drawCanvas();
-
+    
 }
 
 function emptyGame(){
@@ -88,10 +75,13 @@ function emptyGame(){
 }
 
 function newRandom(){
+    var nbLignes = document.getElementById("taille").value;
+    var nbColonnes = nbLignes;
     var wrapping = Math.random() * 1;
     var unique = Math.random() * 1;
-    g = Module._new_random(Module._nb_rows(g), Module._nb_cols(g), wrapping, unique);
+    g = Module._new_random(nbLignes, nbColonnes, wrapping, unique);
     drawCanvas();
+    
 }
 
 function undoMove(){
@@ -163,13 +153,14 @@ function drawCanvas() {
                 ctx.restore();
             }
             if(Module._is_over(g)){
+                var win = new Image();
+                win.src = "win.png"
                 ctx.drawImage(win, (width / nb_rows)*win_x, ((height / nb_cols) *win_y ), ((width / nb_rows)* win_w ), ((height / nb_cols)*win_h));
             }
         }
     }
     ctx.restore();
 }
-
 /*********************************************************************** */
 
 function start() {

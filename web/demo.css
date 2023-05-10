@@ -16,16 +16,20 @@ body{
   justify-content: center;
 }
 
+#resizetext{
+  font-size: 15pt;
+  background-color: white;
+  padding-left: 20px;
+}
+
 #center {
   text-align : center;
 }
 
-#resizetext{
-  font-size: 15pt;
-}
 
 .img {
   background-image: url("background.png");
+  background-attachment: fixed;
   position: fixed;
   top: 0;
   left: 0;
@@ -33,12 +37,12 @@ body{
   min-height: 100%;
   width: 100%;
   height: auto;
-  background-size: 100% auto;
+  background-size: cover;
 }
+
 
 .glow-on-hover {
   position: fixed;
-	left: 30%;
   width: 220px;
   height: 50px;
   list-style: none;
@@ -99,3 +103,50 @@ body{
   50% { background-position: 400% 0; }
   100% { background-position: 0 0; }
 }
+
+/* Style for the dropdown button */
+.dropdown {
+  position: relative;
+  display: inline-block;
+        }
+
+/* Style for the dropdown content */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Show the dropdown content when the dropdown button is clicked */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Style for the input containers */
+.input-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Style for the labels */
+.input-container label {
+  margin-right: 10px;
+}
+
+#random-section {
+  position: absolute;
+  top: 100%; /* positionne le haut de la div juste en dessous du bouton */
+  left: 0; /* aligne la gauche de la div avec la gauche du bouton */
+  transform: translateX(-10%); /* centre la div horizontalement par rapport au bouton */
+}
+
+#submit{
+    left: 0; /* aligne la gauche de la div avec la gauche du bouton */
+    transform: translateX(2%); /* centre la div horizontalement par rapport au bouton */
+  } 
